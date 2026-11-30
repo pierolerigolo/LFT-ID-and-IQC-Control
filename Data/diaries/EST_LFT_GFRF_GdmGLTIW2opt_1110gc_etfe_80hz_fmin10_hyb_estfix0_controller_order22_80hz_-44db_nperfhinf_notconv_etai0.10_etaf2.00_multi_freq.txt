@@ -1,0 +1,119 @@
+
+===== Controller order 22, peak_extra 1500, eta0 0.1 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.942
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.38 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.37 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 2.067
+    E = 3.455e-15+7.679e-09i
+D warm-start:
+    2.0673
+
+E warm-start:
+   3.4551e-15 + 7.6792e-09i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.16
+    E = 6.225e-14+3.294e-08i
+D warm-start:
+    2.1604
+
+E warm-start:
+   6.2253e-14 + 3.2936e-08i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.253
+    E = 2.045e-14+7.628e-07i
+D warm-start:
+    2.2532
+
+E warm-start:
+   2.0451e-14 + 7.6278e-07i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.21
+    E = 2.277e-16+1.499e-06i
+D warm-start:
+    2.2099
+
+E warm-start:
+   2.2768e-16 + 1.4993e-06i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 2.054
+    E = -3.563e-15-1.741e-05i
+D warm-start:
+    2.0542
+
+E warm-start:
+  -3.5626e-15 - 1.7405e-05i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.7207
+    E = 8.199e-16-0.0003452i
+D warm-start:
+    0.7207
+
+E warm-start:
+   8.1986e-16 - 3.4521e-04i
+
+  [expand] eta = 2 -> true (slack = 0)
+    D = 0.2945
+    E = -2.924e-15-0.0005402i
+IQC_reduced_combinedPI_eta_bisection: hit etaHardCap = 2 while still feasible; stopping expansion.
+[Warning: Still feasible at eta = 2 (etaHardCap/maxExpansions reached): returned
+eta is a lower bound on the true maximum.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 191)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',191,0)">line 191</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est>multiplier_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 611)" style="font-weight:bold">c_IQCcontrolSynW2Est>multiplier_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',611,0)">line 611</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 358)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',358,0)">line 358</a>)] 
+Order 22: ||W1 S||_inf = 151.520, certified eta = 2 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
