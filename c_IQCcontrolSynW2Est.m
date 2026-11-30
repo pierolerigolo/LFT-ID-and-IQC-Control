@@ -37,6 +37,15 @@ gainfile      = '';          % optional: gain_corr file applied to the LFT outpu
 slack_tol     = 1e-6;        % stage 1 is feasible (robustly stable) only if its slack <= slack_tol
 cl_check      = true;        % accept a controller only if K is OL stable AND L = G K does not
                              % encircle -1 on any measured FRF (utils.encirclements)
+% K stability below the synthesis grid. The grid (W_lft) starts at the id's f_min (10 Hz),
+% so nothing stopped K from moving a real pole across z = 1 (rejected iterates with
+% |z| = 1.06-1.23 at 0 Hz). At these frequencies only K is constrained (no plant data):
+% Re(conj(Yc) Y) >= (1/2 + kstab_eps)|Yc|^2, K = X/Y (right factorisation), Yc = previous Y,
+% so Y cannot cross zero there. "all" adds the synthesis grid as well (then K stays stable
+% whenever the previous K is, but more conservative).
+f_kstab       = [0, logspace(log10(0.1), log10(9), 15)];   % Hz ([] = off)
+kstab_grid    = "lf";        % "lf": f_kstab only below the synthesis grid, "all": + W_lft
+kstab_eps     = 1e-3;
 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
 omega_d       = 80*2*pi;   % disturbance frequency (rad/s)
@@ -79,11 +88,14 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 % addpath(genpath("/Users/pierre/Documents/MATLAB/tbxmanager"))
 
 %% Load the LFT plant
-load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw')
+load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw', 'realmass')
 eta_cap             = 2;           % largest eta searched by the bisection (2 = error twice the mass half-range)
 eta0_list           = [0.05,0.1,0.2];         % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
                                    % (0.2: estimate within 20 % of the mass half-range)
 W_lft = GLFT.Frequency;
+w_kstab = 2*pi*f_kstab(:);   w_kstab = w_kstab(w_kstab < min(W_lft));
+if kstab_grid == "all", w_kstab = [w_kstab; W_lft(:)]; end
+fprintf('K stability constraint on %d frequencies (%s)\n', numel(w_kstab), kstab_grid);
 [nout_lft, nin_lft] = size(GLFT);
 [nq, np] = size(Delta);          % Delta: p (plant outputs, np) -> q (plant inputs, nq)
 ny    = nout_lft - np;
@@ -212,6 +224,7 @@ for orderK = orderK_list
                         LMIs = [LMIs, LMIs_rob];
                 end
         
+                LMIs = [LMIs, kstab_LMIs(K, w_kstab, kstab_eps)];   % K poles cannot cross near DC
                 opts_sdp = sdpsettings('solver', solver, 'verbose', 0, ...
                     'mosek.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL', mosek_near_rel);
                 JOB = optimize(LMIs, OBJ, opts_sdp);
@@ -379,6 +392,20 @@ for orderK = orderK_list
                 'K_final', 'K_stage', 'K_itr', 'D_itr', 'E_itr', 'eta_itr', ...
                 'hist_obj', 'hist_stable', 'hist_stage', 'D_val', 'E_val', ...
                 'eta', 'eta0', 'dm_bound', 'W1_frd', 'orderK', 'idname', 'STAGE', 'converged', 'norminf_W1S')
+
+            %% Closed-loop analysis of this run (in its diary)
+            fprintf('\n----- Closed-loop analysis, order %d, peak_extra %g, eta0 %.3g, eta %.3g -----\n', ...
+                orderK, peak_extra, eta0, eta);
+            fprintf('K poles: max |z| = %.5f\n', max(abs(pole(K_final))));
+            try
+                utils.ctrlmetrics({K_final}, "W2 + dm est.", GFRF, W1_frd, omega_d);
+                utils.perftable({K_final}, "W2 + dm est.", GFRF, omega_d, 'realmass', realmass);
+                utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, ...
+                    'name', sprintf('order %d, eta %.3g', orderK, eta));
+                close(gcf)
+            catch ME
+                fprintf('closed-loop analysis failed: %s\n', ME.message);
+            end
             diary off
             movefile(diaryfile, fullfile('Data', 'diaries', sprintf('%s.txt', expname)))
             catch ME
@@ -391,7 +418,11 @@ for orderK = orderK_list
     end
 end
 end
-%% Analysis (last synthesised order)
+%% Analysis (last synthesised order), appended to its diary
+if exist('expname', 'var')
+    diary(fullfile('Data', 'diaries', sprintf('%s.txt', expname)))
+    fprintf('\n===== Analysis section (last synthesised controller) =====\n');
+end
 colors = lines(max(3, nOP));
 % use a loaded K_final
 if usesavedcont
@@ -596,7 +627,27 @@ nyq_table = utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realma
 utils.plotDE(D_val, E_val, W_lft, eta, sprintf('W2 est., order %d', orderK), ...
     fullfile('plots', sprintf('W2est_multiplier_DE_order%d.pdf', orderK)));
 
+diary off
+
 %% Local functions
+function LMIs = kstab_LMIs(K, w, eps_)
+%KSTAB_LMIS K = X/Y (right factorisation, fixed A): Re(conj(Yc) Y) >= (1/2 + eps_)|Yc|^2 at w,
+%   Yc = current (previous iteration) Y. Y keeps the phase of Yc within +/-90 deg there, so
+%   no zero of Y (pole of K) crosses the unit circle at these frequencies.
+    LMIs = [];
+    if isempty(w), return, end
+    [~, Y] = K.freqresp(w(:).');
+    for k = 1:numel(w)
+        Yk = Y(:, :, k);   Yc = double(Yk);
+        if isscalar(Yc)
+            LMIs = [LMIs, real(conj(Yc)*Yk) >= (0.5 + eps_)*abs(Yc)^2]; %#ok<AGROW>
+        else
+            M = Yk'*Yc + Yc'*Yk - Yc'*Yc;
+            LMIs = [LMIs, (M + M')/2 >= 2*eps_*norm(Yc)^2*eye(size(Yc, 1))]; %#ok<AGROW>
+        end
+    end
+end
+
 function s = ifelse_str(c, a, b)
     if c, s = a; else, s = b; end
 end
