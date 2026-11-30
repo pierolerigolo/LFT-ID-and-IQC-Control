@@ -48,7 +48,7 @@ ref_file = ['EST_', idname, '_controller_order16_80hz_-44db_nperfoptiIQC_notconv
 % Non-empty: K starts from that file's K_final and stage 1 is skipped. '' = K = 0, stage 1.
 K_init_file = '';   % e.g. the W2 nominal-performance controller file; '' = K = 0 and stage 1
 
-orderK_list   = 20;     % controller orders to synthesise (reference: order 16)
+orderK_list   = 16;     % controller orders to synthesise (reference: order 16)
 Ts            = 0.001;
 seed          = 22;
 gainfile      = '';          % optional: gain_corr file applied to the LFT output (with an
