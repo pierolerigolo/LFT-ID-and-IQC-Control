@@ -115,7 +115,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw', 'realmass')
 eta_cap             = 2;           % largest eta searched by the bisections (2 = error twice the mass half-range)
-eta0_list           = 0.20;        % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
+eta0_list           = 0.10;        % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
                                    % (reference: eta0 0.10)
 W_lft = GLFT.Frequency;
 [nout_lft, nin_lft] = size(GLFT);
