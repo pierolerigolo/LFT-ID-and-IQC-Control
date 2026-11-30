@@ -78,6 +78,10 @@ beta_perf       = 1e-2;      % beta of the performance channel (IQC_performance)
 free_tau        = true;      % stage 3: scale tau(w) of the W2-block multiplier optimised with D, E
                              % (relative weight of the uncertainty vs the performance channel);
                              % false = tau fixed at 1 (only perf_scale)
+perf_gamma0     = 100;       % stage 2: the performance channel is also scaled down so that the first
+                             % gamma is about perf_gamma0 (with the K = 0 start gamma ~ |W1|^2 ~ 2e4 at
+                             % -44 dB: the step barely moves and stage 2 'converges' at once). Any
+                             % scale is valid (tau free in theory, freed in stage 3); Inf = off
 rp_slack        = false;     % stage 2 without slack (true: gamma + rp_slack_weight*slack, slack <= 1)
 rp_slack_weight = 1e7;       % stage-2 objective gamma + rp_slack_weight*slack: the weight must be much
                              % larger than gamma (~||W1 S||^2, 1e3-1e5 with peak_extra 500), otherwise
@@ -256,7 +260,9 @@ for orderK = orderK_list
                             Hpw = squeeze(H(1:np, nq + (1:ny)).ResponseData);   % np x nw(=1) x N
                             Pd  = diag(PI0.ResponseData(1:np, 1:np, 1));        % Pi_11 weights
                             hpw = sqrt(max(real(Pd(:).' * abs(Hpw).^2), [], 2));
-                            perf_scale = min(1, 0.5/hpw);
+                            lvl0 = norm(W1_frd*frd(feedback(1, G_hat*ss(K)), W_lft), inf);   % nominal ||W1 S||
+                            perf_scale = min([1, 0.5/hpw, sqrt(perf_gamma0)/lvl0]);
+                            fprintf('  nominal ||W1 S||_inf of the start controller = %.4g\n', lvl0);
                             G_rp = G_combined;
                             G_rp(:, nq + (1:ny)) = perf_scale*G_combined(:, nq + (1:ny));
                             fprintf('  performance channel scaled by %.4g (weighted ||H_pw||_inf = %.4g): gamma_true = gamma/%.4g\n', ...
