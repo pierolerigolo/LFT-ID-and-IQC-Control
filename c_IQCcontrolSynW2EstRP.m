@@ -95,6 +95,9 @@ mosek_near_rel  = 1e3;       % controller steps only (MOSEK default 1e3); the et
 max_iter        = 30;
 max_iter_stage2 = 20;        % stage 2 ends after this many iterations even if the
                              % objective still oscillates (Inf = only on convergence)
+max_iter_stage3 = 12;        % stage 3 stops after this many solved iterations (each ~40-100 s with
+                             % the eta bisection); the final controller is then the last accepted
+                             % stage-3 one (Inf = only on convergence or max_iter)
 obj_err         = [1e-6, 1e-3, 1e-3];   % convergence tolerance per stage
 
 % Solver paths (machine specific)
@@ -333,6 +336,7 @@ for orderK = orderK_list
                     K_stage_state{2} = K.getstate();
                     STAGE      = 3;
                     prev_obj   = Inf;
+                    iter_in_stage = 0;
                     fprintf('  --> Advancing to Stage 3\n');
                     continue
                 end
@@ -376,6 +380,10 @@ for orderK = orderK_list
                 if STAGE == 2 && iter_in_stage >= max_iter_stage2
                     fprintf('  --> Stage 2: %d iterations reached (max_iter_stage2)\n', iter_in_stage);
                     nextstage = true;
+                end
+                if STAGE == 3 && iter_in_stage >= max_iter_stage3
+                    fprintf('  --> Stage 3: %d iterations reached (max_iter_stage3): stopping\n', iter_in_stage);
+                    break
                 end
                 if err < obj_err(STAGE) || err/abs(prev_obj) < obj_err(STAGE) || nextstage
                     nextstage = false;
