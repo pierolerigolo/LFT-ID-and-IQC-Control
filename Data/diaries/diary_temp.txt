@@ -13,3 +13,156 @@ min:   -1.5000
 
 max:     0
 
+  slack = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.47 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  slack = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.49 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+  performance channel scaled by 1 (weighted ||H_pw||_inf = 0.3538): gamma_true = gamma/1
+gamma warm 2383817.747619
+Pi scaler: 1.000e+00 not used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  gamma = 21630.603246 (true 21630.6, robust perf. level 147.0735) | RP slack = 0 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.97 s
+
+Iter   4 | Stage 2
+gamma warm 1313779.165614
+Pi scaler: 1.000e+00 not used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+[Warning: The frequency response has poor relative accuracy. This may be because
+the response is nearly zero or infinite at all frequencies, or because the
+state-space realization is ill conditioned. Use the "prescale" command to
+investigate further.] 
+[> In ltipack.xscale
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.ssdata/fresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m', 28)" style="font-weight:bold">ltipack.ssdata/fresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.SystemArray/freqresp_', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m', 11)" style="font-weight:bold">ltipack.SystemArray/freqresp_</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DynamicSystem/freqresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m', 28)" style="font-weight:bold">DynamicSystem/freqresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.encirclements', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m', 32)" style="font-weight:bold">utils.encirclements</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 346)" style="font-weight:bold">c_IQCcontrolSynW2EstRP</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',346,0)">line 346</a>)] 
+[Warning: The frequency response has poor relative accuracy. This may be because
+the response is nearly zero or infinite at all frequencies, or because the
+state-space realization is ill conditioned. Use the "prescale" command to
+investigate further.] 
+[> In ltipack.xscale
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.ssdata/fresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m', 28)" style="font-weight:bold">ltipack.ssdata/fresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.SystemArray/freqresp_', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m', 11)" style="font-weight:bold">ltipack.SystemArray/freqresp_</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DynamicSystem/freqresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m', 28)" style="font-weight:bold">DynamicSystem/freqresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.encirclements', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m', 32)" style="font-weight:bold">utils.encirclements</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 346)" style="font-weight:bold">c_IQCcontrolSynW2EstRP</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',346,0)">line 346</a>)] 
+[Warning: The frequency response has poor relative accuracy. This may be because
+the response is nearly zero or infinite at all frequencies, or because the
+state-space realization is ill conditioned. Use the "prescale" command to
+investigate further.] 
+[> In ltipack.xscale
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.ssdata/fresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m', 28)" style="font-weight:bold">ltipack.ssdata/fresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.SystemArray/freqresp_', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m', 11)" style="font-weight:bold">ltipack.SystemArray/freqresp_</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DynamicSystem/freqresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m', 28)" style="font-weight:bold">DynamicSystem/freqresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.encirclements', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m', 32)" style="font-weight:bold">utils.encirclements</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 346)" style="font-weight:bold">c_IQCcontrolSynW2EstRP</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',346,0)">line 346</a>)] 
+[Warning: The frequency response has poor relative accuracy. This may be because
+the response is nearly zero or infinite at all frequencies, or because the
+state-space realization is ill conditioned. Use the "prescale" command to
+investigate further.] 
+[> In ltipack.xscale
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.ssdata/fresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m', 28)" style="font-weight:bold">ltipack.ssdata/fresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@ssdata\fresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('ltipack.SystemArray/freqresp_', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m', 11)" style="font-weight:bold">ltipack.SystemArray/freqresp_</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\+ltipack\@SystemArray\freqresp_.m',11,0)">line 11</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DynamicSystem/freqresp', 'C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m', 28)" style="font-weight:bold">DynamicSystem/freqresp</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\shared\controllib\engine\@DynamicSystem\freqresp.m',28,0)">line 28</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.encirclements', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m', 32)" style="font-weight:bold">utils.encirclements</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\encirclements.m',32,0)">line 32</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 346)" style="font-weight:bold">c_IQCcontrolSynW2EstRP</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',346,0)">line 346</a>)] 
+  gamma = 21630.637995 (true 21630.6, robust perf. level 147.0736) | RP slack = 0 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.37 s
+
+  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 3, obj = 21630.603246; last iter 4, obj = 21630.637995)
+  --> Saved K_stage{2}
+  --> Advancing to Stage 3
+Iter   5 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.322
+    E = 1.289e-16+6.079e-09i
+D warm-start:
+    1.3224
+
+E warm-start:
+   1.2893e-16 + 6.0791e-09i
+
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('sdpvar/mtimes', 'C:\Users\admin\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\mtimes.m', 534)" style="font-weight:bold"> * </a> (<a href="matlab: opentoline('C:\Users\admin\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\mtimes.m',534,0)">line 534</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_performance_combinedPI_par_fix', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_performance_combinedPI_par_fix.m', 301)" style="font-weight:bold">datadriven.Objective.IQC_performance_combinedPI_par_fix</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_performance_combinedPI_par_fix.m',301,0)">line 301</a>)
+                M = ((Lnorm' * M * Lnorm) + (Lnorm' * M * Lnorm)') / 2;
+                                                        ^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection/check_feasibility', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 112)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection/check_feasibility</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',112,0)">line 112</a>)
+            [LMIs, slack, D_var, E_var, PI_var] = datadriven.Objective.IQC_performance_combinedPI_par_fix( ...
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 152)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',152,0)">line 152</a>)
+    [feasibleUpper, D_at_upper, E_at_upper, slackUpper, PI_at_upper] = check_feasibility(etaUpper, D_best, E_best);
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP>multiplier_bisection_rp', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 636)" style="font-weight:bold">c_IQCcontrolSynW2EstRP>multiplier_bisection_rp</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',636,0)">line 636</a>)
+        datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection( ...
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2EstRP', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m', 276)" style="font-weight:bold">c_IQCcontrolSynW2EstRP</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2EstRP.m',276,0)">line 276</a>)
+                        [eta, D_val, E_val, PI_matrix] = multiplier_bisection_rp(G_rp, PILTI, K, eta, D_val, E_val, ...
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('usejava', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\general\usejava.m', 7)" style="font-weight:bold">usejava</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\general\usejava.m',7,0)">line 7</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.FormatDataUtils.formatSize', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\@FormatDataUtils\formatSize.m', 22)" style="font-weight:bold">internal.matlab.datatoolsservices.FormatDataUtils.formatSize</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\@FormatDataUtils\formatSize.m',22,0)">line 22</a>)
+            elseif usejava('jvm') && isjava(data)
+                   ^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 252)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',252,0)">line 252</a>)
+                                t(idx).Size = FormatDataUtils.formatSize(var);
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 56)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',56,0)">line 56</a>)
+                info = internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct( ...
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('usejava', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\general\usejava.m', 7)" style="font-weight:bold">usejava</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\general\usejava.m',7,0)">line 7</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.FormatDataUtils.formatSize', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\@FormatDataUtils\formatSize.m', 22)" style="font-weight:bold">internal.matlab.datatoolsservices.FormatDataUtils.formatSize</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\@FormatDataUtils\formatSize.m',22,0)">line 22</a>)
+            elseif usejava('jvm') && isjava(data)
+                   ^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 252)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',252,0)">line 252</a>)
+                                t(idx).Size = FormatDataUtils.formatSize(var);
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay', 'C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 56)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',56,0)">line 56</a>)
+                info = internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct( ...
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
