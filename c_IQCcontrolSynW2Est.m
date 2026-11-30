@@ -29,7 +29,7 @@ idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0';   % from b_L
 
 usesavedcont=false;
 
-orderK_list   = 20;     % controller orders to synthesise
+orderK_list   = 10:2:20;     % controller orders to synthesise
 Ts            = 0.001;
 seed          = 22;
 gainfile      = '';          % optional: gain_corr file applied to the LFT output (with an
@@ -41,7 +41,7 @@ cl_check      = true;        % accept a controller only if K is OL stable AND L 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
 omega_d       = 80*2*pi;   % disturbance frequency (rad/s)
 floor_gain    = 0.5;
-peak_extra_list    = [ 1500 ];
+peak_extra_list    = [500, 1500,2000 ];
 zeta_d        = 0.001;
 zeta_n        = 0.0001;
 
@@ -81,7 +81,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw')
 eta_cap             = 2;           % largest eta searched by the bisection (2 = error twice the mass half-range)
-eta0_list           = 0.2;         % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
+eta0_list           = [0.05,0.1,0.2];         % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
                                    % (0.2: estimate within 20 % of the mass half-range)
 W_lft = GLFT.Frequency;
 [nout_lft, nin_lft] = size(GLFT);

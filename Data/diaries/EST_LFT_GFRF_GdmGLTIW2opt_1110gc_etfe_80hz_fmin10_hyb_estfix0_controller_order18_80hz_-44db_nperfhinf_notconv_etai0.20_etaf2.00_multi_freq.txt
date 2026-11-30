@@ -1,0 +1,180 @@
+
+===== Controller order 18, peak_extra 1500, eta0 0.2 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.08 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.18 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.227228 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.052 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.05 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.010136 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.176 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.45 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.337452 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.178 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.50 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.923807 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.249 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.48 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.818155 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.424 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.26 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.946
+    E = 1.998e-15+7.106e-09i
+D warm-start:
+    1.9456
+
+E warm-start:
+   1.9985e-15 + 7.1062e-09i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.468
+    E = 6.128e-14+9.131e-07i
+D warm-start:
+    2.4679
+
+E warm-start:
+   6.1279e-14 + 9.1312e-07i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.194
+    E = -2.441e-14+5.065e-07i
+D warm-start:
+    2.1944
+
+E warm-start:
+  -2.4414e-14 + 5.0647e-07i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 1.811
+    E = -1.297e-14-2.3e-05i
+D warm-start:
+    1.8110
+
+E warm-start:
+  -1.2971e-14 - 2.3001e-05i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.6182
+    E = 2.612e-15-0.0003455i
+D warm-start:
+    0.6182
+
+E warm-start:
+   2.6119e-15 - 3.4550e-04i
+
+  [expand] eta = 2 -> true (slack = 0)
+    D = 0.3127
+    E = 3.869e-15-0.0005592i
+IQC_reduced_combinedPI_eta_bisection: hit etaHardCap = 2 while still feasible; stopping expansion.
+[Warning: Still feasible at eta = 2 (etaHardCap/maxExpansions reached): returned
+eta is a lower bound on the true maximum.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 191)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',191,0)">line 191</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est>multiplier_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 611)" style="font-weight:bold">c_IQCcontrolSynW2Est>multiplier_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',611,0)">line 611</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 358)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',358,0)">line 358</a>)] 
+Order 18: ||W1 S||_inf = 156.113, certified eta = 2 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]

@@ -1,0 +1,128 @@
+
+===== Controller order 20, peak_extra 1500, eta0 0.05 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.942
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.23 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.14 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.462
+    E = 3.551e-15+5.588e-09i
+D warm-start:
+    1.4621
+
+E warm-start:
+   3.5507e-15 + 5.5880e-09i
+
+  [expand] eta = 0.05 -> true (slack = 0)
+    D = 2.357
+    E = 8.287e-15+1.034e-07i
+D warm-start:
+    2.3569
+
+E warm-start:
+   8.2867e-15 + 1.0341e-07i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.397
+    E = 4.177e-14-2.751e-08i
+D warm-start:
+    2.3974
+
+E warm-start:
+   4.1773e-14 - 2.7509e-08i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.759
+    E = 4.904e-14+5.861e-07i
+D warm-start:
+    2.7586
+
+E warm-start:
+   4.9041e-14 + 5.8607e-07i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.337
+    E = -1.9e-14-1.459e-06i
+D warm-start:
+    2.3369
+
+E warm-start:
+  -1.8998e-14 - 1.4587e-06i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 1.917
+    E = 6.916e-16-2.651e-05i
+D warm-start:
+    1.9167
+
+E warm-start:
+   6.9162e-16 - 2.6508e-05i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.5657
+    E = -3.947e-16-0.0003879i
+D warm-start:
+    0.5657
+
+E warm-start:
+  -3.9468e-16 - 3.8790e-04i
+
+  [expand] eta = 2 -> true (slack = 0)
+    D = 0.2807
+    E = -1.778e-14-0.0004809i
+IQC_reduced_combinedPI_eta_bisection: hit etaHardCap = 2 while still feasible; stopping expansion.
+[Warning: Still feasible at eta = 2 (etaHardCap/maxExpansions reached): returned
+eta is a lower bound on the true maximum.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 191)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',191,0)">line 191</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est>multiplier_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 611)" style="font-weight:bold">c_IQCcontrolSynW2Est>multiplier_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',611,0)">line 611</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 358)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',358,0)">line 358</a>)] 
+Order 20: ||W1 S||_inf = 150.047, certified eta = 2 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
