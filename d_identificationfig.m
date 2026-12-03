@@ -34,14 +34,15 @@ for i = ops
         'HandleVisibility', 'off');
 end
 plot(nan, nan, 'Color', [0 0 0 .6], 'LineWidth', 0.75,'linestyle','--',  'DisplayName', '$G_i(j\omega)$');
-plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1,'linestyle','-', 'DisplayName', '$\hat{P}(j\omega,\textbf{\rho},\theta_i)$');
+plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1, 'LineStyle', '-', ...
+    'DisplayName', '$\hat{P}(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
 xlim(f_top)
 yl = ylim;
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
     'FaceAlpha', 0.1, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 uistack(hb, 'bottom');   ylim(yl)
 xlabel(''); xticklabels({}); ylabel('Magnitude (dB)'); grid on
-lg1 = legend('Interpreter', 'latex', 'Location', 'best');
+lg1 = legend('Interpreter', 'latex', 'Location', 'south');
 
 % ----- Bottom: residual variation and uncertainty filter -----
 ax2 = nexttile; hold on
