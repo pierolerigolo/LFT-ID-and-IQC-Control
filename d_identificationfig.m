@@ -33,15 +33,15 @@ for i = ops
     utils.magplot(frd(L.Gdm(i), w_id), 'Color', color(i, :), 'LineStyle', '-', 'LineWidth', 1, ...
         'HandleVisibility', 'off');
 end
-plot(nan, nan, 'Color', [0 0 0 .6], 'LineWidth', 0.75,'linestyle','--',  'DisplayName', '$G_i(j\omega)$');
+plot(nan, nan, 'Color', [0.4 0.4 0.4], 'LineWidth', 0.75,'linestyle','--',  'DisplayName', '$G_i(j\omega)$');   % grey: legends do not always render alpha
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1, 'LineStyle', '-', ...
-    'DisplayName', '$\hat{P}(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
+    'DisplayName', '$\hat{P}_d(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
 xlim(f_top)
 yl = ylim;
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
     'FaceAlpha', 0.1, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 uistack(hb, 'bottom');   ylim(yl)
-xlabel(''); xticklabels({}); ylabel('Magnitude (dB)'); grid on
+xticks([20 30 50 75 100]); xlabel(''); ylabel('Magnitude (dB)'); grid on   % own x-range (15-120 Hz): tick labels kept
 lg1 = legend('Interpreter', 'latex', 'Location', 'south');
 
 % ----- Bottom: residual variation and uncertainty filter -----
