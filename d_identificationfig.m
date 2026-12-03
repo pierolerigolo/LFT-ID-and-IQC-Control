@@ -29,12 +29,12 @@ tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax1 = nexttile; hold on
 w_id = 2*pi*logspace(log10(f_top(1)), log10(f_top(2)), 600);   % model evaluated on a fine grid
 for i = ops
-    utils.magplot(L.GFRF_cell{i}, 'Color', color(i, :), 'LineWidth', 0.75, 'HandleVisibility', 'off');
-    utils.magplot(frd(L.Gdm(i), w_id), 'Color', color(i, :), 'LineStyle', '--', 'LineWidth', 1.2, ...
+    utils.magplot(L.GFRF_cell{i}, 'Color', [color(i, :) .6], 'LineWidth', 0.75,'linestyle','--', 'HandleVisibility', 'off');
+    utils.magplot(frd(L.Gdm(i), w_id), 'Color', color(i, :), 'LineStyle', '-', 'LineWidth', 1, ...
         'HandleVisibility', 'off');
 end
-plot(nan, nan, 'k-',  'DisplayName', 'Measured');
-plot(nan, nan, 'k--', 'DisplayName', 'Identified');
+plot(nan, nan, 'Color', [0 0 0 .6], 'LineWidth', 0.75,'linestyle','--',  'DisplayName', '$G_i(j\omega)$');
+plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1,'linestyle','-', 'DisplayName', '$\hat{P}(j\omega,\textbf{\rho},\theta_i)$');
 xlim(f_top)
 yl = ylim;
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
@@ -46,12 +46,12 @@ lg1 = legend('Interpreter', 'latex', 'Location', 'best');
 % ----- Bottom: residual variation and uncertainty filter -----
 ax2 = nexttile; hold on
 for i = 1:nOP
-    utils.magplot((L.GLTI(1, i) - L.GLTImean)/L.GLTImean, 'Color', color(i, :), 'LineWidth', 0.5, ...
+    utils.magplot((L.GLTI(1, i) - L.GLTImean)/L.GLTImean, 'Color', color(i, :), 'LineWidth', 0.75, ...
         'HandleVisibility', 'off');
 end
-utils.magplot(L.W2frd, 'Color', 'k', 'LineWidth', 1.5, 'HandleVisibility', 'off');
-plot(nan, nan, '-', 'Color', [0.6 0.6 0.6], 'LineWidth', 0.5, 'DisplayName', '$|(R_i-\bar{R})/\bar{R}|$');
-plot(nan, nan, 'k-', 'LineWidth', 1.5, 'DisplayName', '$|W_2|$');
+utils.magplot(L.W2frd, 'Color', [0 0 0], 'LineWidth', 1.5,'Linestyle','--', 'HandleVisibility', 'off');
+plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 0.75, 'DisplayName', '$|(R_i-\bar{R})/\bar{R}|$');
+plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1.5,'Linestyle','--', 'DisplayName', '$|W_2|$');
 xlim(f_bot); xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)'); grid on
 lg2 = legend('Interpreter', 'latex', 'Location', 'best');
 
