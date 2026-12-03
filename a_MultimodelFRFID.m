@@ -52,11 +52,24 @@ for i = 1:nOP
 
     GFRF(1, i) = frd(GFRF_cell{i}.ResponseData, GFRF_cell{1}.Frequency, Ts); %#ok<SAGROW>
 end
-bo=bodeoptions;
-bo.FreqUnits='Hz';
-figure; bode(GFRF_cell{:},bo); grid on; legend('location','best')
+%%
+close all
+figure('position',[969,593,442,211]);
+color=orderedcolors("gem");
+fill([25 25 75 75],[-30 30 30 -30],'k','FaceAlpha',0.1,'EdgeColor','none','HandleVisibility','off')
+for i=1:length(GFRF_cell)
+    utils.magplot(GFRF_cell{i},'DisplayName',sprintf('$G_%d(j\\omega)$',i)); grid on;
+end
 xlim([10 500])
-exportgraphics(gcf,fullfile('plots','GFRF.jpg'),'Resolution',300)
+ylim([-25 25])
+fontsize(16,'points')
+ax = gca;
+ax.FontSize = 13;                  % tick labels
+ax.LabelFontSizeMultiplier = 16/13;    % axis labels = tick label size (default is 1.1x)
+legend('Position',[0.331903945266931,0.257081791774958,0.1766898470227,0.299052134509335], ...
+       'Interpreter','latex','FontSize',13)
+fontname('CMU Serif')
+exportgraphics(gcf,fullfile('plots','frf_multimodel.pdf'),'ContentType','vector')
 %% Save
 if save_output
     save(outfile, 'GFRF_cell', 'GFRF', 'd', 'realmass')
