@@ -58,8 +58,8 @@ lg2 = legend('Interpreter', 'latex', 'Location', 'best');
 % ----- Style -----
 fontname(gcf, 'CMU Serif')
 for ax = [ax1, ax2]
-    ax.FontSize = 16;
-    ax.LabelFontSizeMultiplier = 1;
+    ax.FontSize = 13;                      % tick labels
+    ax.LabelFontSizeMultiplier = 16/13;    % axis labels 16 pt (default is 1.1x)
 end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vector')
