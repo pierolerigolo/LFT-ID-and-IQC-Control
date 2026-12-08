@@ -54,7 +54,7 @@ utils.magplot(L.W2frd, 'Color', [0 0 0], 'LineWidth', 1.5,'Linestyle','--', 'Han
 plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 0.75, 'DisplayName', '$|(R_i-\bar{R})/\bar{R}|$');
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1.5,'Linestyle','--', 'DisplayName', '$|W_2|$');
 xlim(f_bot); xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)'); grid on
-lg2 = legend('Interpreter', 'latex', 'Location', 'best');
+lg2 = legend('Interpreter', 'latex', 'Position',[0.250763114998243,0.377613633329218,0.258643448083109,0.108181817603834]);
 
 % ----- Style -----
 fontname(gcf, 'CMU Serif')
