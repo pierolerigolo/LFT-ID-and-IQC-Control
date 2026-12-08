@@ -27,7 +27,9 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0';   % from b_LFTdmhatEstimate (dmhat fixed, 0)
 
-usesavedcont=false;
+usesavedcont=true;
+% best nominal-performance EST controller of the sweep (order 16, -44 dB, eta0 0.10, eta 0.46)
+savedcont_file='EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46_multi_freq';
 
 orderK_list   = 22:4:34;     % controller orders to synthesise
 Ts            = 0.001;
@@ -413,7 +415,7 @@ end
 colors = lines(max(3, nOP));
 % use a loaded K_final
 if usesavedcont
-    savedcont=load(fullfile('data','controller/','LFT_GFRF_GdmGLTIW2opt_1110_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai0.35_etaf0.36_multi_freq.mat'));
+    savedcont=load(fullfile('Data','controller',[savedcont_file,'.mat']));
     K_final=savedcont.K_final;
     orderK=savedcont.orderK;
     eta=savedcont.eta;
