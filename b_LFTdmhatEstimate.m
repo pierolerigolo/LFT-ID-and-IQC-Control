@@ -96,7 +96,14 @@ fprintf('mass channel of GLFT = eps/dm_bound: eta in the c scripts = |dm - dmhat
 GFRF_raw = L.GFRF;
 GFRF     = GFRF_raw;
 wF       = GFRF_raw.Frequency;
-Gn_F     = squeeze(interp(Gn, wF).ResponseData);     % G_nom on the FRF grid (linear interp.)
+if isfield(L, 'Gdmnom')
+    Gn_F = squeeze(freqresp(L.Gdmnom, wF));         % G_nom exactly on the FRF grid
+else
+    Gn_F = squeeze(interp(Gn, wF).ResponseData);    % older b files: linear interp. (NaN outside w_lft)
+end
+if any(~isfinite(Gn_F))
+    error('G_nom is not finite on %d FRF frequencies (FRF grid outside the synthesis grid?)', nnz(~isfinite(Gn_F)));
+end
 for i = 1:nOP
     dmhat_i = dm_i(i) + eps_test*dm_bound;
     GFRF.ResponseData(1, i, :) = squeeze(GFRF_raw.ResponseData(1, i, :)).*(1 + dmhat_i*Gn_F);

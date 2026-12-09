@@ -91,10 +91,12 @@ end
 [~, k]  = min(abs(w_lft - 2*pi*f_dist));
 w_lft(k) = 2*pi*f_dist;
 if ~isempty(f_dense_band)
-    w_lft   = [w_lft(:); 2*pi*(f_dense_band(1):df_dense:f_dense_band(2)).'];
+    w_dense = 2*pi*(f_dense_band(1):df_dense:f_dense_band(2)).';
+    w_dense = w_dense(min(abs(w_dense - w_lft(:).'), [], 2) > 1e-6);   % drop the copies of grid points (f_dist)
+    w_lft   = [w_lft(:); w_dense];
     gridtag = sprintf('%s_d%g', gridtag, f_dist);
 end
-w_lft   = unique(round(w_lft, 9));      % f_dist only once
+w_lft   = unique(w_lft);   % no rounding: it moved the 500 Hz point above the FRF range
 fprintf('synthesis grid: %d points, %d in %g-%g Hz\n', numel(w_lft), ...
     nnz(w_lft >= 2*pi*(f_dist - 1) & w_lft <= 2*pi*(f_dist + 1)), f_dist - 1, f_dist + 1);
 inrange = w_lft >= min(GFRF.Frequency) & w_lft <= max(GFRF.Frequency);   % no extrapolation
