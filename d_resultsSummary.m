@@ -71,14 +71,18 @@ for t = 1:2
         Gi = interp(pan{t, 2}(i), wplot);
         utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', lab(i));
     end
-    xline(80, '--', 'Color', [0.6 0.6 0.6], 'HandleVisibility', 'off');
+    hx = xline(80, '--', 'Color', [0.7 0.7 0.7], 'LineWidth', 0.75, 'HandleVisibility', 'off');
+    uistack(hx, 'bottom');   % 80 Hz marker drawn below the curves
     xlim([10 500]); ylabel('Magnitude (dB)'); grid on
     legend off
 end
 xlabel(ax(1), ''); xticklabels(ax(1), {});
 xlabel(ax(2), 'Frequency (Hz)');
 linkaxes(ax, 'y');
-lg = legend(ax(1), 'Interpreter', 'latex', 'Location', 'southwest');
+ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   % linked: same on both tiles
+% legend in the empty lower-left part of the bottom tile (below the curves, left of the notch)
+lg = legend(ax(2), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
+lg.ItemTokenSize = [12 18];   % shorter line samples
 fontname(gcf, 'CMU Serif')
 for t = 1:2
     ax(t).FontSize = 16;
