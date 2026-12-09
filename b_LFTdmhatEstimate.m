@@ -41,7 +41,7 @@
 clear; close all; clc
 
 %% Config
-lftname      = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb';
+lftname      = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80';
 dmhat_mode   = "fixed";    % "fixed" | "range"
 dmhat_design = 0;          % dmhat of the "fixed" LFT (identified-mass units)
 eps_test     = 0;          % estimate error used to compensate the measured FRFs (fraction of dm_bound)

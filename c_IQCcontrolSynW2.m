@@ -42,7 +42,7 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80';   % gain-corrected id
 
-usesavedcont=false;
+usesavedcont=true;
 
 orderK_list   = 16:18;     % controller orders to synthesise
 Ts            = 0.001;
@@ -399,7 +399,7 @@ end
 colors = lines(max(3, nOP));
 % use a loaded K_final
 if usesavedcont
-    savedcont=load(fullfile('data','controller/','LFT_GFRF_GdmGLTIW2opt_1110_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai0.35_etaf0.36_multi_freq.mat'));
+    savedcont=load(fullfile('data','controller/','LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq.mat'));
     K_final=savedcont.K_final;
     orderK=savedcont.orderK;
     eta=savedcont.eta;
