@@ -1,0 +1,335 @@
+
+===== Controller order 16, peak_extra 2000, eta0 0.2 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.03 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.07 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1811.127395 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.96 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.896488 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.19 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.805712 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.84 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.797922 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.81 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.788730 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.96 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.789112 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.20 s
+
+  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 7, obj = 1.788730; last iter 8, obj = 1.789112)
+  --> Saved K_stage{2}
+  --> Advancing to Stage 3
+Iter   9 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.167
+    E = 2.333e-15-3.932e-08i
+D warm-start:
+    1.1666
+
+E warm-start:
+   2.3333e-15 - 3.9321e-08i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 1.458
+    E = 1.093e-14-3.716e-05i
+D warm-start:
+    1.4577
+
+E warm-start:
+   1.0934e-14 - 3.7164e-05i
+
+  [expand] eta = 0.4 -> false (slack = 0)
+D warm-start:
+    1.4577
+
+E warm-start:
+   1.0934e-14 - 3.7164e-05i
+
+  [bisect  1] eta = 0.3 -> true (slack = 0)
+    D = 2.059
+    E = 1.33e-15-7.974e-05i
+D warm-start:
+    2.0593
+
+E warm-start:
+   1.3298e-15 - 7.9739e-05i
+
+  [bisect  2] eta = 0.35 -> false (slack = 0)
+D warm-start:
+    2.0593
+
+E warm-start:
+   1.3298e-15 - 7.9739e-05i
+
+  [bisect  3] eta = 0.325 -> false (slack = 0)
+D warm-start:
+    2.0593
+
+E warm-start:
+   1.3298e-15 - 7.9739e-05i
+
+  [bisect  4] eta = 0.3125 -> false (slack = 0)
+D warm-start:
+    2.0593
+
+E warm-start:
+   1.3298e-15 - 7.9739e-05i
+
+  [bisect  5] eta = 0.30625 -> false (slack = 0)
+D warm-start:
+    2.0593
+
+E warm-start:
+   1.3298e-15 - 7.9739e-05i
+
+  [bisect  6] eta = 0.303125 -> true (slack = 0)
+    D = 2.418
+    E = -9.671e-15-7.403e-05i
+D warm-start:
+    2.4183
+
+E warm-start:
+  -9.6710e-15 - 7.4034e-05i
+
+  [bisect  7] eta = 0.304688 -> true (slack = 0)
+    D = 2.705
+    E = -1.136e-14-5.943e-05i
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.304688
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -3.4626
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 3: back to the last solved one
+D warm-start:
+    2.7051
+
+E warm-start:
+  -1.1355e-14 - 5.9426e-05i
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 2.978
+    E = 8.48e-16-3.065e-05i
+D warm-start:
+    2.9784
+
+E warm-start:
+   8.4801e-16 - 3.0647e-05i
+
+  [expand] eta = 0.3047 -> true (slack = 0)
+    D = 3.583
+    E = -3.161e-15-2.735e-05i
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [expand] eta = 0.6094 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  1] eta = 0.457031 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  2] eta = 0.380859 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  3] eta = 0.342773 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  4] eta = 0.32373 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  5] eta = 0.314209 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  6] eta = 0.309448 -> false (slack = 0)
+D warm-start:
+    3.5830
+
+E warm-start:
+  -3.1610e-15 - 2.7353e-05i
+
+  [bisect  7] eta = 0.307068 -> false (slack = 0)
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.304688
+Order 16: ||W1 S||_inf = 1.336, certified eta = 0.3047 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 16, peak_extra 2000, eta0 0.2, eta 0.305 -----
+K poles: max |z| = 0.99956
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                    <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                    <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 + dm est.</strong>      -43.921           2.426          2.708           1             62.684        13.381      0.214         2.205           11.453        31.177           0     
+
+Metrics copied to the clipboard (tab separated).
+                          <strong>|S| at 80 Hz (dB) - W2 + dm est.</strong>
+                          <strong>________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                 -46.3              
+    <strong>OP2 (2.10 kg)     </strong>                 -43.9              
+    <strong>OP3 (5.90 kg)     </strong>                 -44.1              
+    <strong>OP4 (7.60 kg)     </strong>                 -44.4              
+    <strong>Worst (max dB)    </strong>                 -43.9              
+    <strong>Best (min dB)     </strong>                 -46.3              
+    <strong>Mean              </strong>                 -44.7              
+    <strong>Spread (max - min)</strong>                   2.4              
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+[Warning: OP1 (0.00 kg): |L| = 1.14 at the first FRF frequency (10.0 Hz): the
+encirclement count assumes L small below it.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.nyquistcheck', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m', 92)" style="font-weight:bold">utils.nyquistcheck</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m',92,0)">line 92</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 392)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',392,0)">line 392</a>)] 
+[Warning: OP3 (5.90 kg): |L| = 0.74 at the first FRF frequency (10.0 Hz): the
+encirclement count assumes L small below it.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.nyquistcheck', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m', 92)" style="font-weight:bold">utils.nyquistcheck</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m',92,0)">line 92</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 392)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',392,0)">line 392</a>)] 
+[Warning: Nominal: |L| = 0.61 at the first FRF frequency (10.0 Hz): the
+encirclement count assumes L small below it.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.nyquistcheck', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m', 92)" style="font-weight:bold">utils.nyquistcheck</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m',92,0)">line 92</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 392)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',392,0)">line 392</a>)] 
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>    32.446    0.27512     11.209       171.05       0        true   
+    <strong>OP2 (2.10 kg)</strong>    32.303    0.39393     8.0915       168.51       0        true   
+    <strong>OP3 (5.90 kg)</strong>    262.19    0.25005      12.04       174.67       0        true   
+    <strong>OP4 (7.60 kg)</strong>    482.06    0.21427     13.381       178.23       0        true   
+    <strong>Nominal      </strong>    30.878    0.45568     6.8267       170.18       0        true   
+
