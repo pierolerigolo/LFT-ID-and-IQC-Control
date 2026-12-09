@@ -1,6 +1,6 @@
 %% d_resultsSummary  -  Paper results: synthesis numbers, sensitivity figure, LaTeX table
 %
-%   Robust controller          : W2 nominal performance + robust stability, 1110gc id (no compensation)
+%   Robust controller          : W2 nominal performance + robust stability, 1110gc id with dense grid at 80 Hz (_d80), no compensation
 %   Parameter-dependent        : EST controller (estfix0 LFT), compensation u = (1 + dmhat G_nom) u_K
 %                                implemented with the estimate of each operating point
 %   Both are evaluated on the measured FRFs of the four operating points:
@@ -13,7 +13,7 @@ clear; close all; clc
 
 %% Config
 idname  = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0';   % b_LFTdmhatEstimate output
-file_rob = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';
+file_rob = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';
 file_pd  = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46_multi_freq';
 omega_d = 2*pi*80;
 S_notch_dB = -20;        % notch width: band around 80 Hz where |S| < S_notch_dB on every operating point
