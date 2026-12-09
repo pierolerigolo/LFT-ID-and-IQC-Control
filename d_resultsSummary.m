@@ -79,7 +79,7 @@ end
 xlabel(ax(1), ''); xticklabels(ax(1), {});
 xlabel(ax(2), 'Frequency (Hz)');
 linkaxes(ax, 'y');
-ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   % linked: same on both tiles
+ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   yticks(ax(2), -60:20:0);   % limits linked, ticks per axes
 % legend in the empty lower-left part of the bottom tile (below the curves, left of the notch)
 lg = legend(ax(2), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
 lg.ItemTokenSize = [12 18];   % shorter line samples
