@@ -42,7 +42,8 @@ clear; close all; clc
 
 %% Config
 f_dist       = 40;   % disturbance frequency (Hz) of the b file (80 or 40)
-lftname      = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin10_hyb_d%d', f_dist, f_dist);
+f_min        = 5;    % lower end of the b grid (Hz): 10 for the previous files
+lftname      = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);
 dmhat_mode   = "fixed";    % "fixed" | "range"
 dmhat_design = 0;          % dmhat of the "fixed" LFT (identified-mass units)
 eps_test     = 0;          % estimate error used to compensate the measured FRFs (fraction of dm_bound)

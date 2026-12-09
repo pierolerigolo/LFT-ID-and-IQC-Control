@@ -41,7 +41,8 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (run b_LFT2ndorderID with the same f_dist first)
-idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin10_hyb_d%d', f_dist, f_dist);   % gain-corrected id
+f_min  = 5;    % lower end of the b grid (Hz): 10 for the previous files
+idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);   % gain-corrected id
 
 usesavedcont=false;
 
