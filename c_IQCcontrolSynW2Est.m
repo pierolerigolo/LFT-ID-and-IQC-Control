@@ -25,7 +25,11 @@ close all; clc; clear; clear("yalmip");
 % idname ='LFT_GFRF_GdmGLTIW2opthpf75fl40_1028_etfe_50hz';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
-idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0';   % from b_LFTdmhatEstimate (dmhat fixed, 0)
+f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (b_LFT2ndorderID and b_LFTdmhatEstimate with the same f_dist first)
+idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin10_hyb_d%d_estfix0', f_dist, f_dist);   % from b_LFTdmhatEstimate (dmhat fixed, 0)
+% robust (W2, no compensation) controller shown for comparison in the analysis ('' = none)
+W2ref_file = '';   % 40 Hz: set it once c_IQCcontrolSynW2 has run at 40 Hz
+% W2ref_file = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';   % 80 Hz
 
 usesavedcont=false;
 % best nominal-performance EST controller of the sweep (order 16, -44 dB, eta0 0.10, eta 0.46)
@@ -41,9 +45,9 @@ cl_check      = true;        % accept a controller only if K is OL stable AND L 
                              % encircle -1 on any measured FRF (utils.encirclements)
 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
-omega_d       = 80*2*pi;   % disturbance frequency (rad/s)
+omega_d       = f_dist*2*pi;   % disturbance frequency (rad/s)
 floor_gain    = 0.5;
-peak_extra_list    = [1500 2000 3000];   % W1 peak -44 / -46 / -50 dB (d80 sweep)
+peak_extra_list    = [1500 2000 3000];   % W1 peak -44 / -46 / -50 dB
 zeta_d        = 0.001;
 zeta_n        = 0.0001;
 
@@ -440,7 +444,7 @@ exportgraphics(gcf,fullfile('plots','w2est_sensstage.pdf'),'ContentType','vector
 figure; hold on
 comparewithELI=false;
 comparewitholdLPV=false;     % LPV / ellipses run WITHOUT the compensator: evaluated on GFRF_raw
-comparewithW2=true;          % W2 controller without compensation (1110gc), on GFRF_raw
+comparewithW2=~isempty(W2ref_file);   % W2 controller without compensation (1110gc), on GFRF_raw
 eps_plot = [];               % e.g. [-eta0_list(1), eta0_list(1)]: wrong estimate, dashed    % estimation errors shown dashed (fraction of dm_bound); [] = none
 EST  = load(fullfile('Data', sprintf('%s.mat', idname)), 'dm_i', 'Gn');
 wF   = GFRF_raw.Frequency;
@@ -465,7 +469,7 @@ for i = 1:nOP
         utils.magplot(inv(1 + KSOA*GFRF_raw(i)), 'Color', [colors(i, :) .3],'linestyle','--', 'DisplayName', 'S SOA ELI OP'+string(i));
     end
     if comparewithW2
-        W2save=load(fullfile('data','controller','LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq.mat'));
+        W2save=load(fullfile('Data','controller',[W2ref_file,'.mat']));
         utils.magplot(inv(1 + W2save.K_final*GFRF_raw(i)), 'Color', [colors(i, :) .3],'linestyle',':', ...
             'DisplayName', sprintf('S W2 no comp. (\\eta = %.3g) OP%d', W2save.eta, i));
     end

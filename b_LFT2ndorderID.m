@@ -23,17 +23,19 @@ clear; close all; clc
 expname = '1110gc_etfe';   % GFRF_iddata_<expname>.mat from a_MultimodelFRFID (0 kg from 2026-11-10)
 fmin_dm = 25;            % band (Hz) used to fit G_dm
 fmax_dm = 75;
-f_dist  = 80;            % disturbance frequency (Hz) targeted by W1: a grid point
+f_dist  = 40;            % disturbance frequency (Hz) targeted by W1: a grid point (80 or 40)
 f_min   = 10;             % lower end (Hz) of the synthesis grid (upper end: Nyquist)
 grid_type    = "hybrid";  % "log": log grid + dense 25-100 Hz grid
                           % "hybrid": log f_min..f_split_grid, linear above (finer at high frequency)
 n_grid       = 300;       % number of grid points (practical maximum for YALMIP)
 f_split_grid = 20;        % "hybrid": log below, linear above (Hz)
 n_grid_log   = 30;        % "hybrid": points f_min..f_split_grid
-f_dense_band = [79.5 80.5];   % extra points around f_dist (Hz) so that the narrow W1 peak
-                              % (-3 dB band 79.92-80.08 Hz) is sampled on both sides and the
-                              % notch of K cannot drift between grid points ([] = none)
-df_dense     = 0.05;          % spacing of those points (Hz): 21 points, total ~320
+f_dense_band = f_dist + [-0.5 0.5]*f_dist/80;   % extra points around f_dist (Hz) so that the
+                              % narrow W1 peak (-3 dB band f_dist*(1 +/- zeta_d), 79.92-80.08 Hz
+                              % at 80 Hz) is sampled on both sides and the notch of K cannot drift
+                              % between grid points ([] = none). Scaled with f_dist: same number of
+                              % points per W1 bandwidth (79.5-80.5 Hz at 80, 39.75-40.25 Hz at 40)
+df_dense     = 0.05*f_dist/80;    % spacing of those points (Hz): 21 points, total ~320
 
 w2_type = "frequency";   % "frequency": pointwise bound W1opt, "fit": rational fit W1
 nW2     = 2;             % order of the ucover fit (used by "fit"; ucover always fits)

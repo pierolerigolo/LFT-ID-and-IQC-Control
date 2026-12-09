@@ -40,9 +40,10 @@ close all; clc; clear; clear("yalmip");
 % idname ='LFT_GFRF_GdmGLTIW2opthpf75fl40_1028_etfe_50hz';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
-idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80';   % gain-corrected id
+f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (run b_LFT2ndorderID with the same f_dist first)
+idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin10_hyb_d%d', f_dist, f_dist);   % gain-corrected id
 
-usesavedcont=true;
+usesavedcont=false;
 
 orderK_list   = 16:18;     % controller orders to synthesise
 Ts            = 0.001;
@@ -54,7 +55,7 @@ cl_check      = true;        % accept a controller only if K is OL stable AND L 
                              % encircle -1 on any measured FRF (utils.encirclements)
 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
-omega_d       = 80*2*pi;   % disturbance frequency (rad/s)
+omega_d       = f_dist*2*pi;   % disturbance frequency (rad/s)
 floor_gain    = 0.5;
 peak_extra_list    = [ 500 ];
 zeta_d        = 0.001;
@@ -423,7 +424,7 @@ exportgraphics(gcf,fullfile('plots','w2sensstaeg.pdf'),'ContentType','vector')
 
 figure; hold on
 comparewithELI=false;
-comparewitholdLPV=true;
+comparewitholdLPV=(f_dist == 80);   % old 82 Hz LPV controller: only meaningful at 80 Hz
 for i = 1:nOP
     utils.magplot(inv(1 + K_final*GFRF(i)), 'Color', colors(i, :), 'DisplayName', 'S OP'+string(i));
     if comparewitholdLPV
