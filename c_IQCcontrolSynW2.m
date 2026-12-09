@@ -40,11 +40,11 @@ close all; clc; clear; clear("yalmip");
 % idname ='LFT_GFRF_GdmGLTIW2opthpf75fl40_1028_etfe_50hz';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
-idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb';   % gain-corrected id
+idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80';   % gain-corrected id
 
 usesavedcont=false;
 
-orderK_list   = 18;     % controller orders to synthesise
+orderK_list   = 16:18;     % controller orders to synthesise
 Ts            = 0.001;
 seed          = 22;
 gainfile      = '';          % optional: gain_corr file applied to the LFT output (with an
