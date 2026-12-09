@@ -1,0 +1,204 @@
+
+===== Controller order 16, peak_extra 1500, eta0 0.2 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.98 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.2 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.01 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.632272 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.085 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.78 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.477210 | eta = 0.2 | K OL unstable (1 pole(s) |z| = 1.152 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.67 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code -1: Unknown error (<a href="yalmip.github.io/inside/debug">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.568
+    E = 1.226e-15+1e-08i
+D warm-start:
+    1.5676
+
+E warm-start:
+   1.2264e-15 + 1.0002e-08i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.026
+    E = 9.879e-14+2.389e-06i
+D warm-start:
+    2.0263
+
+E warm-start:
+   9.8794e-14 + 2.3892e-06i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.185
+    E = -2.897e-15+6.728e-06i
+D warm-start:
+    2.1848
+
+E warm-start:
+  -2.8970e-15 + 6.7283e-06i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 1.786
+    E = 1.062e-15-3.676e-05i
+D warm-start:
+    1.7861
+
+E warm-start:
+   1.0624e-15 - 3.6761e-05i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.6388
+    E = 1.142e-15-0.000737i
+D warm-start:
+    0.6388
+
+E warm-start:
+   1.1418e-15 - 7.3701e-04i
+
+  [expand] eta = 2 -> false (slack = 0)
+D warm-start:
+    0.6388
+
+E warm-start:
+   1.1418e-15 - 7.3701e-04i
+
+  [bisect  1] eta = 1.8 -> true (slack = 0)
+    D = 0.4051
+    E = 9.876e-17-0.000642i
+D warm-start:
+    0.4051
+
+E warm-start:
+   9.8761e-17 - 6.4198e-04i
+
+  [bisect  2] eta = 1.9 -> false (slack = 0)
+D warm-start:
+    0.4051
+
+E warm-start:
+   9.8761e-17 - 6.4198e-04i
+
+  [bisect  3] eta = 1.85 -> false (slack = 0)
+D warm-start:
+    0.4051
+
+E warm-start:
+   9.8761e-17 - 6.4198e-04i
+
+  [bisect  4] eta = 1.825 -> true (slack = 0)
+    D = 0.6887
+    E = -4.931e-16-0.0004096i
+D warm-start:
+    0.6887
+
+E warm-start:
+  -4.9306e-16 - 4.0963e-04i
+
+  [bisect  5] eta = 1.8375 -> true (slack = 0)
+    D = 0.5283
+    E = 1.361e-15-0.0005763i
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 1.8375
+Order 16: ||W1 S||_inf = 100.609, certified eta = 1.838 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 16, peak_extra 1500, eta0 0.2, eta 1.84 -----
+K poles: max |z| = 0.99450
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                    <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                    <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 + dm est.</strong>       -3.148           0.824         104.75           3               40           1.06       0.885           0             -16.122        8.063           0     
+
+Metrics copied to the clipboard (tab separated).
+                          <strong>|S| at 40 Hz (dB) - W2 + dm est.</strong>
+                          <strong>________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                    -4              
+    <strong>OP2 (2.10 kg)     </strong>                  -3.7              
+    <strong>OP3 (5.90 kg)     </strong>                  -3.1              
+    <strong>OP4 (7.60 kg)     </strong>                  -3.2              
+    <strong>Worst (max dB)    </strong>                  -3.1              
+    <strong>Best (min dB)     </strong>                    -4              
+    <strong>Mean              </strong>                  -3.5              
+    <strong>Spread (max - min)</strong>                   0.8              
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>     20.42    0.88514      1.0597       141.1       0        true   
+    <strong>OP2 (2.10 kg)</strong>     20.42    0.89434     0.96996      149.64       0        true   
+    <strong>OP3 (5.90 kg)</strong>    75.967    0.93708     0.56443     -144.01       0        true   
+    <strong>OP4 (7.60 kg)</strong>    73.615    0.92344     0.69184     -158.38       0        true   
+    <strong>Nominal      </strong>    20.059    0.91858     0.73767      146.34       0        true   
+

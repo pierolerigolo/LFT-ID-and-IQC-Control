@@ -1,0 +1,188 @@
+
+===== Controller order 16, peak_extra 1500, eta0 0.05 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.22 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.08 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.665817 | eta = 0.05 | K OL unstable (1 pole(s) |z| = 1.068 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.53 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.493185 | eta = 0.05 | K OL unstable (1 pole(s) |z| = 1.138 at 0 Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.80 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code -1: Unknown error (<a href="yalmip.github.io/inside/debug">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.435
+    E = 4.364e-15+5.522e-09i
+D warm-start:
+    1.4351
+
+E warm-start:
+   4.3638e-15 + 5.5218e-09i
+
+  [expand] eta = 0.05 -> true (slack = 0)
+    D = 1.741
+    E = 1.342e-14+8.114e-08i
+D warm-start:
+    1.7414
+
+E warm-start:
+   1.3421e-14 + 8.1137e-08i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.114
+    E = 1.181e-13+2.546e-07i
+D warm-start:
+    2.1141
+
+E warm-start:
+   1.1807e-13 + 2.5457e-07i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.223
+    E = -1.236e-14+1.364e-06i
+D warm-start:
+    2.2232
+
+E warm-start:
+  -1.2355e-14 + 1.3645e-06i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.039
+    E = 3.047e-14+1.888e-06i
+D warm-start:
+    2.0394
+
+E warm-start:
+   3.0472e-14 + 1.8880e-06i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 2.551
+    E = 8.662e-17-1.276e-05i
+D warm-start:
+    2.5507
+
+E warm-start:
+   8.6624e-17 - 1.2759e-05i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.5964
+    E = 4.617e-15-0.0004484i
+D warm-start:
+    0.5964
+
+E warm-start:
+   4.6166e-15 - 4.4842e-04i
+
+  [expand] eta = 2 -> true (slack = 0)
+    D = 0.2654
+    E = -5.294e-17-0.0005288i
+IQC_reduced_combinedPI_eta_bisection: hit etaHardCap = 2 while still feasible; stopping expansion.
+[Warning: Still feasible at eta = 2 (etaHardCap/maxExpansions reached): returned
+eta is a lower bound on the true maximum.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 191)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',191,0)">line 191</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est>multiplier_bisection', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 637)" style="font-weight:bold">c_IQCcontrolSynW2Est>multiplier_bisection</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',637,0)">line 637</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('c_IQCcontrolSynW2Est', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m', 364)" style="font-weight:bold">c_IQCcontrolSynW2Est</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\c_IQCcontrolSynW2Est.m',364,0)">line 364</a>)] 
+Order 16: ||W1 S||_inf = 145.421, certified eta = 2 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 16, peak_extra 1500, eta0 0.05, eta 2 -----
+K poles: max |z| = 0.97888
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                    <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                    <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 + dm est.</strong>       -0.272           0.063         145.87           3               40          0.095       0.989           0             -36.487       -16.415          0     
+
+Metrics copied to the clipboard (tab separated).
+                          <strong>|S| at 40 Hz (dB) - W2 + dm est.</strong>
+                          <strong>________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                  -0.3              
+    <strong>OP2 (2.10 kg)     </strong>                  -0.3              
+    <strong>OP3 (5.90 kg)     </strong>                  -0.3              
+    <strong>OP4 (7.60 kg)     </strong>                  -0.3              
+    <strong>Worst (max dB)    </strong>                  -0.3              
+    <strong>Best (min dB)     </strong>                  -0.3              
+    <strong>Mean              </strong>                  -0.3              
+    <strong>Spread (max - min)</strong>                   0.1              
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>    21.439    0.98913    0.094975      150.48       0        true   
+    <strong>OP2 (2.10 kg)</strong>    21.762    0.99069    0.081279      152.97       0        true   
+    <strong>OP3 (5.90 kg)</strong>    94.558    0.99199     0.06985     -164.06       0        true   
+    <strong>OP4 (7.60 kg)</strong>    84.495    0.99059    0.082095     -169.54       0        true   
+    <strong>Nominal      </strong>    92.418    0.99188    0.070852     -163.73       0        true   
+
