@@ -27,7 +27,7 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0';   % from b_LFTdmhatEstimate (dmhat fixed, 0)
 
-usesavedcont=true;
+usesavedcont=false;
 % best nominal-performance EST controller of the sweep (order 16, -44 dB, eta0 0.10, eta 0.46)
 savedcont_file='EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.38_multi_freq';
 
@@ -43,7 +43,7 @@ cl_check      = true;        % accept a controller only if K is OL stable AND L 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
 omega_d       = 80*2*pi;   % disturbance frequency (rad/s)
 floor_gain    = 0.5;
-peak_extra_list    = [1500 ];
+peak_extra_list    = [1500 2000 3000];   % W1 peak -44 / -46 / -50 dB (d80 sweep)
 zeta_d        = 0.001;
 zeta_n        = 0.0001;
 
@@ -83,7 +83,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw', 'realmass')
 eta_cap             = 2;           % largest eta searched by the bisection (2 = error twice the mass half-range)
-eta0_list           = [0.1];         % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
+eta0_list           = [0.05 0.1 0.2];       % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
                                    % (0.2: estimate within 20 % of the mass half-range)
 W_lft = GLFT.Frequency;
 [nout_lft, nin_lft] = size(GLFT);

@@ -14,13 +14,14 @@
 clear; close all; clc
 
 %% Config
-idname  = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0';
+idname  = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0';
 omega_d = 80*2*pi;
 min1pL_min = 0.3;        % acceptable modulus margin (min |1+L| over all operating points)
-top3 = {'order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46'     % best attenuation with margin
-        'order16_80hz_-34db_nperfoptiIQC_notconv_etai0.20_etaf0.82'     % best margin / largest eta
-        'order12_80hz_-34db_nperfoptiIQC_notconv_etai0.05_etaf0.66'};   % low order
-W2file  = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';
+top3 = {};               % {} = the 3 best rows of the table (ok first, then worst |S(80)|)
+% top3 = {'order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46'     % best attenuation with margin
+%         'order16_80hz_-34db_nperfoptiIQC_notconv_etai0.20_etaf0.82'     % best margin / largest eta
+%         'order12_80hz_-34db_nperfoptiIQC_notconv_etai0.05_etaf0.66'};   % low order   % old (hyb) grid picks
+W2file  = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';
 
 load(fullfile('Data', [idname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass')
 nOP = size(GFRF, 2);
@@ -50,9 +51,11 @@ disp(T(:, {'order', 'peak_dB', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_wo
 writetable(T, fullfile('plots', 'd_ESTsweep_table.csv'));
 
 %% Picks
+if isempty(top3), top3 = cellstr(T.key(1:min(3, height(T)))); end
+nk = numel(top3);
 W2 = load(fullfile(cdir, [W2file, '.mat']), 'K_final', 'eta');
-K = cell(3, 1);  lab = strings(3, 1);
-for k = 1:3
+K = cell(nk, 1);  lab = strings(nk, 1);
+for k = 1:nk
     s = load(fullfile(cdir, sprintf('EST_%s_controller_%s_multi_freq.mat', idname, top3{k})), ...
         'K_final', 'eta', 'eta0', 'orderK');
     tok = regexp(top3{k}, '_(-?\d+)db', 'tokens', 'once');
@@ -61,13 +64,13 @@ for k = 1:3
 end
 
 %% Sensitivities together
-col = lines(3);   ls = {'-', '--', '-.', ':'};
+col = lines(max(3, nk));   ls = {'-', '--', '-.', ':'};
 figure; hold on
 for i = 1:nOP
     utils.magplot(inv(1 + W2.K_final*GFRF_raw(i)), 'Color', [0.5 0.5 0.5 0.6], 'LineStyle', ls{mod(i-1, 4)+1}, ...
         'HandleVisibility', 'off');
 end
-for k = 1:3
+for k = 1:nk
     for i = 1:nOP
         vis = 'off';  if i == 1, vis = 'on'; end
         utils.magplot(inv(1 + K{k}*GFRF(i)), 'Color', col(k, :), 'LineStyle', ls{mod(i-1, 4)+1}, ...
@@ -79,13 +82,13 @@ for i = 1:nOP
     plot(nan, nan, 'k', 'LineStyle', ls{mod(i-1, 4)+1}, 'DisplayName', sprintf('%.1f kg', realmass(i)))
 end
 xlim([10 500]); ylim([-60 25]); legend('Location', 'southwest')
-title('Top 3 EST controllers: sensitivity on the compensated FRFs')
+title('Top EST controllers: sensitivity on the compensated FRFs')
 exportgraphics(gcf, fullfile('plots', 'd_ESTsweep_top3_sens.pdf'), 'ContentType', 'vector')
 xlim([60 100])
 exportgraphics(gcf, fullfile('plots', 'd_ESTsweep_top3_sens_zoom.pdf'), 'ContentType', 'vector')
 
 %% Nyquist, one per controller
-for k = 1:3
+for k = 1:nk
     utils.nyquistcheck(K{k}, GFRF, 'realmass', realmass, 'name', lab(k), ...
         'file', fullfile('plots', sprintf('d_ESTsweep_top3_nyq%d', k)));
 end
