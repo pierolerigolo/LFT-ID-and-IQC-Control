@@ -1,9 +1,9 @@
 Results summary (d_resultsSummary.m)
 
-== Robust controller (order 18)
-   LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq
-   certified eta = 1.063  (eta >= 1: true, the whole identified mass range is covered)
-   gamma = ||W1 S0||_inf on the nominal model = 0.921  (with its own W1: peak -34 dB)
+== Robust controller (order 16)
+   LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq
+   certified eta = 1.056  (eta >= 1: true, the whole identified mass range is covered)
+   gamma = ||W1 S0||_inf on the nominal model = 0.805  (with its own W1: peak -34 dB)
    K open-loop stable: true
 
 == Param.-dependent controller (order 16)
@@ -12,13 +12,13 @@ Results summary (d_resultsSummary.m)
    gamma = ||W1 S0||_inf on the nominal model = 0.942  (with its own W1: peak -44 dB)
    K open-loop stable: true
 
--- Robust (order 18)
+-- Robust (order 16)
    mass (kg)    |S(80)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   0.0               -44.1       0.21         13.5        0     true
-   2.1               -36.3       0.49          6.3        0     true
-   5.9               -32.0       0.63          4.1        0     true
-   7.6               -30.8       0.60          4.4        0     true
-   worst |S(80)| = -30.8 dB, spread = 13.2 dB, min |1+L| = 0.21 (peak |S| 13.5 dB), notch (< -20 dB, all OPs) = 0.51 Hz
+   0.0               -47.9       0.18         14.8        0     true
+   2.1               -40.2       0.57          4.9        0     true
+   5.9               -35.9       0.68          3.4        0     true
+   7.6               -34.9       0.65          3.8        0     true
+   worst |S(80)| = -34.9 dB, spread = 13.0 dB, min |1+L| = 0.18 (peak |S| 14.8 dB), notch (< -20 dB, all OPs) = 0.62 Hz
 
 -- Param.-dependent (order 16), compensated
    mass (kg)    |S(80)| dB   min|1+L|   peak|S| dB    N_enc   stable
@@ -36,6 +36,6 @@ Results summary (d_resultsSummary.m)
    7.6               -40.2       0.56          5.0        0     true
    worst |S(80)| = -40.2 dB, spread = 13.0 dB, min |1+L| = 0.17 (peak |S| 15.6 dB), notch (< -20 dB, all OPs) = 1.56 Hz
 
-Note: the spread of 13.2 dB at 80 Hz is the ROBUST controller on the measured FRFs. The
+Note: the spread of 13.0 dB at 80 Hz is the ROBUST controller on the measured FRFs. The
 param.-dependent K without compensation gives 13.0 dB, but its loop at 0 kg is then unstable.
 
