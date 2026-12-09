@@ -29,7 +29,7 @@ idname='LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0';   % from
 
 usesavedcont=true;
 % best nominal-performance EST controller of the sweep (order 16, -44 dB, eta0 0.10, eta 0.46)
-savedcont_file='EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.38_multi_freq'
+savedcont_file='EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.38_multi_freq';
 
 orderK_list   = 16;     % controller orders to synthesise
 Ts            = 0.001;
