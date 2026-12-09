@@ -14,7 +14,7 @@
 %            Delta: 1x1 LTI, ||Delta||_inf <= 1 (ultidyn)
 %
 %   Input : Data/GFRF_iddata_<expname>.mat   (from a_MultimodelFRFID)
-%   Output: Data/LFT_GFRF_GdmGLTIW2<opt|n<nW2>>[hpf<f_hpf>][fl<dB>]_<expname>_<f_dist>hz_fmin<f_min>[_hyb].mat
+%   Output: Data/LFT_GFRF_GdmGLTIW2<opt|n<nW2>>[hpf<f_hpf>][fl<dB>]_<expname>_<f_dist>hz_fmin<f_min>[_hyb][_d<f_dist>].mat
 %           (for c_IQCcontrolSynW2)
 %
 clear; close all; clc
@@ -30,6 +30,10 @@ grid_type    = "hybrid";  % "log": log grid + dense 25-100 Hz grid
 n_grid       = 300;       % number of grid points (practical maximum for YALMIP)
 f_split_grid = 20;        % "hybrid": log below, linear above (Hz)
 n_grid_log   = 30;        % "hybrid": points f_min..f_split_grid
+f_dense_band = [79.5 80.5];   % extra points around f_dist (Hz) so that the narrow W1 peak
+                              % (-3 dB band 79.92-80.08 Hz) is sampled on both sides and the
+                              % notch of K cannot drift between grid points ([] = none)
+df_dense     = 0.05;          % spacing of those points (Hz): 21 points, total ~320
 
 w2_type = "frequency";   % "frequency": pointwise bound W1opt, "fit": rational fit W1
 nW2     = 2;             % order of the ucover fit (used by "fit"; ucover always fits)
@@ -68,7 +72,8 @@ writetable(T_Gdm, fullfile('plots', 'params_Gdm.xlsx'))
 % "log"   : log grid f_min .. Nyquist merged with a denser log grid on 25-100 Hz
 % "hybrid": log grid f_min .. f_split_grid, then linear up to Nyquist
 %           (~1.7 Hz spacing, resolves the high-frequency modes much better)
-% The grid point closest to f_dist is moved onto it (no extra point).
+% The grid point closest to f_dist is moved onto it (no extra point), then the dense points
+% of f_dense_band are added (file tag _d<f_dist>).
 switch grid_type
     case "log"
         w_glob  = logspace(log10(2*pi*f_min), log10(pi/Ts), n_grid/2);
@@ -85,7 +90,13 @@ switch grid_type
 end
 [~, k]  = min(abs(w_lft - 2*pi*f_dist));
 w_lft(k) = 2*pi*f_dist;
-w_lft   = unique(w_lft);
+if ~isempty(f_dense_band)
+    w_lft   = [w_lft(:); 2*pi*(f_dense_band(1):df_dense:f_dense_band(2)).'];
+    gridtag = sprintf('%s_d%g', gridtag, f_dist);
+end
+w_lft   = unique(round(w_lft, 9));      % f_dist only once
+fprintf('synthesis grid: %d points, %d in %g-%g Hz\n', numel(w_lft), ...
+    nnz(w_lft >= 2*pi*(f_dist - 1) & w_lft <= 2*pi*(f_dist + 1)), f_dist - 1, f_dist + 1);
 inrange = w_lft >= min(GFRF.Frequency) & w_lft <= max(GFRF.Frequency);   % no extrapolation
 if ~all(inrange)
     warning('b:grid', ['%d grid points outside the measured FRF range (%.3g-%.3g Hz) dropped: ' ...
