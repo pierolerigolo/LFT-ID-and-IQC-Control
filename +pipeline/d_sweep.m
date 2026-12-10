@@ -7,7 +7,7 @@ function T = d_sweep(P)
 %   FRFs of idname (est: compensated GFRF) with utils.ctrlmetrics: |S(f_dist)| worst and
 %   spread, peak |S|, min |1+L|, notch width, N_enc, and K open-loop stability.
 %   Sorted by worst |S(f_dist)| among the acceptable ones (K stable, N_enc = 0,
-%   min|1+L| >= min1pL_min). The n_top best are plotted (sensitivities together, one Nyquist
+%   min|1+L| >= min1pL_min, stage 3 reached). The n_top best are plotted (sensitivities together, one Nyquist
 %   plot each), with the reference controller (P.ref_file, robust, on GFRF_raw) in grey.
 %
 %   P.idname    LFT file of the sweep (Data/<idname>.mat)
@@ -51,7 +51,9 @@ M = vertcat(M{:});
 T = [table(key, order, peak_dB, eta0, eta, olstable), M, table(file)];
 T.Properties.RowNames = {};
 T.idx = (1:n).';
-T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min;
+T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min ...
+    & contains(T.key, 'nperfoptiIQC');   % stage 3 reached: a run stopped earlier keeps its stage-1
+                                         % controller (K ~ 0, |S| ~ 0 dB, eta at the cap) = no design
 T = sortrows(T, {'ok', 'S80_worst_dB'}, {'descend', 'ascend'});   % S80_* = |S| at omega_d
 disp(T(:, {'order', 'peak_dB', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_worst_dB', ...
            'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'ok'}))
