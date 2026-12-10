@@ -44,9 +44,9 @@ f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (run b_LFT2ndorderID with 
 f_min  = 10;   % lower end of the b grid (Hz)
 idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);   % gain-corrected id
 
-usesavedcont=false;
+usesavedcont=true;
 
-orderK_list   = 16:18;     % controller orders to synthesise
+orderK_list   = 16:2:18;     % controller orders to synthesise
 Ts            = 0.001;
 seed          = 22;
 gainfile      = '';          % optional: gain_corr file applied to the LFT output (with an
@@ -425,7 +425,7 @@ end
 colors = lines(max(3, nOP));
 % use a loaded K_final
 if usesavedcont
-    savedcont=load(fullfile('data','controller/','LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq.mat'));
+    savedcont=load(fullfile('data','controller/','LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_40hz_fmin10_hyb_d40_controller_order16_40hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.10_multi_freq.mat'));
     K_final=savedcont.K_final;
     orderK=savedcont.orderK;
     eta=savedcont.eta;
