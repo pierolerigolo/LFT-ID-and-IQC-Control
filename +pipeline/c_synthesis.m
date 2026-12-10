@@ -14,6 +14,9 @@ function out = c_synthesis(P)
 %   P.orderK_list     controller orders          } swept, every combination
 %   P.peak_extra_list W1 peak gains              }
 %   P.eta0_list       initial eta (robust: normalised mass range, est: estimation error)
+%   P.zeta_d_list     optional: W1 peak widths zeta_d (default: zeta_d below). The -3 dB band of
+%                     the W1 peak is f_dist*(1 +/- zeta_d); zeta_n = zeta_n_ratio*zeta_d keeps the
+%                     peak height. A width other than the default is in the file name (_zd<value>)
 %   P.redo            false: a run whose controller file already exists is skipped
 %
 %   out.files  names (no .mat) of the controllers in Data/controller, one per run
@@ -37,8 +40,9 @@ dc_point      = true;        % 0 Hz point: H-inf step on [0 Hz, W_lft] (stages 2
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
 omega_d       = P.f_dist*2*pi;   % disturbance frequency (rad/s)
 floor_gain    = 0.5;
-zeta_d        = 0.001;
-zeta_n        = 0.0001;
+zeta_d        = 0.001;       % default width (-3 dB band f_dist*(1 +/- zeta_d): +/- 0.04 Hz at 40 Hz)
+zeta_n_ratio  = 0.1;         % zeta_n = zeta_n_ratio*zeta_d (0.0001 for 0.001): peak height
+                             % 0.5 + peak_extra*zeta_n_ratio, independent of the width
 
 % IQC
 alpha_PI        = 0;         % split of the multiplier (Gupta et al. 2024, Cor. 1)
@@ -70,6 +74,8 @@ idname          = P.idname;
 orderK_list     = P.orderK_list;
 peak_extra_list = P.peak_extra_list;
 eta0_list       = P.eta0_list;
+zeta_d_list     = zeta_d;   if isfield(P, 'zeta_d_list'), zeta_d_list = P.zeta_d_list; end
+zeta_d_default  = zeta_d;
 out.files       = {};
 
 %% Load the LFT plant
@@ -104,6 +110,9 @@ K_ok = @(Kss) isstable(Kss) && (~cl_check || all(utils.encirclements(Kss, GFRF) 
 
 %% Synthesis
 for orderK = orderK_list
+    for zeta_d = zeta_d_list
+    zeta_n = zeta_n_ratio*zeta_d;
+    zdtag  = '';   if abs(zeta_d - zeta_d_default) > 1e-12, zdtag = sprintf('_zd%g', zeta_d); end
     for peak_extra = peak_extra_list
         for eta0 = eta0_list
         
@@ -124,12 +133,15 @@ for orderK = orderK_list
             PI0   = frd(repmat(diag([1, eta0^2*D0, -1, -D0]), [1 1 N]), W_lft, Ts); % W2 block + dm at eta0, D = D0
             fprintf('dm multiplier: D0 = %.4g (eta0 = %.4g)\n', D0, eta0);
 
-            % already synthesised (same plant, order, W1 peak, eta0): skip unless P.redo
-            done = dir(fullfile('Data', 'controller', sprintf('%s%s_controller_order%d_%.0fhz_%.0fdb_*_etai%.2f_etaf*.mat', ...
-                prefix, idname, orderK, omega_d/2/pi, mag2db(min(abs(1./W1_frd.ResponseData))), eta0)));
+            % already synthesised (same plant, order, W1 peak and width, eta0): skip unless P.redo
+            done = dir(fullfile('Data', 'controller', [prefix, idname, '_controller_*.mat']));
+            pat  = sprintf('^%s_controller_order%d_%.0fhz_%.0fdb%s_(rob|nperf)\\w*_etai%.2f_etaf', ...
+                regexptranslate('escape', [prefix, idname]), orderK, omega_d/2/pi, ...
+                mag2db(min(abs(1./W1_frd.ResponseData))), regexptranslate('escape', zdtag), eta0);
+            done = done(~cellfun(@isempty, regexp({done.name}, pat, 'once')));
             if ~P.redo && ~isempty(done)
-                fprintf('order %d, peak_extra %g, eta0 %.3g already saved (%s): skipped\n', ...
-                    orderK, peak_extra, eta0, done(end).name);
+                fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g already saved (%s): skipped\n', ...
+                    orderK, peak_extra, zeta_d, eta0, done(end).name);
                 out.files{end+1} = erase(done(end).name, '.mat');
                 continue
             end
@@ -139,7 +151,7 @@ for orderK = orderK_list
             if exist(diaryfile, 'file'),diary off; delete(diaryfile); end
             diary(diaryfile)
 
-            fprintf('\n===== Controller order %d, peak_extra %g, eta0 %.3g =====\n', orderK, peak_extra, eta0);
+            fprintf('\n===== Controller order %d, peak_extra %g, zeta_d %g, eta0 %.3g =====\n', orderK, peak_extra, zeta_d, eta0);
             try
             yalmip('clear');     % YALMIP numbering restarts, as in a fresh session
             rng(seed);
@@ -365,13 +377,13 @@ for orderK = orderK_list
         
             tag = stage_tags{STAGE};
             if ~converged, tag = [tag, '_notconv']; end %#ok<AGROW>
-            ctrlname = sprintf('%s%s_controller_order%d_%.0fhz_%.0fdb_%s_etai%.2f_etaf%.2f_multi_%s', ...
-                prefix, idname, orderK, omega_d/2/pi, mag2db(min(abs(1./W1_frd.ResponseData))), ...
+            ctrlname = sprintf('%s%s_controller_order%d_%.0fhz_%.0fdb%s_%s_etai%.2f_etaf%.2f_multi_%s', ...
+                prefix, idname, orderK, omega_d/2/pi, mag2db(min(abs(1./W1_frd.ResponseData))), zdtag, ...
                 tag, eta0, eta, extractBefore(multiplier_type, 5));
             save(fullfile('Data', 'controller', sprintf('%s.mat', ctrlname)), ...
                 'K_final', 'K_stage', 'K_itr', 'D_itr', 'E_itr', 'eta_itr', ...
                 'hist_obj', 'hist_stable', 'hist_stage', 'D_val', 'E_val', ...
-                'eta', 'eta0', 'dm_bound', 'W1_frd', 'orderK', 'idname', 'STAGE', 'converged', 'norminf_W1S')
+                'eta', 'eta0', 'dm_bound', 'W1_frd', 'zeta_d', 'orderK', 'idname', 'STAGE', 'converged', 'norminf_W1S')
 
             %% Closed-loop analysis of this run (in its diary)
             fprintf('\n----- Closed-loop analysis, order %d, peak_extra %g, eta0 %.3g, eta %.3g -----\n', ...
@@ -396,6 +408,7 @@ for orderK = orderK_list
                     orderK, peak_extra, eta0, ME.message);
             end
         end
+    end
     end
 end
 end

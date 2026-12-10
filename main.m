@@ -52,6 +52,9 @@ expname     = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_id
 robust.orderK_list     = [14 20];
 robust.peak_extra_list = 500;                % W1 peak -34 dB
 robust.eta0_list       = 1;                  % 1 = whole identified mass range
+robust.zeta_d_list     = [0.001 0.003 0.006];   % W1 peak width: -3 dB band f_dist*(1 +/- zeta_d),
+                                             % +/- 0.04 / 0.12 / 0.24 Hz at 40 Hz, same peak height.
+                                             % b's dense grid covers +/- 0.25 Hz at 40 Hz
 
 est.orderK_list        = 16;
 est.peak_extra_list    = [1500 2000 3000];   % W1 peak -44 / -46 / -50 dB
@@ -85,7 +88,7 @@ for f_dist = f_dist_list
     if run_c_robust
         pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
             'orderK_list', robust.orderK_list, 'peak_extra_list', robust.peak_extra_list, ...
-            'eta0_list', robust.eta0_list, 'redo', redo));
+            'eta0_list', robust.eta0_list, 'zeta_d_list', robust.zeta_d_list, 'redo', redo));
         close all
     end
     if run_c_est

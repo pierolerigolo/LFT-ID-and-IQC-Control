@@ -35,7 +35,7 @@ ftag = sprintf('d_sweep_%s_%dhz', P.mode, P.f_dist);
 files = dir(fullfile(cdir, [prefix, P.idname, '_controller_*.mat']));
 n = numel(files);
 if n == 0, warning('d:none', 'no controller %s%s_controller_*.mat', prefix, P.idname); T = table(); return, end
-key = strings(n, 1);  order = nan(n, 1);  peak_dB = order;  eta0 = order;  eta = order;
+key = strings(n, 1);  order = nan(n, 1);  peak_dB = order;  zeta_d = order;  eta0 = order;  eta = order;
 olstable = false(n, 1);  M = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
 for j = 1:n
     s = load(fullfile(cdir, files(j).name), 'K_final', 'W1_frd', 'eta', 'eta0', 'orderK');
@@ -43,19 +43,21 @@ for j = 1:n
     key(j) = erase(erase(files(j).name, [prefix, P.idname, '_controller_']), '_multi_freq.mat');
     tok = regexp(key(j), 'order(\d+)_\d+hz_(-?\d+)db', 'tokens', 'once');
     order(j) = str2double(tok(1));   peak_dB(j) = str2double(tok(2));
+    tz = regexp(key(j), 'db_zd([\d.e-]+)_', 'tokens', 'once');
+    if isempty(tz), zeta_d(j) = 0.001; else, zeta_d(j) = str2double(tz{1}); end
     eta0(j) = s.eta0;   eta(j) = s.eta;   Ks{j} = s.K_final;
     olstable(j) = isstable(s.K_final);
     M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d);
 end
 M = vertcat(M{:});
-T = [table(key, order, peak_dB, eta0, eta, olstable), M, table(file)];
+T = [table(key, order, peak_dB, zeta_d, eta0, eta, olstable), M, table(file)];
 T.Properties.RowNames = {};
 T.idx = (1:n).';
 T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min ...
     & contains(T.key, 'nperfoptiIQC');   % stage 3 reached: a run stopped earlier keeps its stage-1
                                          % controller (K ~ 0, |S| ~ 0 dB, eta at the cap) = no design
 T = sortrows(T, {'ok', 'S80_worst_dB'}, {'descend', 'ascend'});   % S80_* = |S| at omega_d
-disp(T(:, {'order', 'peak_dB', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_worst_dB', ...
+disp(T(:, {'order', 'peak_dB', 'zeta_d', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_worst_dB', ...
            'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'ok'}))
 writetable(T, fullfile('plots', [ftag, '_table.csv']));
 
@@ -74,7 +76,7 @@ end
 lab = strings(nk, 1);
 for k = 1:nk
     r = T(k, :);
-    lab(k) = sprintf('order %d, %d dB, \\eta_0 %.2g, \\eta %.2g', r.order, r.peak_dB, r.eta0, r.eta);
+    lab(k) = sprintf('order %d, %d dB, \\zeta_d %g, \\eta_0 %.2g, \\eta %.2g', r.order, r.peak_dB, r.zeta_d, r.eta0, r.eta);
     for i = 1:nOP
         vis = 'off';  if i == 1, vis = 'on'; end
         utils.magplot(inv(1 + Ks{r.idx}*GFRF(i)), 'Color', col(k, :), 'LineStyle', ls{mod(i-1, 4)+1}, ...
