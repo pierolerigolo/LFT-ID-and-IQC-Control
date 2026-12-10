@@ -18,10 +18,10 @@ function out = a_gainCorrect(P)
 
 out.file = P.outname;   out.c = NaN;
 idfile_out = fullfile('Data', [P.outname, '.mat']);
-if ~P.redo && exist(idfile_out, 'file')
-    fprintf('a_gainCorrect: %s exists, skipped\n', idfile_out);   return
+idfile_in  = fullfile('Data', [P.inname, '.mat']);
+if ~P.redo && utils.isuptodate(idfile_out, idfile_in)
+    fprintf('a_gainCorrect: %s up to date, skipped\n', idfile_out);   return
 end
-idfile_in = fullfile('Data', [P.inname, '.mat']);
 
 %% Settings
 oldidfile  = fullfile('Data', 'MIVIDA 261110', '261110_gfrf0kg_xsswp.mat');                 % Out1 -> Wilcoxon1

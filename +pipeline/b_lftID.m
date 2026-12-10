@@ -54,8 +54,8 @@ end
 if ~isempty(f_dense_band), gridtag = sprintf('%s_d%g', gridtag, f_dist); end
 out.file = sprintf('LFT_GFRF_GdmGLTIW2%s_%s_%dhz_fmin%g%s', W2tag, expname, f_dist, f_min, gridtag);
 outfile  = fullfile('Data', [out.file, '.mat']);
-if ~P.redo && exist(outfile, 'file')
-    fprintf('b_lftID: %s exists, skipped\n', outfile);   return
+if ~P.redo && utils.isuptodate(outfile, fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname)))
+    fprintf('b_lftID: %s up to date, skipped\n', outfile);   return
 end
 
 if ~exist('plots', 'dir'), mkdir('plots'); end

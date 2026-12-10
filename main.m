@@ -13,7 +13,7 @@
 %     d  pipeline.d_sweep        table of a sweep, best controllers   (d_ESTsweep)
 %        pipeline.d_summary      results summary, figure, LaTeX table (d_resultsSummary)
 %
-%   With redo = false, a step whose output already exists is skipped, and each synthesis
+%   With redo = false, a step whose output exists and is newer than its input is skipped, and each synthesis
 %   run (order, W1 peak, eta0) whose controller is already saved is skipped too, so the
 %   whole file can be re-run after a change and only what is missing is computed.
 %   After changing a DESIGN parameter of a step, set redo = true (or delete its output):

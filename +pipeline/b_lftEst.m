@@ -30,8 +30,8 @@ switch dmhat_mode
 end
 out.file = sprintf('%s_%s', lftname, tag);
 outfile  = fullfile('Data', [out.file, '.mat']);
-if ~P.redo && exist(outfile, 'file')
-    fprintf('b_lftEst: %s exists, skipped\n', outfile);   return
+if ~P.redo && utils.isuptodate(outfile, fullfile('Data', [lftname, '.mat']))
+    fprintf('b_lftEst: %s up to date, skipped\n', outfile);   return
 end
 
 %% Load b

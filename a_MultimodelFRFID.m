@@ -62,8 +62,10 @@ for i = 1:nOP
     G_etfe = etfe(d{i}, lag_i, n_etfe);
     if frf_grid == "native"
         wN  = G_etfe.Frequency(:);
-        w_i = unique([wN(wN >= 2*pi*f_lo*(1 - 1e-9)); 2*pi*f_add(:)]);
-        w_i = w_i(arrayfun(@(x) x <= max(wN), w_i));
+        w_i = wN(wN >= 2*pi*f_lo*(1 - 1e-9));
+        w_a = 2*pi*f_add(:);   % only the points not already on the etfe grid (up to rounding:
+        w_a = w_a(min(abs(w_a - w_i.'), [], 2) > 1e-9*w_a & w_a <= max(wN));   % 2*pi*40 vs etfe's 40 Hz)
+        w_i = sort([w_i; w_a]);
         GFRF_cell{i} = interp(G_etfe, w_i);   % exact on the etfe points
     else
         GFRF_cell{i} = interp(G_etfe, w);

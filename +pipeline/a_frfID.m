@@ -11,7 +11,7 @@ function out = a_frfID(P)
 %               plus P.f_add; "interp": interpolated on the previous log/linear grid
 %   P.f_add     extra points (Hz), e.g. the disturbance frequencies (already on the native
 %               grid when they are multiples of 1/(2*n_etfe*Ts) = 0.25 Hz)
-%   P.redo      false: nothing is done when the output file exists
+%   P.redo      false: nothing is done when the output file exists (and has no duplicate frequencies)
 %
 %   Output Data/<outname>.mat: GFRF (1 x nOP frd), GFRF_cell, d (iddata), realmass
 %   out.file = P.outname
@@ -19,7 +19,11 @@ function out = a_frfID(P)
 out.file = P.outname;
 outfile  = fullfile('Data', [P.outname, '.mat']);
 if ~P.redo && exist(outfile, 'file')
-    fprintf('a_frfID: %s exists, skipped\n', outfile);   return
+    S_old = load(outfile, 'GFRF');   w_old = S_old.GFRF.Frequency;
+    if min(diff(w_old)) > 1e-6*max(w_old)
+        fprintf('a_frfID: %s exists, skipped\n', outfile);   return
+    end
+    fprintf('a_frfID: %s has (nearly) duplicate frequencies: recomputed\n', outfile);
 end
 
 %% Experiments (0 kg re-identified on 2026-11-10)
@@ -56,8 +60,10 @@ for i = 1:nOP
     G_etfe = etfe(d{i}, lag_i, n_etfe);
     if P.frf_grid == "native"
         wN  = G_etfe.Frequency(:);
-        w_i = unique([wN(wN >= 2*pi*f_lo*(1 - 1e-9)); 2*pi*P.f_add(:)]);
-        w_i = w_i(arrayfun(@(x) x <= max(wN), w_i));
+        w_i = wN(wN >= 2*pi*f_lo*(1 - 1e-9));
+        w_a = 2*pi*P.f_add(:);   % only the points not already on the etfe grid (up to rounding:
+        w_a = w_a(min(abs(w_a - w_i.'), [], 2) > 1e-9*w_a & w_a <= max(wN));   % 2*pi*40 vs etfe's 40 Hz)
+        w_i = sort([w_i; w_a]);
         GFRF_cell{i} = interp(G_etfe, w_i);   % exact on the etfe points
     else
         GFRF_cell{i} = interp(G_etfe, w);
