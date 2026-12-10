@@ -20,7 +20,8 @@
 clear; close all; clc
 
 %% Config
-expname = '1110gc_etfe';   % GFRF_iddata_<expname>.mat from a_MultimodelFRFID (0 kg from 2026-11-10)
+expname = '1110gc_etfe_nat';   % GFRF_iddata_<expname>.mat from a_MultimodelFRFID + a_GainCorrectID
+                              % (native etfe grid; '1110gc_etfe' = previous interpolated grid)
 fmin_dm = 25;            % band (Hz) used to fit G_dm
 fmax_dm = 75;
 f_dist  = 40;            % disturbance frequency (Hz) targeted by W1: a grid point (80 or 40)

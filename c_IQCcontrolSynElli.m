@@ -63,6 +63,7 @@ addpath(genpath("/Users/pierre/Documents/MATLAB/tbxmanager"))
 
 %% Load the measured FRFs and the frequency grid
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'GFRF')
+GFRF = utils.addfreq(GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
 realmass = [];
 if ismember('realmass', who('-file', fullfile('Data', sprintf('%s.mat', idname))))
     load(fullfile('Data', sprintf('%s.mat', idname)), 'realmass')

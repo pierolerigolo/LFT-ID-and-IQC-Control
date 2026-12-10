@@ -27,7 +27,8 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (b_LFT2ndorderID and b_LFTdmhatEstimate with the same f_dist first)
 f_min  = 10;   % lower end of the b grid (Hz)
-idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d_estfix0', f_dist, f_min, f_dist);   % from b_LFTdmhatEstimate (dmhat fixed, 0)
+expname = '1110gc_etfe_nat';   % as in b ('1110gc_etfe' = previous interpolated FRF grid)
+idname = sprintf('LFT_GFRF_GdmGLTIW2opt_%s_%dhz_fmin%g_hyb_d%d_estfix0', expname, f_dist, f_min, f_dist);   % from b_LFTdmhatEstimate (dmhat fixed, 0)
 % robust (W2, no compensation) controller shown for comparison in the analysis ('' = none)
 W2ref_file = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_40hz_fmin5_hyb_d40_controller_order16_40hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';   % 40 Hz robust, order 16 (its grid starts at 10.2 Hz despite the fmin5 name)
 % W2ref_file = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';   % 80 Hz
@@ -91,6 +92,8 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'GFRF_raw', 'realmass')
+GFRF = utils.addfreq(GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
+GFRF_raw = utils.addfreq(GFRF_raw, omega_d);
 eta_cap             = 2;           % largest eta searched by the bisection (2 = error twice the mass half-range)
 eta0_list           = [0.05 0.1 0.2];       % initial bound on the estimation error, eta = |dm - dmhat|/dm_bound
                                    % (0.2: estimate within 20 % of the mass half-range)

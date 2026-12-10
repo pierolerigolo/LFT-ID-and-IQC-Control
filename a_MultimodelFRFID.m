@@ -21,6 +21,10 @@ realmass = [0 2.1 5.9 7.6];          % added mass of each file (kg)
 itmax    = {[], [], [], 65000};      % last sample kept per file ([] = whole record)
 
 Ts  = 0.001;
+frf_grid = "native";   % "native": the etfe grid itself (k*0.25 Hz from f_lo, no interpolation)
+                       %   plus the points f_add; "interp": interpolated on w below (previous files)
+f_add    = [40 80];   % extra points (Hz), e.g. the disturbance frequencies (on the native grid
+                       % already when they are multiples of 1/(2*n_etfe*Ts) = 0.25 Hz)
 % FRF frequency vector (rad/s): log spacing f_lo..f_split, linear spacing above
 % (fine enough to resolve the high-frequency modes)
 f_lo    = 10;          % lowest frequency (Hz)
@@ -42,6 +46,7 @@ lag = 1000;      % spa lag window; [] = record length (no smoothing), smaller = 
 
 save_output = true;   % true: (over)write the output file below
 outfile     = fullfile('Data', 'GFRF_iddata_1110_etfe.mat');
+if frf_grid == "native", outfile = fullfile('Data', 'GFRF_iddata_1110_etfe_nat.mat'); end
 
 %% FRF of each operating point
 nOP       = numel(files);
@@ -54,7 +59,15 @@ for i = 1:nOP
     d{i} = detrend(d{i});                          % remove the operating-point offset
 
     if isempty(lag), lag_i = length(d{i}.OutputData); else, lag_i = lag; end
-    GFRF_cell{i} = interp(etfe(d{i}, lag_i, n_etfe), w);
+    G_etfe = etfe(d{i}, lag_i, n_etfe);
+    if frf_grid == "native"
+        wN  = G_etfe.Frequency(:);
+        w_i = unique([wN(wN >= 2*pi*f_lo*(1 - 1e-9)); 2*pi*f_add(:)]);
+        w_i = w_i(arrayfun(@(x) x <= max(wN), w_i));
+        GFRF_cell{i} = interp(G_etfe, w_i);   % exact on the etfe points
+    else
+        GFRF_cell{i} = interp(G_etfe, w);
+    end
     GFRF_cell{i}.Name      = sprintf('OP%d', i);
     GFRF_cell{i}.InputName = sprintf('u%d', i);
 

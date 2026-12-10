@@ -87,6 +87,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT_delta', 'dm_bound', 'GFRF')
+GFRF = utils.addfreq(GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
 % remove the W2 block: Delta (ultidyn 'd') = 0  ->  G = G_dm(dm)*G_LTI
 GLFT_noW2     = usubs(GLFT_delta, 'd', 0);
 [GLFT, Delta] = lftdata(GLFT_noW2);

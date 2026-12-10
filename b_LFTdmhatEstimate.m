@@ -43,7 +43,8 @@ clear; close all; clc
 %% Config
 f_dist       = 40;   % disturbance frequency (Hz) of the b file (80 or 40)
 f_min        = 10;   % lower end of the b grid (Hz)
-lftname      = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);
+expname      = '1110gc_etfe_nat';   % as in b ('1110gc_etfe' = previous interpolated FRF grid)
+lftname      = sprintf('LFT_GFRF_GdmGLTIW2opt_%s_%dhz_fmin%g_hyb_d%d', expname, f_dist, f_min, f_dist);
 dmhat_mode   = "fixed";    % "fixed" | "range"
 dmhat_design = 0;          % dmhat of the "fixed" LFT (identified-mass units)
 eps_test     = 0;          % estimate error used to compensate the measured FRFs (fraction of dm_bound)

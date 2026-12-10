@@ -15,8 +15,10 @@
 clear; close all; clc
 
 %% Config
-idfile_in  = fullfile('Data', 'GFRF_iddata_1110_etfe.mat');
-idfile_out = fullfile('Data', 'GFRF_iddata_1110gc_etfe.mat');
+idfile_in  = fullfile('Data', 'GFRF_iddata_1110_etfe_nat.mat');     % native etfe grid (a: frf_grid = "native")
+idfile_out = fullfile('Data', 'GFRF_iddata_1110gc_etfe_nat.mat');   % b: expname = '1110gc_etfe_nat'
+% idfile_in  = fullfile('Data', 'GFRF_iddata_1110_etfe.mat');      % previous (interpolated) grid
+% idfile_out = fullfile('Data', 'GFRF_iddata_1110gc_etfe.mat');
 oldidfile  = fullfile('Data', 'MIVIDA 261110', '261110_gfrf0kg_xsswp.mat');                 % Out1 -> Wilcoxon1
 newidfile  = fullfile('Data', 'MIVIDA 261118 sswp new simulink', 'gfrf0_ssweep_id.mat');   % x_command -> Payload_acc1
 g_block = 0.1;         % factor inside the controller block (folded into G_new)

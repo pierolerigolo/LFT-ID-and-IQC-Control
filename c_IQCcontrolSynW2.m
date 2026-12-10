@@ -42,7 +42,8 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (run b_LFT2ndorderID with the same f_dist first)
 f_min  = 10;   % lower end of the b grid (Hz)
-idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);   % gain-corrected id
+expname = '1110gc_etfe_nat';   % as in b ('1110gc_etfe' = previous interpolated FRF grid)
+idname = sprintf('LFT_GFRF_GdmGLTIW2opt_%s_%dhz_fmin%g_hyb_d%d', expname, f_dist, f_min, f_dist);   % gain-corrected id
 
 usesavedcont=true;
 
@@ -101,6 +102,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF')
+GFRF = utils.addfreq(GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
 eta0_list           = 1./[1];      % initial bound on the NORMALISED mass uncertainty: lftdata returns
                                    % delta in [-1, 1] (= dm in [-dm_bound, dm_bound]); 1 = whole identified range
 W_lft = GLFT.Frequency;

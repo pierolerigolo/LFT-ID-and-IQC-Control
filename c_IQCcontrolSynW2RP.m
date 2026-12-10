@@ -100,6 +100,7 @@ addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 
 %% Load the LFT plant
 load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF')
+GFRF = utils.addfreq(GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
 eta0_list           = 1./[1];      % initial bound on the NORMALISED mass uncertainty: lftdata returns
                                    % delta in [-1, 1] (= dm in [-dm_bound, dm_bound]); 1 = whole identified range
 W_lft = GLFT.Frequency;
