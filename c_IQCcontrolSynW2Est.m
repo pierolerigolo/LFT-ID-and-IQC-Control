@@ -44,7 +44,8 @@ gainfile      = '';          % optional: gain_corr file applied to the LFT outpu
 slack_tol     = 1e-6;        % stage 1 is feasible (robustly stable) only if its slack <= slack_tol
 cl_check      = true;        % accept a controller only if K is OL stable AND L = G K does not
                              % encircle -1 on any measured FRF (utils.encirclements)
-dc_point      = true;        % H-inf step on [0 Hz, W_lft]: at 0 Hz G = 0 (double zero of the accelerometer
+dc_point      = true;        % 0 Hz point: H-inf step on [0 Hz, W_lft] (stages 2-3) and sign of Y(1) kept in
+                             % every stage (dc_constraint). At 0 Hz G = 0 (double zero of the accelerometer
 G_dc_dB       = -200;        % plant, |G(0)| in dB), so the polygonal chain sees Y(1) and a real pole of
                              % K cannot leave the unit circle through z = 1 between grid points
 
@@ -229,6 +230,10 @@ for orderK = orderK_list
                         LMIs = [LMIs, LMIs_rob];
                 end
         
+                if dc_point   % all stages: sign of Y(z = 1) kept (a real pole of K cannot cross z = 1)
+                    LMIs = [LMIs, dc_constraint(K)];
+                end
+
                 opts_sdp = sdpsettings('solver', solver, 'verbose', 0, ...
                     'mosek.MSK_DPAR_INTPNT_CO_TOL_NEAR_REL', mosek_near_rel);
                 JOB = optimize(LMIs, OBJ, opts_sdp);
@@ -639,6 +644,15 @@ utils.plotDE(D_val, E_val, W_lft, eta, sprintf('W2 est., order %d', orderK), ...
 diary off
 
 %% Local functions
+function c = dc_constraint(K)
+% 0 Hz point of the stability condition: at z = 1 the plant is 0, so the closed-loop factor
+% Y - G X reduces to Y(1) (real). Keeping its sign from the current controller means no real
+% pole of K = X/Y crosses the unit circle at z = 1 (the polygonal chain needs this point too)
+[~, Y1] = K.freqresp(0);
+Y1c = double(Y1);
+c = real(Y1c*Y1) >= 1e-5*max(Y1c^2, 1e-12);
+end
+
 function s = ifelse_str(c, a, b)
     if c, s = a; else, s = b; end
 end
