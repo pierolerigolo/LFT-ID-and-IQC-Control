@@ -1,0 +1,457 @@
+
+===== Controller order 14, peak_extra 500, eta0 1 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.958
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.180129 | eta = 1 | K OL unstable (1 pole(s) |z| = 1.03 at 500 Hz) | N_enc [-1  1  1  1] -> stage 1 not feasible yet | time = 3.35 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.228333 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 3.07 s
+
+Iter   3 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.075861 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.64 s
+
+Iter   4 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.025728 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.005 1.005] at [464 464] Hz) | N_enc [2  2  2  2] -> stage 1 not feasible yet | time = 2.88 s
+
+Iter   5 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.009138 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.005 1.005] at [464 464] Hz) | N_enc [2  2  0  2] -> stage 1 not feasible yet | time = 2.60 s
+
+Iter   6 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.003846 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.004 1.004] at [464 464] Hz) | N_enc [2  2  0  2] -> stage 1 not feasible yet | time = 2.64 s
+
+Iter   7 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.002470 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.003 1.003] at [464 464] Hz) | N_enc [2  2  0  2] -> stage 1 not feasible yet | time = 2.71 s
+
+Iter   8 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.001205 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.002 1.002] at [464 464] Hz) | N_enc [2  2  0  2] -> stage 1 not feasible yet | time = 2.65 s
+
+Iter   9 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000440 | eta = 1 | K OL stable | N_enc [-2  0  0  0] -> stage 1 not feasible yet | time = 3.01 s
+
+Iter  10 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.002340 | eta = 1 | K OL stable | N_enc [-4 -4  0 -2] -> stage 1 not feasible yet | time = 3.33 s
+
+Iter  11 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.001158 | eta = 1 | K OL unstable (1 pole(s) |z| = 1 at 0 Hz) | N_enc [-4 -4 -4 -4] -> stage 1 not feasible yet | time = 2.87 s
+
+Iter  12 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 1 | K OL unstable (4 pole(s) |z| = [1.001 1.001 1.003 1.003] at [56.9 56.9 464 464] Hz) | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.43 s
+
+Iter  13 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 1 | K OL unstable (4 pole(s) |z| = [1.012 1.012 1.007 1.007] at [57 57 465 465] Hz) | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.24 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter  14 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 10.778785 | eta = 1 | K OL unstable (4 pole(s) |z| = [1.006 1.006 1.012 1.012] at [45.8 45.8 465 465] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 5.09 s
+
+Iter  15 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.335287 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.023 1.023] at [465 465] Hz) | N_enc [-2 -2 -2 -2] -> REJECTED | time = 4.47 s
+
+Iter  16 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.265461 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.018 1.018] at [468 468] Hz) | N_enc [-2 -2 -2 -2] -> REJECTED | time = 4.60 s
+
+Iter  17 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the last solved one
+  --> Advancing to Stage 3
+Iter  18 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.921
+    E = -9.849e-16+1.443e-08i
+D warm-start:
+    1.9206
+
+E warm-start:
+  -9.8486e-16 + 1.4435e-08i
+
+  [expand] eta = 1 -> true (slack = 0)
+    D = 1.477
+    E = -9.505e-15-9.374e-05i
+D warm-start:
+    1.4774
+
+E warm-start:
+  -9.5052e-15 - 9.3740e-05i
+
+  [expand] eta = 2 -> false (slack = 0)
+D warm-start:
+    1.4774
+
+E warm-start:
+  -9.5052e-15 - 9.3740e-05i
+
+  [bisect  1] eta = 1.5 -> false (slack = 0)
+D warm-start:
+    1.4774
+
+E warm-start:
+  -9.5052e-15 - 9.3740e-05i
+
+  [bisect  2] eta = 1.25 -> true (slack = 0)
+    D = 0.9558
+    E = 4.708e-14-0.000239i
+D warm-start:
+    0.9558
+
+E warm-start:
+   4.7083e-14 - 2.3899e-04i
+
+  [bisect  3] eta = 1.375 -> true (slack = 0)
+    D = 0.9938
+    E = -2.238e-15-0.0002304i
+D warm-start:
+    0.9938
+
+E warm-start:
+  -2.2377e-15 - 2.3039e-04i
+
+  [bisect  4] eta = 1.4375 -> true (slack = 0)
+    D = 1.132
+    E = -7.623e-17-0.0003i
+D warm-start:
+    1.1321
+
+E warm-start:
+  -7.6233e-17 - 3.0001e-04i
+
+  [bisect  5] eta = 1.46875 -> true (slack = 0)
+    D = 1.43
+    E = 5.513e-16-0.0003489i
+D warm-start:
+    1.4295
+
+E warm-start:
+   5.5135e-16 - 3.4887e-04i
+
+  [bisect  6] eta = 1.48438 -> false (slack = 0)
+D warm-start:
+    1.4295
+
+E warm-start:
+   5.5135e-16 - 3.4887e-04i
+
+  [bisect  7] eta = 1.47656 -> false (slack = 0)
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 1.46875
+Pi scaler: 3.508e+00 used
+range of Pi plus
+min:     0
+
+max:    1.0000
+
+range of Pi minus
+min:   -0.6061
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 3: back to the last solved one
+[Warning: No accepted controller found: the final controller is not accepted.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 341)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',341,0)">line 341</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\main.m', 86)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\main.m',86,0)">line 86</a>)] 
+D warm-start:
+    1.4295
+
+E warm-start:
+   5.5135e-16 - 3.4887e-04i
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 2.034
+    E = 3.481e-16-0.0002289i
+D warm-start:
+    2.0341
+
+E warm-start:
+   3.4810e-16 - 2.2895e-04i
+
+  [expand] eta = 1.469 -> true (slack = 0)
+    D = 0.8951
+    E = 1.007e-14-0.0005452i
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [expand] eta = 2.938 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  1] eta = 2.20312 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  2] eta = 1.83594 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  3] eta = 1.65234 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  4] eta = 1.56055 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  5] eta = 1.51465 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  6] eta = 1.4917 -> false (slack = 0)
+D warm-start:
+    0.8951
+
+E warm-start:
+   1.0070e-14 - 5.4519e-04i
+
+  [bisect  7] eta = 1.48022 -> false (slack = 0)
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 1.46875
+Order 14: ||W1 S||_inf = 0.515, certified eta = 1.469 (normalised: 1 = whole mass range, dm = eta*1.811 kg), K OL stable: 0, N_enc [-2 -2 -2 -2]
+  K_final UNSTABLE: 2 pole(s) |z| = [1.018 1.018] at [468 468] Hz
+
+----- Closed-loop analysis, order 14, peak_extra 500, eta0 1, eta 1.47 -----
+K poles: max |z| = 1.01802
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                 <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                 <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 robust</strong>      -28.113          12.756          1.985           4               40          2.521       0.748         2.725            6.852        11.125           8     
+
+Metrics copied to the clipboard (tab separated).
+                          <strong>|S| at 40 Hz (dB) - W2 robust</strong>
+                          <strong>_____________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                -32.6            
+    <strong>OP2 (2.10 kg)     </strong>                -40.9            
+    <strong>OP3 (5.90 kg)     </strong>                -31.4            
+    <strong>OP4 (7.60 kg)     </strong>                -28.1            
+    <strong>Worst (max dB)    </strong>                -28.1            
+    <strong>Best (min dB)     </strong>                -40.9            
+    <strong>Mean              </strong>                -33.2            
+    <strong>Spread (max - min)</strong>                 12.8            
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+[Warning: K has 2 unstable poles: check the direction of the encirclements.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('utils.nyquistcheck', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m', 122)" style="font-weight:bold">utils.nyquistcheck</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+utils\nyquistcheck.m',122,0)">line 122</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 383)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',383,0)">line 383</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\main.m', 86)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Users\admin\Desktop\Val pdm Pierre Gretillat\LFT-ID-and-IQC-Control\main.m',86,0)">line 86</a>)] 
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>    390.28    0.75786      2.4082      145.03      -2        true   
+    <strong>OP2 (2.10 kg)</strong>    393.16    0.74809       2.521      157.16      -2        true   
+    <strong>OP3 (5.90 kg)</strong>    452.75    0.81258      1.8026     -128.18      -2        true   
+    <strong>OP4 (7.60 kg)</strong>    418.98    0.85922      1.3179      -131.1      -2        true   
+    <strong>Nominal      </strong>    292.26    0.97122     0.25365      136.02      -2        true   
+

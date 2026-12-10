@@ -49,7 +49,7 @@ frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output (Data/<frf_name>.m
 expname     = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname>.mat
 
 %% Sweeps (every combination is synthesised)
-robust.orderK_list     = [16 18];
+robust.orderK_list     = [14 20];
 robust.peak_extra_list = 500;                % W1 peak -34 dB
 robust.eta0_list       = 1;                  % 1 = whole identified mass range
 

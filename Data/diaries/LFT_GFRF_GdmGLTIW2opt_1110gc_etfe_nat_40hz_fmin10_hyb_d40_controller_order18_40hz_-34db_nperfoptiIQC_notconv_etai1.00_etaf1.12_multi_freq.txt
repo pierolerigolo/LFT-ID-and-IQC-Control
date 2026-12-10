@@ -468,3 +468,39 @@ unexpected results. Set 'ContentType' to 'image' for better performance. <a href
 here</a> to not see this message again.] 
 Nyquist check saved: plots\w2_nyquist_order18.pdf / .csv
 D: min 0.587, max 1.83, median 1.42 | Im E: min -0.652, max 0.297 | max |Re E| 2.2e-12
+
+===== Analysis (pipeline.c_analysis): LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.12_multi_freq =====
+                          <strong>|S| at 40 Hz (dB) - W2 robust (eta 1.12)</strong>
+                          <strong>________________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                     -27.4                  
+    <strong>OP2 (2.10 kg)     </strong>                     -35.9                  
+    <strong>OP3 (5.90 kg)     </strong>                     -26.7                  
+    <strong>OP4 (7.60 kg)     </strong>                     -23.5                  
+    <strong>Worst (max dB)    </strong>                     -23.5                  
+    <strong>Best (min dB)     </strong>                     -35.9                  
+    <strong>Mean              </strong>                     -28.4                  
+    <strong>Spread (max - min)</strong>                      12.4                  
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                            <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                            <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 robust (eta 1.12)</strong>      -23.501          12.379          3.375           4               40          8.542       0.374         0.155            6.421        22.803           0     
+
+Metrics copied to the clipboard (tab separated).
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>    330.62    0.37398     8.5429        176.3       0        true   
+    <strong>OP2 (2.10 kg)</strong>    21.174    0.43541     7.2221       164.02       0        true   
+    <strong>OP3 (5.90 kg)</strong>    21.076    0.62871      4.031       148.54       0        true   
+    <strong>OP4 (7.60 kg)</strong>    21.076    0.58516     4.6545       154.35       0        true   
+    <strong>Nominal      </strong>    21.215    0.52454     5.6045       156.18       0        true   
+
+[Warning: Vectorized content might take a long time to create, or it might contain
+unexpected results. Set 'ContentType' to 'image' for better performance. <a href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click
+here</a> to not see this message again.] 
+Nyquist check saved: plots\w2_nyquist_order18.pdf / .csv
+D: min 0.587, max 1.83, median 1.42 | Im E: min -0.652, max 0.297 | max |Re E| 2.2e-12

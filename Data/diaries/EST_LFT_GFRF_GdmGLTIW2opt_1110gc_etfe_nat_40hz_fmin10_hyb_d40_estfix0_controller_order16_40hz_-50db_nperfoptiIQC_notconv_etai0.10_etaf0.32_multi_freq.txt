@@ -413,3 +413,37 @@ Metrics copied to the clipboard (tab separated).
 
 Nyquist check saved: plots\w2est_nyquist_order16.pdf / .csv
 D: min 0.945, max 2.96, median 2.55 | Im E: min -0.0572, max 0.0271 | max |Re E| 1.8e-11
+
+===== Analysis (pipeline.c_analysis): EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.32_multi_freq =====
+                          <strong>|S| at 40 Hz (dB) - W2 + dm est. (eta 0.316)</strong>    <strong>|S| at 40 Hz (dB) - W2 nom. perf. (eta 1.12)</strong>
+                          <strong>____________________________________________</strong>    <strong>____________________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                         -49                                           -27.4                    
+    <strong>OP2 (2.10 kg)     </strong>                       -48.2                                           -35.9                    
+    <strong>OP3 (5.90 kg)     </strong>                         -47                                           -26.7                    
+    <strong>OP4 (7.60 kg)     </strong>                       -47.2                                           -23.5                    
+    <strong>Worst (max dB)    </strong>                         -47                                           -23.5                    
+    <strong>Best (min dB)     </strong>                         -49                                           -35.9                    
+    <strong>Mean              </strong>                       -47.9                                           -28.4                    
+    <strong>Spread (max - min)</strong>                           2                                            12.4                    
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                                <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                                <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 + dm est. (eta 0.316)</strong>      -47.035           2.008          2.093           4             39.105        8.242       0.387         1.905           -6.335        17.033           0     
+    <strong>W2 nom. perf. (eta 1.12)</strong>      -23.501          12.379         20.082           4                 40        8.542       0.374         0.155            6.421        22.803           0     
+
+Metrics copied to the clipboard (tab separated).
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>     398.8    0.38716     8.2421      -166.98       0        true   
+    <strong>OP2 (2.10 kg)</strong>    456.25    0.41283     7.6845       163.13       0        true   
+    <strong>OP3 (5.90 kg)</strong>    308.51    0.41722     7.5927       179.01       0        true   
+    <strong>OP4 (7.60 kg)</strong>     288.1    0.41087     7.7259       176.14       0        true   
+    <strong>Nominal      </strong>    293.77    0.54977     5.1963       -170.8       0        true   
+
+Nyquist check saved: plots\w2est_nyquist_order16.pdf / .csv
+D: min 0.945, max 2.96, median 2.55 | Im E: min -0.0572, max 0.0271 | max |Re E| 1.8e-11
