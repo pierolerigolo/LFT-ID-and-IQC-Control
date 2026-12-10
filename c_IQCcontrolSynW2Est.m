@@ -26,10 +26,10 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (b_LFT2ndorderID and b_LFTdmhatEstimate with the same f_dist first)
-f_min  = 5;    % lower end of the b grid (Hz): 10 for the previous files
+f_min  = 10;   % lower end of the b grid (Hz)
 idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d_estfix0', f_dist, f_min, f_dist);   % from b_LFTdmhatEstimate (dmhat fixed, 0)
 % robust (W2, no compensation) controller shown for comparison in the analysis ('' = none)
-W2ref_file = '';   % 40 Hz: set it once c_IQCcontrolSynW2 has run at 40 Hz
+W2ref_file = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_40hz_fmin5_hyb_d40_controller_order16_40hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';   % 40 Hz robust, order 16 (its grid starts at 10.2 Hz despite the fmin5 name)
 % W2ref_file = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';   % 80 Hz
 
 usesavedcont=false;

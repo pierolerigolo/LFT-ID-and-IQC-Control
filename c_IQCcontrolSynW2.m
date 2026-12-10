@@ -41,7 +41,7 @@ close all; clc; clear; clear("yalmip");
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 % idname='LFT_GFRF_GdmGLTIW2opt_1028_etfe_80hz_fmin10';
 f_dist = 40;   % disturbance frequency (Hz): 80 or 40 (run b_LFT2ndorderID with the same f_dist first)
-f_min  = 5;    % lower end of the b grid (Hz): 10 for the previous files
+f_min  = 10;   % lower end of the b grid (Hz)
 idname = sprintf('LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_%dhz_fmin%g_hyb_d%d', f_dist, f_min, f_dist);   % gain-corrected id
 
 usesavedcont=false;
@@ -54,7 +54,7 @@ gainfile      = '';          % optional: gain_corr file applied to the LFT outpu
 slack_tol     = 1e-6;        % stage 1 is feasible (robustly stable) only if its slack <= slack_tol
 cl_check      = true;        % accept a controller only if K is OL stable AND L = G K does not
                              % encircle -1 on any measured FRF (utils.encirclements)
-dc_point      = false;        % 0 Hz point: H-inf step on [0 Hz, W_lft] (stages 2-3) and sign of Y(1) kept in
+dc_point      = true;         % 0 Hz point: H-inf step on [0 Hz, W_lft] (stages 2-3) and sign of Y(1) kept in
                              % every stage (dc_constraint). At 0 Hz G = 0 (double zero of the accelerometer
 G_dc_dB       = -80;        % plant, |G(0)| in dB), so the polygonal chain sees Y(1) and a real pole of
                              % K cannot leave the unit circle through z = 1 between grid points

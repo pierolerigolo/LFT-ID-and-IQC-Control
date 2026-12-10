@@ -24,13 +24,14 @@ expname = '1110gc_etfe';   % GFRF_iddata_<expname>.mat from a_MultimodelFRFID (0
 fmin_dm = 25;            % band (Hz) used to fit G_dm
 fmax_dm = 75;
 f_dist  = 40;            % disturbance frequency (Hz) targeted by W1: a grid point (80 or 40)
-f_min   = 5;              % lower end (Hz) of the synthesis grid (upper end: Nyquist); 10 = previous
-                          % files. Below 10 Hz the FRF needs a_MultimodelFRFID with f_ext <= f_min
+f_min   = 10;             % lower end (Hz) of the synthesis grid (upper end: Nyquist);
+                          % 5 was tried (not enough on its own; the 0 Hz point of the c scripts is
+                          % what fixes the 0 Hz pole). Below 10 Hz the FRF needs a_MultimodelFRFID f_ext
 grid_type    = "hybrid";  % "log": log grid + dense 25-100 Hz grid
                           % "hybrid": log f_min..f_split_grid, linear above (finer at high frequency)
-n_grid       = 310;       % number of grid points (n_grid - n_grid_log linear points above f_split_grid)
+n_grid       = 300;       % number of grid points (n_grid - n_grid_log linear points above f_split_grid)
 f_split_grid = 20;        % "hybrid": log below, linear above (Hz)
-n_grid_log   = 40;        % "hybrid": points f_min..f_split_grid (30 for f_min = 10, 40 for f_min = 5)
+n_grid_log   = 30;        % "hybrid": points f_min..f_split_grid (30 for f_min = 10, 40 for f_min = 5)
 f_dense_band = f_dist + [-0.5 0.5]*f_dist/80;   % extra points around f_dist (Hz) so that the
                               % narrow W1 peak (-3 dB band f_dist*(1 +/- zeta_d), 79.92-80.08 Hz
                               % at 80 Hz) is sampled on both sides and the notch of K cannot drift

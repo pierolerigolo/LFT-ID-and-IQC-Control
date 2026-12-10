@@ -28,7 +28,7 @@ f_split = 20;          % log below, linear above (Hz)
 n_log   = 50;          % points f_lo..f_split
 n_lin   = 1000;        % points f_split..Nyquist (~0.5 Hz spacing)
 n_etfe  = 2000;        % etfe frequency points (0..Nyquist, ~0.25 Hz)
-f_ext   = 5;           % extra log points f_ext..f_lo prepended (Hz; [] = none). The points from
+f_ext   = [];          % extra log points f_ext..f_lo prepended (Hz; [] = none). The points from
 n_ext   = 15;          % f_lo up are unchanged, so b with f_min = 10 gives the same LFT as before.
                        % Below 10 Hz the coherence is low (0 kg: ~0.3 at 5-7 Hz, ~0.5 at 8-12 Hz;
                        % < 0.2 below 4 Hz for most masses): do not go much lower than 5 Hz
