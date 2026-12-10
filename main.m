@@ -1,0 +1,121 @@
+%% main  -  whole pipeline: FRF identification -> LFT -> IQC synthesis -> results
+%
+%   Runs the steps of +pipeline in order. Only the RUN settings (what to run, the data
+%   files, the disturbance frequencies and the sweeps) are here; the design parameters
+%   (W1 shape, grid, W2, IQC, solver tolerances, ...) stay inside each function.
+%
+%     a  pipeline.a_frfID        measured FRFs (etfe)                 (a_MultimodelFRFID)
+%        pipeline.a_gainCorrect  gain-corrected FRFs                  (a_GainCorrectID)
+%     b  pipeline.b_lftID        LFT  G_dm(dm) G_LTI (1 + W2 Delta)   (b_LFT2ndorderID)
+%        pipeline.b_lftEst       LFT with the mass-estimate compensation (b_LFTdmhatEstimate)
+%     c  pipeline.c_synthesis    IQC synthesis, "robust" or "est"     (c_IQCcontrolSynW2 / W2Est)
+%        pipeline.c_analysis     plots and tables of one controller
+%     d  pipeline.d_sweep        table of a sweep, best controllers   (d_ESTsweep)
+%        pipeline.d_summary      results summary, figure, LaTeX table (d_resultsSummary)
+%
+%   With redo = false, a step whose output already exists is skipped, and each synthesis
+%   run (order, W1 peak, eta0) whose controller is already saved is skipped too, so the
+%   whole file can be re-run after a change and only what is missing is computed.
+%   After changing a DESIGN parameter of a step, set redo = true (or delete its output):
+%   the file names only contain the run settings.
+%
+clear; close all; clc; clear("yalmip");
+here = fileparts(mfilename('fullpath'));   if ~isempty(here), cd(here); end   % Data/, plots/ are relative
+
+%% Solver paths (machine specific)
+addpath(genpath("C:\Users\admin\mosek"))
+addpath(genpath("C:\Program Files\Mosek\10.1"))
+addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
+% addpath(genpath("C:\Users\pgr\mosek"))
+% addpath(genpath("C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager"))
+% addpath(genpath("C:\Program Files\Mosek\11.2"))
+% addpath(genpath("/Users/pierre/mosek"))
+% addpath(genpath("/Users/pierre/Documents/MATLAB/tbxmanager"))
+
+%% Steps to run
+run_a        = true;    % FRF identification + gain correction
+run_b        = true;    % LFTs (robust and with the mass-estimate compensation)
+run_c_robust = true;    % robust (W2) synthesis sweep
+run_c_est    = true;    % parameter-dependent (W2 + mass estimate) synthesis sweep
+run_d        = true;    % sweep tables, analysis of the chosen controllers, summary
+redo         = false;   % true: recompute even when the output exists (a, b and every synthesis run)
+
+%% Data and frequencies
+f_dist_list = 40;                            % disturbance frequencies (Hz): one LFT + design each,
+                                             % e.g. [40 80] (80 on the native grid = new syntheses)
+f_min       = 10;                            % lower end of the synthesis grid (Hz)
+frf_grid    = "native";                      % "native" etfe grid (0.25 Hz) or "interp" (previous grid)
+frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output (Data/<frf_name>.mat)
+expname     = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname>.mat
+
+%% Sweeps (every combination is synthesised)
+robust.orderK_list     = [16 18];
+robust.peak_extra_list = 500;                % W1 peak -34 dB
+robust.eta0_list       = 1;                  % 1 = whole identified mass range
+
+est.orderK_list        = 16;
+est.peak_extra_list    = [1500 2000 3000];   % W1 peak -44 / -46 / -50 dB
+est.eta0_list          = [0.05 0.1 0.2];     % estimation error |dm - dmhat|/dm_bound
+
+%% Controllers of the summary ('' = best of the sweep table: K stable, no encirclement,
+% min|1+L| >= 0.3, lowest worst |S(f_dist)|). Field f<f_dist>, file name without .mat
+pick.f40.robust = '';   pick.f40.est = '';
+pick.f80.robust = '';   pick.f80.est = '';
+
+%% a: measured FRFs
+if run_a
+    pipeline.a_frfID(struct('outname', frf_name, 'frf_grid', frf_grid, 'f_add', f_dist_list, 'redo', redo));
+    pipeline.a_gainCorrect(struct('inname', frf_name, 'outname', ['GFRF_iddata_', expname], 'redo', redo));
+    close all
+end
+
+results = struct();
+for f_dist = f_dist_list
+    fprintf('\n################ f_dist = %g Hz ################\n', f_dist);
+    fk = sprintf('f%d', f_dist);
+    if ~isfield(pick, fk), pick.(fk) = struct('robust', '', 'est', ''); end
+
+    %% b: LFTs (with run_b = false an existing file is never recomputed; a missing one still is,
+    %  the c and d steps need it. The names are returned in every case)
+    B   = pipeline.b_lftID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'redo', redo && run_b));
+    BE  = pipeline.b_lftEst(struct('lftname', B.file, 'redo', redo && run_b));
+    close all
+
+    %% c: syntheses
+    if run_c_robust
+        pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
+            'orderK_list', robust.orderK_list, 'peak_extra_list', robust.peak_extra_list, ...
+            'eta0_list', robust.eta0_list, 'redo', redo));
+        close all
+    end
+    if run_c_est
+        pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, ...
+            'orderK_list', est.orderK_list, 'peak_extra_list', est.peak_extra_list, ...
+            'eta0_list', est.eta0_list, 'redo', redo));
+        close all
+    end
+
+    %% d: tables, chosen controllers, summary
+    if run_d
+        file_rob = pick.(fk).robust;
+        T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist));
+        if isempty(file_rob) && height(T_rob) > 0, file_rob = char(T_rob.file(1)); end
+        file_pd = pick.(fk).est;
+        T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob));
+        if isempty(file_pd) && height(T_est) > 0, file_pd = char(T_est.file(1)); end
+        close all
+        fprintf('\nchosen at %g Hz:\n  robust: %s\n  est   : %s\n', f_dist, file_rob, file_pd);
+
+        if ~isempty(file_rob)
+            pipeline.c_analysis(struct('ctrlfile', file_rob, 'idname', B.file, 'f_dist', f_dist));
+        end
+        if ~isempty(file_pd)
+            pipeline.c_analysis(struct('ctrlfile', file_pd, 'idname', BE.file, 'f_dist', f_dist, 'ref_file', file_rob));
+        end
+        if ~isempty(file_rob) && ~isempty(file_pd)
+            pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist));
+        end
+        results.(fk) = struct('lft', B.file, 'lft_est', BE.file, 'robust', file_rob, 'est', file_pd, ...
+            'T_robust', T_rob, 'T_est', T_est);
+    end
+end

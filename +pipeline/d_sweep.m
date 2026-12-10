@@ -1,0 +1,96 @@
+function T = d_sweep(P)
+%D_SWEEP  Table of every controller of a sweep, best picks plotted (d_ESTsweep, both modes)
+%
+%   T = pipeline.d_sweep(P)
+%
+%   Every Data/controller/<prefix><idname>_controller_*.mat is evaluated on the measured
+%   FRFs of idname (est: compensated GFRF) with utils.ctrlmetrics: |S(f_dist)| worst and
+%   spread, peak |S|, min |1+L|, notch width, N_enc, and K open-loop stability.
+%   Sorted by worst |S(f_dist)| among the acceptable ones (K stable, N_enc = 0,
+%   min|1+L| >= min1pL_min). The n_top best are plotted (sensitivities together, one Nyquist
+%   plot each), with the reference controller (P.ref_file, robust, on GFRF_raw) in grey.
+%
+%   P.idname    LFT file of the sweep (Data/<idname>.mat)
+%   P.mode      "robust" | "est"
+%   P.f_dist    disturbance frequency (Hz)
+%   P.ref_file  optional reference controller ('' = none)
+%   T.file      controller file names (Data/controller, no .mat), best first
+%   Output: plots/d_sweep_<mode>_<f_dist>hz_table.csv and _top_* plots.
+
+%% Settings
+min1pL_min = 0.3;        % acceptable modulus margin (min |1+L| over all operating points)
+n_top      = 3;          % controllers plotted
+
+if ~isfield(P, 'ref_file'), P.ref_file = ''; end
+omega_d = 2*pi*P.f_dist;
+prefix  = '';   if P.mode == "est", prefix = 'EST_'; end
+L = load(fullfile('Data', [P.idname, '.mat']));
+GFRF = utils.addfreq(L.GFRF, omega_d);   realmass = L.realmass;
+if isfield(L, 'GFRF_raw'), GFRF_raw = utils.addfreq(L.GFRF_raw, omega_d); else, GFRF_raw = GFRF; end
+nOP  = size(GFRF, 2);
+cdir = fullfile('Data', 'controller');
+ftag = sprintf('d_sweep_%s_%dhz', P.mode, P.f_dist);
+
+%% All sweep controllers
+files = dir(fullfile(cdir, [prefix, P.idname, '_controller_*.mat']));
+n = numel(files);
+if n == 0, warning('d:none', 'no controller %s%s_controller_*.mat', prefix, P.idname); T = table(); return, end
+key = strings(n, 1);  order = nan(n, 1);  peak_dB = order;  eta0 = order;  eta = order;
+olstable = false(n, 1);  M = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
+for j = 1:n
+    s = load(fullfile(cdir, files(j).name), 'K_final', 'W1_frd', 'eta', 'eta0', 'orderK');
+    file(j) = erase(files(j).name, '.mat');
+    key(j) = erase(erase(files(j).name, [prefix, P.idname, '_controller_']), '_multi_freq.mat');
+    tok = regexp(key(j), 'order(\d+)_\d+hz_(-?\d+)db', 'tokens', 'once');
+    order(j) = str2double(tok(1));   peak_dB(j) = str2double(tok(2));
+    eta0(j) = s.eta0;   eta(j) = s.eta;   Ks{j} = s.K_final;
+    olstable(j) = isstable(s.K_final);
+    M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d);
+end
+M = vertcat(M{:});
+T = [table(key, order, peak_dB, eta0, eta, olstable), M, table(file)];
+T.Properties.RowNames = {};
+T.idx = (1:n).';
+T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min;
+T = sortrows(T, {'ok', 'S80_worst_dB'}, {'descend', 'ascend'});   % S80_* = |S| at omega_d
+disp(T(:, {'order', 'peak_dB', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_worst_dB', ...
+           'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'ok'}))
+writetable(T, fullfile('plots', [ftag, '_table.csv']));
+
+%% Best picks: sensitivities together
+nk  = min(n_top, height(T));
+col = lines(max(3, nk));   ls = {'-', '--', '-.', ':'};
+figure; hold on
+if ~isempty(P.ref_file)
+    R = load(fullfile(cdir, [P.ref_file, '.mat']), 'K_final', 'eta');
+    for i = 1:nOP
+        utils.magplot(inv(1 + R.K_final*GFRF_raw(i)), 'Color', [0.5 0.5 0.5 0.6], 'LineStyle', ls{mod(i-1, 4)+1}, ...
+            'HandleVisibility', 'off');
+    end
+    plot(nan, nan, 'Color', [0.5 0.5 0.5], 'DisplayName', sprintf('reference, no comp. (\\eta %.2g)', R.eta))
+end
+lab = strings(nk, 1);
+for k = 1:nk
+    r = T(k, :);
+    lab(k) = sprintf('order %d, %d dB, \\eta_0 %.2g, \\eta %.2g', r.order, r.peak_dB, r.eta0, r.eta);
+    for i = 1:nOP
+        vis = 'off';  if i == 1, vis = 'on'; end
+        utils.magplot(inv(1 + Ks{r.idx}*GFRF(i)), 'Color', col(k, :), 'LineStyle', ls{mod(i-1, 4)+1}, ...
+            'DisplayName', lab(k), 'HandleVisibility', vis);
+    end
+end
+for i = 1:nOP
+    plot(nan, nan, 'k', 'LineStyle', ls{mod(i-1, 4)+1}, 'DisplayName', sprintf('%.1f kg', realmass(i)))
+end
+xlim([10 500]); ylim([-60 25]); legend('Location', 'southwest')
+title(sprintf('Best %s controllers: sensitivity on the measured FRFs', P.mode))
+exportgraphics(gcf, fullfile('plots', [ftag, '_top_sens.pdf']), 'ContentType', 'vector')
+xlim(P.f_dist*[0.75 1.25])
+exportgraphics(gcf, fullfile('plots', [ftag, '_top_sens_zoom.pdf']), 'ContentType', 'vector')
+
+%% Nyquist, one per pick
+for k = 1:nk
+    utils.nyquistcheck(Ks{T.idx(k)}, GFRF, 'realmass', realmass, 'name', lab(k), ...
+        'file', fullfile('plots', sprintf('%s_top_nyq%d', ftag, k)));
+end
+end

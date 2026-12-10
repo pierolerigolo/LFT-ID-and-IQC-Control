@@ -13,6 +13,15 @@ YALMIP and MOSEK).
 | 3 (alt.) | `c_IQCcontrolSynElli.m` | the measured FRFs and grid of the step-2 file | `Data/controller/ELLI_*.mat`, `Data/diaries/ELLI_*.txt` |
 | 4 | `d_ExperimentalResults.m` | `Data/experimental/<case>/{sine,sweep}/<mass>kg*.mat` + the controller files | tables, `plots/d_*_S.jpg`, `plots/d_experimental_attenuation.tex` |
 
+## Single entry point: `main.m`
+
+`main.m` runs the whole chain through the functions of `+pipeline` (a: FRF + gain
+correction, b: LFT + LFT with the mass estimate, c: robust / EST synthesis + analysis,
+d: sweep tables + summary). The run settings (data files, `f_dist_list`, sweeps, which
+steps to run) are in `main.m`; the design parameters stay in each function. With
+`redo = false`, outputs that already exist (and synthesis runs already saved) are skipped.
+The `a_`..`d_` scripts below are kept unchanged for now.
+
 ## Model (step 2)
 
     G(dm, Delta) = G_dm(m0 - dm) * G_LTI * (1 + W2 * Delta)

@@ -1,0 +1,143 @@
+function d_summary(P)
+%D_SUMMARY  Results: synthesis numbers, sensitivity figure, LaTeX table (d_resultsSummary)
+%
+%   pipeline.d_summary(P)
+%
+%   Robust controller    : W2 nominal performance + robust stability, no compensation,
+%                          evaluated on GFRF_raw (uncompensated FRFs)
+%   Param.-dependent     : EST controller (estfix0 LFT), compensation u = (1 + dmhat G_nom) u_K,
+%                          on GFRF (FRFs compensated with each operating point's own estimate)
+%                          and on GFRF_raw (same K, compensation switched off)
+%
+%   P.estname   est LFT file (Data/<estname>.mat, b_lftEst output: GFRF and GFRF_raw)
+%   P.file_rob  robust controller (Data/controller/<file_rob>.mat)
+%   P.file_pd   EST controller
+%   P.f_dist    disturbance frequency (Hz)
+%   Outputs: results/results_summary_<f_dist>hz.txt, results/results_tables_<f_dist>hz.tex,
+%            plots/sensitivity_<f_dist>hz.pdf
+
+omega_d    = 2*pi*P.f_dist;
+S_notch_dB = -20;        % notch width: band around f_dist where |S| < S_notch_dB on every operating point
+file_rob = P.file_rob;   file_pd = P.file_pd;
+
+L = load(fullfile('Data', [P.estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass');
+GFRF = utils.addfreq(L.GFRF, omega_d);   GFRF_raw = utils.addfreq(L.GFRF_raw, omega_d);   realmass = L.realmass;
+nOP = size(GFRF, 2);
+ROB = load(fullfile('Data', 'controller', [file_rob, '.mat']), 'K_final', 'eta', 'norminf_W1S', 'W1_frd', 'orderK');
+PD  = load(fullfile('Data', 'controller', [file_pd,  '.mat']), 'K_final', 'eta', 'norminf_W1S', 'W1_frd', 'orderK');
+if ~exist('results', 'dir'), mkdir('results'); end
+
+%% Task 1: synthesis numbers
+cases = {ROB.K_final, GFRF_raw, ROB.W1_frd, "Robust (order "     + ROB.orderK + ")"
+         PD.K_final,  GFRF,     PD.W1_frd,  "Param.-dependent (order " + PD.orderK + "), compensated"
+         PD.K_final,  GFRF_raw, PD.W1_frd,  "Param.-dependent, compensation OFF"};
+R = cell(size(cases, 1), 1);
+for c = 1:size(cases, 1)
+    R{c} = cleval(cases{c, 1}, cases{c, 2}, cases{c, 3}, omega_d, realmass, cases{c, 4}, S_notch_dB);
+end
+
+fid = fopen(fullfile('results', sprintf('results_summary_%dhz.txt', P.f_dist)), 'w');
+pr(fid, 'Results summary (pipeline.d_summary), disturbance at %g Hz\n\n', P.f_dist);
+ctrl = {ROB, "Robust", file_rob; PD, "Param.-dependent", file_pd};
+for k = 1:2
+    C = ctrl{k, 1};
+    pr(fid, '== %s controller (order %d)\n   %s\n', ctrl{k, 2}, C.orderK, ctrl{k, 3});
+    pr(fid, '   certified eta = %.3f', C.eta);
+    if k == 1
+        pr(fid, '  (eta >= 1: %s, the whole identified mass range is covered)\n', string(C.eta >= 1));
+    else
+        pr(fid, '  (estimation error |dm - dmhat| as a fraction of the mass half-range)\n');
+    end
+    pr(fid, '   gamma = ||W1 S0||_inf on the nominal model = %.3f  (with its own W1: peak %.0f dB)\n', ...
+        C.norminf_W1S, mag2db(min(abs(1./squeeze(C.W1_frd.ResponseData)))));
+    pr(fid, '   K open-loop stable: %s\n\n', string(isstable(C.K_final)));
+end
+for c = 1:size(cases, 1)
+    printcase(fid, R{c}, realmass);
+end
+fclose(fid);
+
+%% Task 2: sensitivity figure
+figure('position', [969, 593, 442, 330]);
+color = orderedcolors("gem");
+tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
+wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
+pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
+lab = ["$m_a = 0$ kg", "$2.1$ kg", "$5.9$ kg", "$7.6$ kg"];
+ax = gobjects(2, 1);
+for t = 1:2
+    ax(t) = nexttile; hold on
+    for i = 1:nOP
+        Gi = interp(pan{t, 2}(i), wplot);
+        utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', lab(i));
+    end
+    hx = xline(P.f_dist, '--', 'Color', [0.7 0.7 0.7], 'LineWidth', 0.75, 'HandleVisibility', 'off');
+    uistack(hx, 'bottom');   % f_dist marker drawn below the curves
+    xlim([10 500]); ylabel('Magnitude (dB)'); grid on
+    legend off
+end
+xlabel(ax(1), ''); xticklabels(ax(1), {});
+xlabel(ax(2), 'Frequency (Hz)');
+linkaxes(ax, 'y');
+ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   yticks(ax(2), -60:20:0);   % limits linked, ticks per axes
+% legend in the empty lower-left part of the bottom tile (below the curves, left of the notch)
+lg = legend(ax(2), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
+lg.ItemTokenSize = [12 18];   % shorter line samples
+fontname(gcf, 'CMU Serif')
+for t = 1:2
+    ax(t).FontSize = 16;
+    ax(t).LabelFontSizeMultiplier = 1;
+end
+lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
+exportgraphics(gcf, fullfile('plots', sprintf('sensitivity_%dhz.pdf', P.f_dist)), 'ContentType', 'vector')
+
+%% Task 4: LaTeX table A (synthesis); table B needs the experiment recordings (Task 3)
+fid = fopen(fullfile('results', sprintf('results_tables_%dhz.tex', P.f_dist)), 'w');
+fprintf(fid, '%% Table A: synthesis (pipeline.d_summary, %g Hz)\n', P.f_dist);
+fprintf(fid, '\\begin{tabular}{|l|c|c|}\n\\hline\n & Robust & Param.-dependent \\\\\n\\hline\n');
+fprintf(fid, 'Certified $\\eta$ & %.2f & %.2f \\\\\n', ROB.eta, PD.eta);
+fprintf(fid, 'Worst $|S(%g\\,\\mathrm{Hz})|$ (dB) & %.1f & %.1f \\\\\n', P.f_dist, R{1}.worst, R{2}.worst);
+fprintf(fid, 'Spread at %g Hz (dB) & %.1f & %.1f \\\\\n', P.f_dist, R{1}.spread, R{2}.spread);
+fprintf(fid, '$\\min |1+L|$ & %.1f & %.1f \\\\\n', min(R{1}.min1pL), min(R{2}.min1pL));
+fprintf(fid, '\\hline\n\\end{tabular}\n');
+fclose(fid);
+type(fullfile('results', sprintf('results_tables_%dhz.tex', P.f_dist)))
+end
+
+%% Local functions
+function R = cleval(K, G, W1, omega_d, realmass, name, S_notch_dB)
+%CLEVAL |S(f_dist)| per operating point, worst/spread, min |1+L|, Nyquist stability, notch width
+    nOP = size(G, 2);
+    R.name = name;
+    K80 = squeeze(freqresp(K, omega_d));
+    R.S80 = zeros(1, nOP);
+    for i = 1:nOP
+        R.S80(i) = mag2db(abs(1/(1 + K80*squeeze(interp(G(i), omega_d).ResponseData))));
+    end
+    R.worst  = max(R.S80);
+    R.spread = max(R.S80) - min(R.S80);
+    T = utils.nyquistcheck(K, G, 'realmass', realmass, 'name', name);   % refined at K's narrow poles
+    close(gcf)
+    R.min1pL = T.min_1pL(:).';   R.f1pL = T.f_Hz(:).';   R.peakS = T.peak_S_dB(:).';
+    R.N_enc  = T.N_enc(:).';     R.stable = logical(T.CL_stable(:).') & isstable(K);
+    M = utils.ctrlmetrics({K}, name, G, W1, omega_d, 'S_notch_dB', S_notch_dB);
+    R.notch = M.notch_width_Hz;
+end
+
+function printcase(fid, R, realmass)
+    pr(fid, '-- %s\n', R.name);
+    pr(fid, '   %-10s %12s %10s %12s %8s %8s\n', 'mass (kg)', '|S(f_d)| dB', 'min|1+L|', 'peak|S| dB', 'N_enc', 'stable');
+    for i = 1:numel(R.S80)
+        pr(fid, '   %-10.1f %12.1f %10.2f %12.1f %8d %8s\n', realmass(i), R.S80(i), R.min1pL(i), R.peakS(i), ...
+            R.N_enc(i), string(R.stable(i)));
+    end
+    pr(fid, '   worst |S(f_d)| = %.1f dB, spread = %.1f dB, min |1+L| = %.2f (peak |S| %.1f dB), notch (< -20 dB, all OPs) = %.2f Hz\n\n', ...
+        R.worst, R.spread, min(R.min1pL), max(R.peakS), R.notch);
+end
+
+function pr(fid, varargin)
+%PR print to the command window and to the summary file
+    fprintf(varargin{:});
+    fprintf(fid, varargin{:});
+end
