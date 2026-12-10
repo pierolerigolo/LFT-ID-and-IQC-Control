@@ -20,6 +20,9 @@ function out = c_synthesis(P)
 %   P.redo            false: a run whose controller file already exists is skipped
 %
 %   out.files  names (no .mat) of the controllers in Data/controller, one per run
+%   A run whose stage 1 gives no feasible, OL-stable, non-encircling controller (within
+%   max_iter_stage1 iterations, or solver failure) is stopped: no controller is saved, its diary
+%   is Data/diaries/FAILED_<run>.txt and later reruns skip it (delete that file or P.redo = true).
 %   Each run also writes its diary Data/diaries/<controller name>.txt.
 %
 %   Differences between the modes (as in the two scripts):
@@ -54,6 +57,8 @@ solver          = 'mosek';
 mosek_near_rel  = 1e3;       % controller steps only (MOSEK default 1e3); the eta
                              % bisection always runs at the MOSEK defaults
 max_iter        = 30;
+max_iter_stage1 = 15;        % stage 1 ends after this many iterations (then the run stops if it has
+                             % no feasible, OL-stable, non-encircling controller)
 max_iter_stage2 = 20;        % stage 2 ends after this many iterations even if the
                              % objective still oscillates (Inf = only on convergence)
 obj_err         = [1e-6, 1e-3, 1e-3];   % convergence tolerance per stage
@@ -139,6 +144,13 @@ for orderK = orderK_list
                 regexptranslate('escape', [prefix, idname]), orderK, omega_d/2/pi, ...
                 mag2db(min(abs(1./W1_frd.ResponseData))), regexptranslate('escape', zdtag), eta0);
             done = done(~cellfun(@isempty, regexp({done.name}, pat, 'once')));
+            failfile = fullfile('Data', 'diaries', sprintf('FAILED_%s%s_controller_order%d_%.0fhz_%.0fdb%s_etai%.2f.txt', ...
+                prefix, idname, orderK, omega_d/2/pi, mag2db(min(abs(1./W1_frd.ResponseData))), zdtag, eta0));
+            if ~P.redo && exist(failfile, 'file')
+                fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g failed in stage 1 before (%s): skipped\n', ...
+                    orderK, peak_extra, zeta_d, eta0, failfile);
+                continue
+            end
             if ~P.redo && ~isempty(done)
                 fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g already saved (%s): skipped\n', ...
                     orderK, peak_extra, zeta_d, eta0, done(end).name);
@@ -174,6 +186,7 @@ for orderK = orderK_list
             STAGE = 1;
             converged = false;
             nextstage = false;
+            stage1_failed = false;    % stage 1 gave no usable controller: the run is stopped
             prev_obj  = Inf;          % for the convergence test
             iter_in_stage = 0;        % solved iterations in the current stage
             K_good_state  = K.getstate();   % last solved controller (rollback on failure)
@@ -228,6 +241,8 @@ for orderK = orderK_list
                     fprintf('  !! Solver failed (code %d: %s)\n', JOB.problem, JOB.info);
                     if STAGE == 1
                         K.setstate(K_good_state);
+                        stage1_failed = true;
+                        fprintf('  --> solver failure in stage 1: run stopped\n');
                         break
                     end
                     [ok, idx] = select_stable(hist_stage, hist_stable, hist_obj, STAGE, 'best');
@@ -281,12 +296,30 @@ for orderK = orderK_list
                 fprintf('  obj = %.6f | eta = %.4g | K OL %s | time = %.2f s\n\n', obj_val, eta, stab, elapsed);
         
                 err = abs(prev_obj - obj_val);
+                if STAGE == 1 && iter_in_stage >= max_iter_stage1
+                    fprintf('  --> Stage 1: %d iterations reached (max_iter_stage1)\n', iter_in_stage);
+                    nextstage = true;
+                end
                 if STAGE == 2 && iter_in_stage >= max_iter_stage2
                     fprintf('  --> Stage 2: %d iterations reached (max_iter_stage2)\n', iter_in_stage);
                     nextstage = true;
                 end
                 if err < obj_err(STAGE) || err/prev_obj < obj_err(STAGE) || nextstage
                     nextstage = false;
+                    if STAGE == 1 && ~(stage1_feas && K_ok(ss(K)))
+                        % stage 1 -> 2 only from a feasible controller that is OL stable and does not
+                        % encircle -1 (stage 2 started from an unstable one never recovers)
+                        cand = find(hist_stage == 1 & hist_stable);            % feasible iterates
+                        cand = cand(arrayfun(@(i) K_ok(K_itr{i}), cand));      % ... and accepted
+                        if isempty(cand)
+                            stage1_failed = true;
+                            fprintf('  --> Stage 1: no feasible, OL-stable, non-encircling controller: run stopped\n');
+                            break
+                        end
+                        K.setstate(hist_state{cand(end)});
+                        K_good_state = K.getstate();
+                        fprintf('  --> Stage 1: last controller not accepted, back to the last feasible accepted one (iter %d)\n', cand(end));
+                    end
                     if STAGE == 2
                         % Stage 2 -> 3 from the best (lowest objective) OL-stable
                         % controller, also when the last one is stable
@@ -324,6 +357,14 @@ for orderK = orderK_list
                 end
             end
         
+            if stage1_failed   % nothing saved; the FAILED diary makes later reruns skip this run
+                diary off
+                movefile(diaryfile, failfile)
+                fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g: stage 1 failed, see %s\n', ...
+                    orderK, peak_extra, zeta_d, eta0, failfile);
+                continue
+            end
+
             % ----- Final controller -----
             % Run ended in stage 2 (max_iter reached): best OL-stable stage-2 controller.
             if STAGE == 2
