@@ -54,6 +54,9 @@ gainfile      = '';          % optional: gain_corr file applied to the LFT outpu
 slack_tol     = 1e-6;        % stage 1 is feasible (robustly stable) only if its slack <= slack_tol
 cl_check      = true;        % accept a controller only if K is OL stable AND L = G K does not
                              % encircle -1 on any measured FRF (utils.encirclements)
+dc_point      = true;        % H-inf step on [0 Hz, W_lft]: at 0 Hz G = 0 (double zero of the accelerometer
+G_dc_dB       = -200;        % plant, |G(0)| in dB), so the polygonal chain sees Y(1) and a real pole of
+                             % K cannot leave the unit circle through z = 1 between grid points
 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
 omega_d       = f_dist*2*pi;   % disturbance frequency (rad/s)
@@ -115,6 +118,12 @@ if ~isempty(gainfile)
     fprintf('plant gain correction %.4f (from %s)\n', plant_gain, gainfile);
 end
 G_hat = GLFT(np+1:end, nq+1:end);   % nominal plant (dm = 0, Delta = 0)
+if dc_point   % grid of the H-inf (performance) step: 0 Hz + W_lft
+    W_perf     = [0; W_lft(:)];
+    G_hat_perf = frd(cat(3, db2mag(G_dc_dB)*ones(size(G_hat)), G_hat.ResponseData), W_perf, G_hat.Ts);
+else
+    W_perf = W_lft;   G_hat_perf = G_hat;
+end
 nOP   = size(GFRF, 2);
 
 figure; hold on
@@ -155,8 +164,9 @@ for orderK = orderK_list
     
             % Generalised plants
             % performance: z = W1*(r - G u), y = r - G u
-            G_performance = mktito([W1_frd, -W1_frd*G_hat;
-                eye(ny), -G_hat], ny, nu);
+            W1_perf = frd(c2d(W1_ct, Ts, c2dOptions('Method', 'tustin', 'PrewarpFrequency', omega_d)), W_perf);
+            G_performance = mktito([W1_perf, -W1_perf*G_hat_perf;
+                eye(ny), -G_hat_perf], ny, nu);
 
             % IQC multipliers, ordering (p1, p2, q1, q2)
             N     = length(W_lft);
@@ -208,14 +218,14 @@ for orderK = orderK_list
                             G_robustness, K, PI, alpha_PI, beta_PI, W_lft, ...
                             "addSlack", true, "epsNormalisation", 1e-6, "pinorm", true);
                     case 2
-                        [LMIs, OBJ] = datadriven.Objective.Hinf(G_performance, K, W_lft);
+                        [LMIs, OBJ] = datadriven.Objective.Hinf(G_performance, K, W_perf);
                         LMIs_rob = datadriven.Objective.IQC_reduced( ...
                             G_robustness, K, PI, alpha_PI, beta_PI, W_lft, ...
                             "addSlack", false, "pinorm", true);
                         LMIs = [LMIs, LMIs_rob];
                         % if iter==9, nextstage=true;end
                     case 3
-                        [LMIs, OBJ] = datadriven.Objective.Hinf(G_performance, K, W_lft);
+                        [LMIs, OBJ] = datadriven.Objective.Hinf(G_performance, K, W_perf);
                         % (a) multiplier for the current (frozen) controller,
                         %     warm-started from the previous D(w), E(w)
                         [eta, D_val, E_val, PI_matrix] = multiplier_bisection(G_robustness, PILTI, K, eta, D_val, E_val, ...
@@ -280,7 +290,11 @@ for orderK = orderK_list
                 hist_stable(iter) = K_is_stable;
                 hist_stage(iter)  = STAGE;
                 iter_in_stage     = iter_in_stage + 1;
-                if isstable(ss(K)), stab = 'stable'; else, stab = 'unstable'; end
+                if isstable(ss(K)), stab = 'stable'; else
+                    pK = pole(ss(K));   pu = pK(abs(pK) > 1);
+                    stab = sprintf('unstable (%d pole(s) |z| = %s at %s Hz)', numel(pu), mat2str(abs(pu).', 4), ...
+                        mat2str(abs(angle(pu)).'/(2*pi*Ts), 3));
+                end
                 stab = sprintf('%s | N_enc [%s] -> %s', stab, num2str(N_enc_it.'), ...
                     string(ifelse_str(STAGE == 1, ifelse_str(stage1_feas, 'stage 1 FEASIBLE', 'stage 1 not feasible yet'), ifelse_str(K_is_stable, 'accepted', 'REJECTED'))));
                 fprintf('  obj = %.6f | eta = %.4g | K OL %s | time = %.2f s\n\n', obj_val, eta, stab, elapsed);
@@ -374,6 +388,11 @@ for orderK = orderK_list
             norminf_W1S = norm(W1_frd*frd(feedback(1, G_hat*K_final), W_lft), inf);
             fprintf('Order %d: ||W1 S||_inf = %.3f, certified eta = %.4g (normalised: 1 = whole mass range, dm = eta*%.4g kg), K OL stable: %d, N_enc [%s]\n', ...
                 orderK, norminf_W1S, eta, dm_bound, isstable(K_final), num2str(utils.encirclements(K_final, GFRF).'));
+            if ~isstable(K_final)
+                pK = pole(K_final);   pu = pK(abs(pK) > 1);
+                fprintf('  K_final UNSTABLE: %d pole(s) |z| = %s at %s Hz\n', numel(pu), mat2str(abs(pu).', 4), ...
+                    mat2str(abs(angle(pu)).'/(2*pi*Ts), 3));
+            end
         
             tag = stage_tags{STAGE};
             if ~isempty(gainfile), tag = ['gc_', tag]; end %#ok<AGROW>   gain-corrected plant
