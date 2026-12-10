@@ -55,7 +55,7 @@ slack_tol     = 1e-6;        % stage 1 is feasible (robustly stable) only if its
 cl_check      = true;        % accept a controller only if K is OL stable AND L = G K does not
                              % encircle -1 on any measured FRF (utils.encirclements)
 dc_point      = true;        % H-inf step on [0 Hz, W_lft]: at 0 Hz G = 0 (double zero of the accelerometer
-G_dc_dB       = -200;        % plant, |G(0)| in dB), so the polygonal chain sees Y(1) and a real pole of
+G_dc_dB       = -80;        % plant, |G(0)| in dB), so the polygonal chain sees Y(1) and a real pole of
                              % K cannot leave the unit circle through z = 1 between grid points
 
 % Performance weight W1 = floor_gain + peak_extra * band-pass at omega_d
