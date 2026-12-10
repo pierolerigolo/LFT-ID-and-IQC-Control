@@ -1,0 +1,341 @@
+
+===== Controller order 16, peak_extra 1500, eta0 0.05 =====
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.47 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.13 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.007630 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.82 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.757375 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.89 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.681135 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.62 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.668197 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.71 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.660996 | eta = 0.05 | K OL unstable (1 pole(s) |z| = 1.004 at 500 Hz) | N_enc [1  1  1  1] -> REJECTED | time = 4.60 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.660655 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.81 s
+
+  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 8, obj = 0.660655; last iter 8, obj = 0.660655)
+  --> Saved K_stage{2}
+  --> Advancing to Stage 3
+Iter   9 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.405
+    E = 3.026e-16+1.347e-08i
+D warm-start:
+    1.4050
+
+E warm-start:
+   3.0262e-16 + 1.3469e-08i
+
+  [expand] eta = 0.05 -> true (slack = 0)
+    D = 2.68
+    E = 8.865e-16+4.381e-07i
+D warm-start:
+    2.6798
+
+E warm-start:
+   8.8652e-16 + 4.3810e-07i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.639
+    E = 7.599e-14+1.359e-08i
+D warm-start:
+    2.6388
+
+E warm-start:
+   7.5988e-14 + 1.3591e-08i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.593
+    E = 8.462e-14+2.402e-07i
+D warm-start:
+    2.5925
+
+E warm-start:
+   8.4617e-14 + 2.4019e-07i
+
+  [expand] eta = 0.4 -> false (slack = 0)
+D warm-start:
+    2.5925
+
+E warm-start:
+   8.4617e-14 + 2.4019e-07i
+
+  [bisect  1] eta = 0.3 -> true (slack = 0)
+    D = 2.39
+    E = -2.6e-14+1.128e-06i
+D warm-start:
+    2.3903
+
+E warm-start:
+  -2.6002e-14 + 1.1279e-06i
+
+  [bisect  2] eta = 0.35 -> false (slack = 0)
+D warm-start:
+    2.3903
+
+E warm-start:
+  -2.6002e-14 + 1.1279e-06i
+
+  [bisect  3] eta = 0.325 -> false (slack = 0)
+D warm-start:
+    2.3903
+
+E warm-start:
+  -2.6002e-14 + 1.1279e-06i
+
+  [bisect  4] eta = 0.3125 -> false (slack = 0)
+D warm-start:
+    2.3903
+
+E warm-start:
+  -2.6002e-14 + 1.1279e-06i
+
+  [bisect  5] eta = 0.30625 -> false (slack = 0)
+D warm-start:
+    2.3903
+
+E warm-start:
+  -2.6002e-14 + 1.1279e-06i
+
+  [bisect  6] eta = 0.303125 -> true (slack = 0)
+    D = 2.353
+    E = 2.388e-14+3.575e-06i
+D warm-start:
+    2.3534
+
+E warm-start:
+   2.3880e-14 + 3.5746e-06i
+
+  [bisect  7] eta = 0.304688 -> true (slack = 0)
+    D = 2.236
+    E = 7.64e-15+4.129e-06i
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.304688
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -3.0076
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 3: back to the last solved one
+D warm-start:
+    2.2360
+
+E warm-start:
+   7.6402e-15 + 4.1290e-06i
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 2.705
+    E = -5.96e-15+2.839e-06i
+D warm-start:
+    2.7055
+
+E warm-start:
+  -5.9600e-15 + 2.8388e-06i
+
+  [expand] eta = 0.3047 -> true (slack = 0)
+    D = 2.476
+    E = -9.995e-16+1.879e-06i
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [expand] eta = 0.6094 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  1] eta = 0.457031 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  2] eta = 0.380859 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  3] eta = 0.342773 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  4] eta = 0.32373 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  5] eta = 0.314209 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  6] eta = 0.309448 -> false (slack = 0)
+D warm-start:
+    2.4759
+
+E warm-start:
+  -9.9947e-16 + 1.8795e-06i
+
+  [bisect  7] eta = 0.307068 -> false (slack = 0)
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.304688
+Order 16: ||W1 S||_inf = 0.813, certified eta = 0.3047 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 16, peak_extra 1500, eta0 0.05, eta 0.305 -----
+K poles: max |z| = 0.99987
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                    <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                    <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 + dm est.</strong>       -44.53           2.006          2.552           3             310.67        14.146      0.196         1.345           -6.319        13.687           0     
+
+Metrics copied to the clipboard (tab separated).
+                          <strong>|S| at 40 Hz (dB) - W2 + dm est.</strong>
+                          <strong>________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                 -46.5              
+    <strong>OP2 (2.10 kg)     </strong>                 -45.7              
+    <strong>OP3 (5.90 kg)     </strong>                 -44.5              
+    <strong>OP4 (7.60 kg)     </strong>                 -44.7              
+    <strong>Worst (max dB)    </strong>                 -44.5              
+    <strong>Best (min dB)     </strong>                 -46.5              
+    <strong>Mean              </strong>                 -45.4              
+    <strong>Spread (max - min)</strong>                     2              
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>    398.26    0.25851     11.751      -173.07       0        true   
+    <strong>OP2 (2.10 kg)</strong>    421.68    0.45509      6.838      -169.01       0        true   
+    <strong>OP3 (5.90 kg)</strong>    310.67    0.19619     14.146      -177.84       0        true   
+    <strong>OP4 (7.60 kg)</strong>       284    0.58432      4.667      -176.67       0        true   
+    <strong>Nominal      </strong>    398.61    0.62303     4.1099       172.72       0        true   
+
