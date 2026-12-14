@@ -38,6 +38,7 @@ arguments
     opts.w double = []                 % explicit frequency grid (rad/s), replaces n_interp
     opts.labels string = strings(0)    % curve names (default OP<i> (<mass> kg))
     opts.f_range (1,2) double = [0 Inf]  % only this band of the FRFs (Hz), e.g. where they are reliable
+    opts.verbose (1,1) logical = true  % false: no table in the command window (file still written)
     opts.file string = ""            % if given: <file>.pdf (figure) and <file>.csv (table)
 end
     nOP = size(GFRF, 2);
@@ -122,13 +123,13 @@ end
     if P > 0, warning('nyquistcheck:Kunstable', 'K has %d unstable poles: check the direction of the encirclements.', P); end
     T = table(f_c, m_c, -mag2db(m_c), a_c, N_enc, CL_stable, ...
         'VariableNames', {'f_Hz', 'min_1pL', 'peak_S_dB', 'angL_deg', 'N_enc', 'CL_stable'}, 'RowNames', cellstr(labels));
-    disp(T)
+    if opts.verbose, disp(T), end
     if strlength(opts.file) > 0
         [d, ~] = fileparts(opts.file);
         if strlength(d) > 0 && ~exist(d, 'dir'), mkdir(d); end
         fig.Position(3:4) = [1100 500];
         exportgraphics(fig, opts.file + ".pdf", 'ContentType', 'vector');
         writetable(T, opts.file + ".csv", 'WriteRowNames', true);
-        fprintf('Nyquist check saved: %s.pdf / .csv\n', opts.file);
+        if opts.verbose, fprintf('Nyquist check saved: %s.pdf / .csv\n', opts.file); end
     end
 end

@@ -22,6 +22,7 @@ arguments
     opts.file string = ""
     opts.digits (1,1) double = 1
     opts.summary (1,1) logical = true   % add worst / best / mean / spread rows (operating points only)
+    opts.verbose (1,1) logical = true   % false: no table in the command window (file still written)
     opts.GFRFs cell = {}                % optional: one GFRF per controller (e.g. with / without a
                                         % compensator), same operating points; default GFRF for all
 end
@@ -56,7 +57,7 @@ end
 
     head = "|S| at " + compose("%.0f", omega_d/2/pi) + " Hz (dB) - " + names(:).';
     T = array2table(S, 'VariableNames', cellstr(head), 'RowNames', cellstr(rows));
-    disp(T)
+    if opts.verbose, disp(T), end
 
     if strlength(opts.file) > 0
         writetable(T, opts.file, 'WriteRowNames', true);
@@ -66,7 +67,7 @@ end
     txt = strjoin(join(lines, char(9), 2), newline);
     try
         clipboard('copy', char(txt));
-        fprintf('Table copied to the clipboard (tab separated): paste it in Keynote.\n');
+        if opts.verbose, fprintf('Table copied to the clipboard (tab separated): paste it in Keynote.\n'); end
     catch
     end
 end

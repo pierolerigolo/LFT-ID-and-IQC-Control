@@ -80,7 +80,6 @@ exportgraphics(gcf, fullfile('plots', 'GFRFbode.jpg'), 'Resolution', 300)
 exportgraphics(gcf, fullfile('plots', 'gdmcompare.jpg'), 'Resolution', 300)
 
 T_Gdm = param_table(sys_est_Gdm, [compose("m_%d", 1:nOP), "c", "k"]);
-disp(T_Gdm)
 writetable(T_Gdm, fullfile('plots', 'params_Gdm.xlsx'))
 
 %% 2. Synthesis frequency grid (n_grid points)
@@ -187,7 +186,7 @@ Gdm_H    = [-Gdmnom_w, Gdmnom_w;
 GdmLFT   = lft(ureal('dm', 0, 'PlusMinus', dm_bound), Gdm_H);
 
 GLFT_delta    = GdmLFT*GLTILFT;
-[GLFT, Delta] = lftdata(GLFT_delta) %#ok<NOPRT,ASGLU>
+[GLFT, Delta] = lftdata(GLFT_delta);
 
 save(outfile, "GLFT_delta", "GLFT", "Delta", "dm_bound", "m0", "m", "GFRF", "GFRF_cell", ...
     "realmass", "W2", "W2frd", "Hpf", "GLTI", "GLTImean", "relerr", ...

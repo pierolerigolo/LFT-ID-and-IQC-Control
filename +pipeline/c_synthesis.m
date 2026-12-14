@@ -431,9 +431,9 @@ for orderK = orderK_list
                 orderK, peak_extra, eta0, eta);
             fprintf('K poles: max |z| = %.5f\n', max(abs(pole(K_final))));
             try
-                utils.ctrlmetrics({K_final}, label, GFRF, W1_frd, omega_d);
-                utils.perftable({K_final}, label, GFRF, omega_d, 'realmass', realmass);
-                utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, ...
+                utils.ctrlmetrics({K_final}, label, GFRF, W1_frd, omega_d, 'verbose', false);
+                utils.perftable({K_final}, label, GFRF, omega_d, 'realmass', realmass, 'verbose', false);
+                utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, 'verbose', false, ...
                     'name', sprintf('order %d, eta %.3g', orderK, eta));
                 close(gcf)
             catch ME

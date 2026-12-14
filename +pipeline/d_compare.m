@@ -70,8 +70,7 @@ exportgraphics(gcf, fullfile('plots', sprintf('compare_%s_%dhz.pdf', P.name, P.f
 %% Numbers (same metrics as the sweep table)
 T = cell(n, 1);
 for k = 1:n
-    T{k} = utils.ctrlmetrics(K(k), lab(k), GFRF, W1{k}, omega_d);
+    T{k} = utils.ctrlmetrics(K(k), lab(k), GFRF, W1{k}, omega_d, 'verbose', false);
 end
 T = vertcat(T{:});
-disp(T(:, {'S80_worst_dB', 'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'N_enc_total'}))
 end

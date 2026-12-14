@@ -29,6 +29,7 @@ arguments
     opts.S_notch_dB (1,1) double = -20
     opts.n_grid (1,1) double = 6000
     opts.GFRFs cell = {}                % optional: one GFRF per controller (same operating points)
+    opts.verbose (1,1) logical = true   % false: no table in the command window (file still written)
 end
     nOP = size(GFRF, 2);
     w0  = min(GFRF.Frequency);   w1 = max(GFRF.Frequency);
@@ -68,16 +69,18 @@ end
     vn = {'S80_worst_dB', 'S80_spread_dB', 'W1S_worst', 'W1S_worst_OP', 'W1S_worst_Hz', ...
           'Speak_dB', 'min_1pL', 'notch_width_Hz', 'KS80_max_dB', 'KSpeak_dB', 'N_enc_total'};
     T = array2table(round(V, 3), 'VariableNames', vn, 'RowNames', cellstr(names(:)));
-    fprintf('Controller comparison over %d operating points (notch width: |S| < %g dB on all of them)\n', ...
-        nOP, opts.S_notch_dB);
-    disp(T)
+    if opts.verbose
+        fprintf('Controller comparison over %d operating points (notch width: |S| < %g dB on all of them)\n', ...
+            nOP, opts.S_notch_dB);
+        disp(T)
+    end
     if strlength(opts.file) > 0
         writetable(T, opts.file, 'WriteRowNames', true);
     end
     lines = ["Controller", string(vn); names(:), compose("%.3g", V)];
     try
         clipboard('copy', char(strjoin(join(lines, char(9), 2), newline)));
-        fprintf('Metrics copied to the clipboard (tab separated).\n');
+        if opts.verbose, fprintf('Metrics copied to the clipboard (tab separated).\n'); end
     catch
     end
 end

@@ -48,7 +48,7 @@ for j = 1:n
     if isempty(tz), zeta_d(j) = 0.001; else, zeta_d(j) = str2double(tz{1}); end
     eta0(j) = s.eta0;   eta(j) = s.eta;   Ks{j} = s.K_final;
     olstable(j) = isstable(s.K_final);
-    M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d);
+    M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d, 'verbose', false);
 end
 M = vertcat(M{:});
 T = [table(key, order, peak_dB, zeta_d, eta0, eta, olstable), M, table(file)];
@@ -58,8 +58,6 @@ T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min ...
     & contains(T.key, 'nperfoptiIQC');   % stage 3 reached: a run stopped earlier keeps its stage-1
                                          % controller (K ~ 0, |S| ~ 0 dB, eta at the cap) = no design
 T = sortrows(T, {'ok', 'S80_worst_dB'}, {'descend', 'ascend'});   % S80_* = |S| at omega_d
-disp(T(:, {'order', 'peak_dB', 'zeta_d', 'eta0', 'eta', 'olstable', 'N_enc_total', 'S80_worst_dB', ...
-           'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'ok'}))
 writetable(T, fullfile('plots', [ftag, '_table.csv']));
 
 %% Best picks: sensitivities together (n_top > 0 only)
@@ -96,7 +94,7 @@ exportgraphics(gcf, fullfile('plots', [ftag, '_top_sens_zoom.pdf']), 'ContentTyp
 
 %% Nyquist, one per pick
 for k = 1:nk
-    utils.nyquistcheck(Ks{T.idx(k)}, GFRF, 'realmass', realmass, 'name', lab(k), ...
+    utils.nyquistcheck(Ks{T.idx(k)}, GFRF, 'realmass', realmass, 'name', lab(k), 'verbose', false, ...
         'file', fullfile('plots', sprintf('%s_top_nyq%d', ftag, k)));
 end
 end

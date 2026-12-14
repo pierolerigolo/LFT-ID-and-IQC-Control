@@ -117,11 +117,11 @@ function R = cleval(K, G, W1, omega_d, realmass, name, S_notch_dB)
     end
     R.worst  = max(R.S80);
     R.spread = max(R.S80) - min(R.S80);
-    T = utils.nyquistcheck(K, G, 'realmass', realmass, 'name', name);   % refined at K's narrow poles
+    T = utils.nyquistcheck(K, G, 'realmass', realmass, 'name', name, 'verbose', false);   % refined at K's narrow poles
     close(gcf)
     R.min1pL = T.min_1pL(:).';   R.f1pL = T.f_Hz(:).';   R.peakS = T.peak_S_dB(:).';
     R.N_enc  = T.N_enc(:).';     R.stable = logical(T.CL_stable(:).') & isstable(K);
-    M = utils.ctrlmetrics({K}, name, G, W1, omega_d, 'S_notch_dB', S_notch_dB);
+    M = utils.ctrlmetrics({K}, name, G, W1, omega_d, 'S_notch_dB', S_notch_dB, 'verbose', false);
     R.notch = M.notch_width_Hz;
 end
 

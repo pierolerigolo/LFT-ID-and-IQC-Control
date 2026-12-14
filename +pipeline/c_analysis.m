@@ -40,7 +40,6 @@ else
 end
 diaryfile = fullfile('Data', 'diaries', [P.ctrlfile, '.txt']);
 diary(diaryfile)
-fprintf('\n===== Analysis (pipeline.c_analysis): %s =====\n', P.ctrlfile);
 colors = lines(max(3, nOP));
 
 %% Sensitivity of the stage controllers on the nominal plant
@@ -84,9 +83,9 @@ if comparewithW2
     Ks_tab{end+1} = W2save.K_final;   names_tab(end+1) = sprintf("W2 nom. perf. (eta %.3g)", W2save.eta);
     GF_tab{end+1} = GFRF_raw;
 end
-utils.perftable(Ks_tab, names_tab, GFRF, omega_d, 'realmass', realmass, 'GFRFs', GF_tab, ...
+utils.perftable(Ks_tab, names_tab, GFRF, omega_d, 'realmass', realmass, 'GFRFs', GF_tab, 'verbose', false, ...
     'file', fullfile('plots', sprintf('%s_perf_table_order%d.csv', tag, orderK)));
-utils.ctrlmetrics(Ks_tab, names_tab, GFRF, W1_frd, omega_d, 'GFRFs', GF_tab, ...
+utils.ctrlmetrics(Ks_tab, names_tab, GFRF, W1_frd, omega_d, 'GFRFs', GF_tab, 'verbose', false, ...
     'file', fullfile('plots', sprintf('%s_metrics_order%d.csv', tag, orderK)));
 
 %% Controller
@@ -99,7 +98,7 @@ end
 %% Nyquist check: L = G K_final on every operating point, closest point to -1
 nyqfile = {};
 if P.plots, nyqfile = {'file', fullfile('plots', sprintf('%s_nyquist_order%d', tag, orderK))}; end
-T = utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, ...
+T = utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, 'verbose', false, ...
     'name', sprintf('%s: L = G K_final, order %d', name, orderK), nyqfile{:});
 if ~P.plots, close(gcf); end      % table only
 

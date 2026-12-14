@@ -62,7 +62,6 @@ switch dmhat_mode
 end
 GLFT_delta = Gcomp*GLTIwW2;
 [GLFT, Delta, BlkStruct] = lftdata(GLFT_delta);
-disp(GLFT_delta)
 fprintf('lftdata blocks: %s\n', strjoin(string({BlkStruct.Name}) + "(" + string([BlkStruct.Occurrences]) + ")", ', '));
 
 %% Compensated measured FRFs (each with its own estimate)
