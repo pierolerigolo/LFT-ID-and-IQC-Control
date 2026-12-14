@@ -8,6 +8,7 @@ function T = c_analysis(P)
 %   P.f_dist     disturbance frequency (Hz)
 %   P.ref_file   optional robust controller (no compensation) shown for comparison,
 %                evaluated on GFRF_raw ('' = none; est LFT only)
+%   P.plots      true: the figures below; false (default): only the tables, in the diary
 %
 %   Sensitivity of the stage controllers on the nominal plant, of the final controller on
 %   every measured FRF, controller magnitude and poles/zeros, Nyquist check, multiplier
@@ -17,6 +18,7 @@ function T = c_analysis(P)
 %   T: Nyquist table (utils.nyquistcheck).
 
 if ~isfield(P, 'ref_file'), P.ref_file = ''; end
+if ~isfield(P, 'plots'), P.plots = false; end   % false: tables only (in the diary), no figure
 omega_d = 2*pi*P.f_dist;
 
 %% Load
@@ -42,6 +44,7 @@ fprintf('\n===== Analysis (pipeline.c_analysis): %s =====\n', P.ctrlfile);
 colors = lines(max(3, nOP));
 
 %% Sensitivity of the stage controllers on the nominal plant
+if P.plots
 figure; hold on
 stage_names = {'Stage 1 (robust stab.)', 'Stage 2 (nom. H_\infty, \eta_0)', 'Stage 3 (nom. H_\infty, opt. IQC)'};
 for s = 1:3
@@ -53,12 +56,14 @@ end
 utils.magplot(inv(W1_frd), 'Color', [0 0 1 .3], 'DisplayName', 'W_1^{-1}');
 title(sprintf('Nominal sensitivity, order %d', orderK))
 exportgraphics(gcf, fullfile('plots', sprintf('%s_sensstage_order%d.pdf', tag, orderK)), 'ContentType', 'vector')
+end
 
 %% Final controller on every measured operating point
 comparewithW2 = est && ~isempty(P.ref_file);   % robust controller without compensation, on GFRF_raw
 if comparewithW2
     W2save = load(fullfile('Data', 'controller', [P.ref_file, '.mat']), 'K_final', 'eta');
 end
+if P.plots
 figure; hold on
 for i = 1:nOP
     utils.magplot(inv(1 + K_final*GFRF(i)), 'Color', colors(i, :), 'DisplayName', 'S OP'+string(i));
@@ -71,6 +76,7 @@ utils.magplot(inv(1 + K_final*G_hat), 'Color', 'k', 'DisplayName', 'S nominal');
 utils.magplot(inv(W1_frd), 'Color', 'c', 'DisplayName', 'W_1^{-1}');
 title(sprintf('Sensitivity on the measured FRFs, order %d, \\eta = %.3g', orderK, eta))
 exportgraphics(gcf, fullfile('plots', sprintf('%s_sensgfrf_order%d.pdf', tag, orderK)), 'ContentType', 'vector')
+end
 
 %% Tables (est: with the robust reference on the raw FRFs)
 Ks_tab = {K_final};   names_tab = sprintf("%s (eta %.3g)", name, eta);   GF_tab = {GFRF};
@@ -84,17 +90,21 @@ utils.ctrlmetrics(Ks_tab, names_tab, GFRF, W1_frd, omega_d, 'GFRFs', GF_tab, ...
     'file', fullfile('plots', sprintf('%s_metrics_order%d.csv', tag, orderK)));
 
 %% Controller
+if P.plots
 figure; utils.magplot(K_final, 'DisplayName', 'K final'); title('Controller')
 exportgraphics(gcf, fullfile('plots', sprintf('%s_cont_order%d.pdf', tag, orderK)), 'ContentType', 'vector')
 figure; pzplot(K_final); title('Controller poles/zeros')
+end
 
 %% Nyquist check: L = G K_final on every operating point, closest point to -1
+nyqfile = {};
+if P.plots, nyqfile = {'file', fullfile('plots', sprintf('%s_nyquist_order%d', tag, orderK))}; end
 T = utils.nyquistcheck(K_final, GFRF, 'G_hat', G_hat, 'realmass', realmass, ...
-    'name', sprintf('%s: L = G K_final, order %d', name, orderK), ...
-    'file', fullfile('plots', sprintf('%s_nyquist_order%d', tag, orderK)));
+    'name', sprintf('%s: L = G K_final, order %d', name, orderK), nyqfile{:});
+if ~P.plots, close(gcf); end      % table only
 
 %% Mass multiplier D(w), E(w) of the final controller (stage-3 bisection)
-if isfield(C, 'D_val')
+if P.plots && isfield(C, 'D_val')
     utils.plotDE(C.D_val, C.E_val, W_lft, eta, sprintf('%s, order %d', name, orderK), ...
         fullfile('plots', sprintf('%s_multiplier_DE_order%d.pdf', tag, orderK)));
 end

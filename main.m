@@ -38,6 +38,8 @@ run_b        = true;    % LFTs (robust and with the mass-estimate compensation)
 run_c_robust = true;    % robust (W2) synthesis sweep
 run_c_est    = true;    % parameter-dependent (W2 + mass estimate) synthesis sweep
 run_d        = true;    % sweep tables, analysis of the chosen controllers, summary
+plot_analysis = false;  % true: all the plots of each chosen controller (c_analysis: stages, K, pzmap,
+                        % Nyquist, D/E); false: only the comparison and the summary figures
 redo         = false;   % true: recompute even when the output exists (a, b and every synthesis run)
 
 %% Data and frequencies
@@ -66,6 +68,12 @@ pick.f40.robust = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_con
                    % order 18, W1 width zeta_d 0.003: -23.7 dB worst, notch 0.36 Hz, eta 1.19, min|1+L| 0.27
 pick.f40.est    = '';
 pick.f80.robust = '';   pick.f80.est = '';
+
+%% Controllers compared side by side (sensitivity on the measured FRFs + zoom at f_dist)
+% Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
+compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
+                      'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-40db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.03_multi_freq'};
+compare.f40.est    = {};
 
 %% a: measured FRFs
 if run_a
@@ -112,10 +120,19 @@ for f_dist = f_dist_list
         fprintf('\nchosen at %g Hz:\n  robust: %s\n  est   : %s\n', f_dist, file_rob, file_pd);
 
         if ~isempty(file_rob)
-            pipeline.c_analysis(struct('ctrlfile', file_rob, 'idname', B.file, 'f_dist', f_dist));
+            pipeline.c_analysis(struct('ctrlfile', file_rob, 'idname', B.file, 'f_dist', f_dist, 'plots', plot_analysis));
         end
         if ~isempty(file_pd)
-            pipeline.c_analysis(struct('ctrlfile', file_pd, 'idname', BE.file, 'f_dist', f_dist, 'ref_file', file_rob));
+            pipeline.c_analysis(struct('ctrlfile', file_pd, 'idname', BE.file, 'f_dist', f_dist, 'ref_file', file_rob, ...
+                'plots', plot_analysis));
+        end
+        if isfield(compare, fk)
+            if isfield(compare.(fk), 'robust') && ~isempty(compare.(fk).robust)
+                pipeline.d_compare(struct('files', {compare.(fk).robust}, 'idname', B.file, 'f_dist', f_dist, 'name', 'robust'));
+            end
+            if isfield(compare.(fk), 'est') && ~isempty(compare.(fk).est)
+                pipeline.d_compare(struct('files', {compare.(fk).est}, 'idname', BE.file, 'f_dist', f_dist, 'name', 'est'));
+            end
         end
         if ~isempty(file_rob) && ~isempty(file_pd)
             pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist));
