@@ -50,9 +50,9 @@ expname     = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_id
 
 %% Sweeps (every combination is synthesised)
 robust.orderK_list     = [16 18];
-robust.peak_extra_list = 500;                % W1 peak -34 dB
+robust.peak_extra_list = [500 1000];         % W1 peak -34 / -40 dB
 robust.eta0_list       = 1;                  % 1 = whole identified mass range
-robust.zeta_d_list     = [0.001 0.003 0.006];   % W1 peak width: -3 dB band f_dist*(1 +/- zeta_d),
+robust.zeta_d_list     = [0.001 0.003];      % (0.006 tried: 4-8 dB shallower)   % W1 peak width: -3 dB band f_dist*(1 +/- zeta_d),
                                              % +/- 0.04 / 0.12 / 0.24 Hz at 40 Hz, same peak height.
                                              % b's dense grid covers +/- 0.25 Hz at 40 Hz
 
