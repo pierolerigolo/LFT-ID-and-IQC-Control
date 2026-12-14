@@ -43,8 +43,10 @@ plot_analysis = false;  % true: all the plots of each chosen controller (c_analy
 redo         = false;   % true: recompute even when the output exists (a, b and every synthesis run)
 
 %% Data and frequencies
-f_dist_list = 40;                            % disturbance frequencies (Hz): one LFT + design each,
-                                             % e.g. [40 80] (80 on the native grid = new syntheses)
+f_dist_list = [40 80];                       % disturbance frequencies (Hz): one LFT + summary each
+synth_f_dist = 40;                           % syntheses (c) only at these f_dist; the others only
+                                             % evaluate their picks (80 Hz: controllers of the previous
+                                             % interpolated grid, evaluated on the native-grid FRFs)
 f_min       = 10;                            % lower end of the synthesis grid (Hz)
 frf_grid    = "native";                      % "native" etfe grid (0.25 Hz) or "interp" (previous grid)
 frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output (Data/<frf_name>.mat)
@@ -66,8 +68,12 @@ est.eta0_list          = [0.05 0.1 0.2];     % estimation error |dm - dmhat|/dm_
 % min|1+L| >= 0.2, lowest worst |S(f_dist)|). Field f<f_dist>, file name without .mat
 pick.f40.robust = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.19_multi_freq';
                    % order 18, W1 width zeta_d 0.003: -23.7 dB worst, notch 0.36 Hz, eta 1.19, min|1+L| 0.27
-pick.f40.est    = '';
-pick.f80.robust = '';   pick.f80.est = '';
+pick.f40.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.32_multi_freq';
+                   % order 16, W1 -50 dB, eta0 0.10: -47.0 dB worst, spread 2.0 dB, eta 0.32, min|1+L| 0.39
+pick.f80.robust = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq';
+                   % previous grid (d80), order 16: the robust controller of the 80 Hz results
+pick.f80.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46_multi_freq';
+                   % previous grid, order 16, -44 dB, eta0 0.10, eta 0.46: the EST controller of the 80 Hz results
 
 %% Controllers compared side by side (sensitivity on the measured FRFs + zoom at f_dist)
 % Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
@@ -95,13 +101,13 @@ for f_dist = f_dist_list
     close all
 
     %% c: syntheses
-    if run_c_robust
+    if run_c_robust && ismember(f_dist, synth_f_dist)
         pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
             'orderK_list', robust.orderK_list, 'peak_extra_list', robust.peak_extra_list, ...
             'eta0_list', robust.eta0_list, 'zeta_d_list', robust.zeta_d_list, 'redo', redo));
         close all
     end
-    if run_c_est
+    if run_c_est && ismember(f_dist, synth_f_dist)
         pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, ...
             'orderK_list', est.orderK_list, 'peak_extra_list', est.peak_extra_list, ...
             'eta0_list', est.eta0_list, 'redo', redo));
