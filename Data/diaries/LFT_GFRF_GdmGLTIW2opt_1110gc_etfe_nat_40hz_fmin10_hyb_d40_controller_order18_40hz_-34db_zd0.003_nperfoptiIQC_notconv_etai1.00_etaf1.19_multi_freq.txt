@@ -997,3 +997,34 @@ unexpected results. Set 'ContentType' to 'image' for better performance. <a href
 to not see this message again.] 
 Nyquist check saved: plots\w2_nyquist_order18.pdf / .csv
 D: min 0.253, max 1.9, median 0.759 | Im E: min -0.531, max 0.116 | max |Re E| 1.7e-11
+
+===== Analysis (pipeline.c_analysis): LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.19_multi_freq =====
+                          <strong>|S| at 40 Hz (dB) - W2 robust (eta 1.19)</strong>
+                          <strong>________________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                     -27.3                  
+    <strong>OP2 (2.10 kg)     </strong>                     -35.9                  
+    <strong>OP3 (5.90 kg)     </strong>                     -26.8                  
+    <strong>OP4 (7.60 kg)     </strong>                     -23.7                  
+    <strong>Worst (max dB)    </strong>                     -23.7                  
+    <strong>Best (min dB)     </strong>                     -35.9                  
+    <strong>Mean              </strong>                     -28.4                  
+    <strong>Spread (max - min)</strong>                      12.2                  
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                            <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                            <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 robust (eta 1.19)</strong>      -23.689           12.18          4.489           1             38.73         11.527      0.265          0.36            6.265        26.287           0     
+
+Metrics copied to the clipboard (tab separated).
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>       500    0.26524     11.527         -180       0        true   
+    <strong>OP2 (2.10 kg)</strong>    499.95    0.64547     3.8024      -179.77       0        true   
+    <strong>OP3 (5.90 kg)</strong>    254.63     0.7015     3.0795       160.56       0        true   
+    <strong>OP4 (7.60 kg)</strong>    417.51    0.71764     2.8818      -150.08       0        true   
+    <strong>Nominal      </strong>    499.09    0.73768     2.6426      -178.36       0        true   
+

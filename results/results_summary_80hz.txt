@@ -1,0 +1,38 @@
+Results summary (pipeline.d_summary), disturbance at 80 Hz
+
+== Robust controller (order 16)
+   LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq
+   certified eta = 1.056  (eta >= 1: true, the whole identified mass range is covered)
+   gamma = ||W1 S0||_inf on the nominal model = 0.805  (with its own W1: peak -34 dB)
+   K open-loop stable: true
+
+== Param.-dependent controller (order 16)
+   EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46_multi_freq
+   certified eta = 0.456  (estimation error |dm - dmhat| as a fraction of the mass half-range)
+   gamma = ||W1 S0||_inf on the nominal model = 0.942  (with its own W1: peak -44 dB)
+   K open-loop stable: true
+
+-- Robust (order 16)
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   0.0               -47.9       0.18         14.9        0     true
+   2.1               -40.2       0.57          4.9        0     true
+   5.9               -35.9       0.68          3.4        0     true
+   7.6               -34.9       0.65          3.8        0     true
+   worst |S(f_d)| = -34.9 dB, spread = 13.0 dB, min |1+L| = 0.18 (peak |S| 14.9 dB), notch (< -20 dB, all OPs) = 0.61 Hz
+
+-- Param.-dependent (order 16), compensated
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   0.0               -46.1       0.33          9.7        0     true
+   2.1               -43.6       0.50          6.0        0     true
+   5.9               -43.9       0.41          7.8        0     true
+   7.6               -44.1       0.40          8.0        0     true
+   worst |S(f_d)| = -43.6 dB, spread = 2.4 dB, min |1+L| = 0.33 (peak |S| 9.7 dB), notch (< -20 dB, all OPs) = 2.33 Hz
+
+-- Param.-dependent, compensation OFF
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   0.0               -53.3       0.17         15.6       -3    false
+   2.1               -45.6       0.42          7.5        0     true
+   5.9               -41.3       0.52          5.6        0     true
+   7.6               -40.2       0.56          5.0        0     true
+   worst |S(f_d)| = -40.2 dB, spread = 13.0 dB, min |1+L| = 0.17 (peak |S| 15.6 dB), notch (< -20 dB, all OPs) = 1.56 Hz
+

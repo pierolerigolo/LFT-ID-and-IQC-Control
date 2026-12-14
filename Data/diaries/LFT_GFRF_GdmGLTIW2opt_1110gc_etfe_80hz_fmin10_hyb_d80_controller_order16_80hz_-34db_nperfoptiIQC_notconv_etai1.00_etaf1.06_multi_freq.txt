@@ -757,3 +757,65 @@ E warm-start:
   [bisect  7] eta = 1.06392 -> false (slack = 0)
 IQC_reduced_combinedPI_eta_bisection: converged, eta = 1.0558
 Order 16: ||W1 S||_inf = 0.805, certified eta = 1.056 (normalised: 1 = whole mass range, dm = eta*1.81 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+===== Analysis (pipeline.c_analysis): LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq =====
+                          <strong>|S| at 80 Hz (dB) - W2 robust (eta 1.06)</strong>
+                          <strong>________________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                     -47.9                  
+    <strong>OP2 (2.10 kg)     </strong>                     -40.2                  
+    <strong>OP3 (5.90 kg)     </strong>                     -35.9                  
+    <strong>OP4 (7.60 kg)     </strong>                     -34.9                  
+    <strong>Worst (max dB)    </strong>                     -34.9                  
+    <strong>Best (min dB)     </strong>                     -47.9                  
+    <strong>Mean              </strong>                     -39.7                  
+    <strong>Spread (max - min)</strong>                        13                  
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                            <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                            <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 robust (eta 1.06)</strong>      -34.872          13.008          2.766           1             331.08        14.854      0.181         0.615           14.804        17.577           0     
+
+Metrics copied to the clipboard (tab separated).
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>     331.1     0.1808     14.856       178.93       0        true   
+    <strong>OP2 (2.10 kg)</strong>    22.743     0.5709     4.8688       168.31       0        true   
+    <strong>OP3 (5.90 kg)</strong>    22.252     0.6766     3.3934       154.59       0        true   
+    <strong>OP4 (7.60 kg)</strong>    86.945    0.64819     3.7659      -142.17       0        true   
+    <strong>Nominal      </strong>    22.488    0.61634     4.2037        162.8       0        true   
+
+
+===== Analysis (pipeline.c_analysis): LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_controller_order16_80hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.06_multi_freq =====
+                          <strong>|S| at 80 Hz (dB) - W2 robust (eta 1.06)</strong>
+                          <strong>________________________________________</strong>
+
+    <strong>OP1 (0.00 kg)     </strong>                     -47.9                  
+    <strong>OP2 (2.10 kg)     </strong>                     -40.2                  
+    <strong>OP3 (5.90 kg)     </strong>                     -35.9                  
+    <strong>OP4 (7.60 kg)     </strong>                     -34.9                  
+    <strong>Worst (max dB)    </strong>                     -34.9                  
+    <strong>Best (min dB)     </strong>                     -47.9                  
+    <strong>Mean              </strong>                     -39.7                  
+    <strong>Spread (max - min)</strong>                        13                  
+
+Table copied to the clipboard (tab separated): paste it in Keynote.
+Controller comparison over 4 operating points (notch width: |S| < -20 dB on all of them)
+                            <strong>S80_worst_dB</strong>    <strong>S80_spread_dB</strong>    <strong>W1S_worst</strong>    <strong>W1S_worst_OP</strong>    <strong>W1S_worst_Hz</strong>    <strong>Speak_dB</strong>    <strong>min_1pL</strong>    <strong>notch_width_Hz</strong>    <strong>KS80_max_dB</strong>    <strong>KSpeak_dB</strong>    <strong>N_enc_total</strong>
+                            <strong>____________</strong>    <strong>_____________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>____________</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>______________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>___________</strong>
+
+    <strong>W2 robust (eta 1.06)</strong>      -34.872          13.008          2.766           1             331.08        14.854      0.181         0.615           14.804        17.577           0     
+
+Metrics copied to the clipboard (tab separated).
+                      <strong>f_Hz</strong>     <strong>min_1pL</strong>    <strong>peak_S_dB</strong>    <strong>angL_deg</strong>    <strong>N_enc</strong>    <strong>CL_stable</strong>
+                     <strong>______</strong>    <strong>_______</strong>    <strong>_________</strong>    <strong>________</strong>    <strong>_____</strong>    <strong>_________</strong>
+
+    <strong>OP1 (0.00 kg)</strong>     331.1     0.1808     14.856       178.93       0        true   
+    <strong>OP2 (2.10 kg)</strong>    22.743     0.5709     4.8688       168.31       0        true   
+    <strong>OP3 (5.90 kg)</strong>    22.252     0.6766     3.3934       154.59       0        true   
+    <strong>OP4 (7.60 kg)</strong>    86.945    0.64819     3.7659      -142.17       0        true   
+    <strong>Nominal      </strong>    22.488    0.61634     4.2037        162.8       0        true   
+
