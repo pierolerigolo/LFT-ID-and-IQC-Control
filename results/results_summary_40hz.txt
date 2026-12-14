@@ -1,9 +1,9 @@
 Results summary (pipeline.d_summary), disturbance at 40 Hz
 
 == Robust controller (order 18)
-   LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_nperfoptiIQC_notconv_etai1.00_etaf1.12_multi_freq
-   certified eta = 1.117  (eta >= 1: true, the whole identified mass range is covered)
-   gamma = ||W1 S0||_inf on the nominal model = 0.944  (with its own W1: peak -34 dB)
+   LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.19_multi_freq
+   certified eta = 1.191  (eta >= 1: true, the whole identified mass range is covered)
+   gamma = ||W1 S0||_inf on the nominal model = 0.753  (with its own W1: peak -34 dB)
    K open-loop stable: true
 
 == Param.-dependent controller (order 16)
@@ -14,11 +14,11 @@ Results summary (pipeline.d_summary), disturbance at 40 Hz
 
 -- Robust (order 18)
    mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   0.0               -27.4       0.37          8.5        0     true
-   2.1               -35.9       0.44          7.2        0     true
-   5.9               -26.7       0.63          4.0        0     true
-   7.6               -23.5       0.59          4.7        0     true
-   worst |S(f_d)| = -23.5 dB, spread = 12.4 dB, min |1+L| = 0.37 (peak |S| 8.5 dB), notch (< -20 dB, all OPs) = 0.15 Hz
+   0.0               -27.3       0.27         11.5        0     true
+   2.1               -35.9       0.65          3.8        0     true
+   5.9               -26.8       0.70          3.1        0     true
+   7.6               -23.7       0.72          2.9        0     true
+   worst |S(f_d)| = -23.7 dB, spread = 12.2 dB, min |1+L| = 0.27 (peak |S| 11.5 dB), notch (< -20 dB, all OPs) = 0.36 Hz
 
 -- Param.-dependent (order 16), compensated
    mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
