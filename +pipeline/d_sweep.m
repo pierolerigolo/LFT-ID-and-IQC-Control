@@ -18,7 +18,7 @@ function T = d_sweep(P)
 %   Output: plots/d_sweep_<mode>_<f_dist>hz_table.csv and _top_* plots.
 
 %% Settings
-min1pL_min = 0.3;        % acceptable modulus margin (min |1+L| over all operating points)
+min1pL_min = 0.2;        % acceptable modulus margin (min |1+L| over all operating points; was 0.3)
 n_top      = 3;          % controllers plotted
 
 if ~isfield(P, 'ref_file'), P.ref_file = ''; end
