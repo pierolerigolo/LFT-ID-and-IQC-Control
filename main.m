@@ -62,7 +62,9 @@ est.eta0_list          = [0.05 0.1 0.2];     % estimation error |dm - dmhat|/dm_
 
 %% Controllers of the summary ('' = best of the sweep table: K stable, no encirclement,
 % min|1+L| >= 0.3, lowest worst |S(f_dist)|). Field f<f_dist>, file name without .mat
-pick.f40.robust = '';   pick.f40.est = '';
+pick.f40.robust = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-34db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.19_multi_freq';
+                   % order 18, W1 width zeta_d 0.003: -23.7 dB worst, notch 0.36 Hz, eta 1.19, min|1+L| 0.27
+pick.f40.est    = '';
 pick.f80.robust = '';   pick.f80.est = '';
 
 %% a: measured FRFs
