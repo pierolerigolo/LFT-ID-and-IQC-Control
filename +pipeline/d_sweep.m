@@ -19,7 +19,8 @@ function T = d_sweep(P)
 
 %% Settings
 min1pL_min = 0.2;        % acceptable modulus margin (min |1+L| over all operating points; was 0.3)
-n_top      = 3;          % controllers plotted
+n_top      = 0;          % best controllers plotted together (sensitivities + Nyquist); 0 = none:
+                         % only the picks are plotted (c_analysis, d_summary)
 
 if ~isfield(P, 'ref_file'), P.ref_file = ''; end
 omega_d = 2*pi*P.f_dist;
@@ -61,7 +62,8 @@ disp(T(:, {'order', 'peak_dB', 'zeta_d', 'eta0', 'eta', 'olstable', 'N_enc_total
            'S80_spread_dB', 'min_1pL', 'Speak_dB', 'notch_width_Hz', 'ok'}))
 writetable(T, fullfile('plots', [ftag, '_table.csv']));
 
-%% Best picks: sensitivities together
+%% Best picks: sensitivities together (n_top > 0 only)
+if n_top == 0, return, end
 nk  = min(n_top, height(T));
 col = lines(max(3, nk));   ls = {'-', '--', '-.', ':'};
 figure; hold on
