@@ -1,5 +1,5 @@
 
-===== Controller order 18, peak_extra 1000, zeta_d 0.001, eta0 0.9 =====
+===== Controller order 18, peak_extra 800, zeta_d 0.001, eta0 1 =====
 lft_id = 20261215T155213.709
 Initial controller: ||K0||_inf = 0, max |pole| = 0.978
 Iter   1 | Stage 1
@@ -14,7 +14,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.019154 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.92 s
+  obj = 0.074932 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.62 s
 
 Iter   2 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -28,7 +28,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.001251 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.81 s
+  obj = 0.058215 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.70 s
 
 Iter   3 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -42,7 +42,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.000000 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.68 s
+  obj = 0.051945 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.67 s
 
 Iter   4 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -56,11 +56,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = -0.000000 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.77 s
+  obj = 0.047414 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.56 s
 
-  --> Saved K_stage{1}
-  --> Advancing to Stage 2
-Iter   5 | Stage 2
+Iter   5 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -72,9 +70,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = 307.236958 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.73 s
+  obj = 0.043505 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.56 s
 
-Iter   6 | Stage 2
+Iter   6 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -86,9 +84,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = 301.045476 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.50 s
+  obj = 0.039687 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.64 s
 
-Iter   7 | Stage 2
+Iter   7 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -100,9 +98,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = 292.243331 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.33 s
+  obj = 0.036293 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.72 s
 
-Iter   8 | Stage 2
+Iter   8 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -114,9 +112,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = 298.757549 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.83 s
+  obj = 0.033318 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.73 s
 
-Iter   9 | Stage 2
+Iter   9 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -128,9 +126,9 @@ min:   -1.5000
 
 max:     0
 
-  obj = 284.414251 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.52 s
+  obj = 0.030674 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.89 s
 
-Iter  10 | Stage 2
+Iter  10 | Stage 1
 Pi scaler: 1.000e+00 used
 range of Pi plus
 min:     0
@@ -142,251 +140,13 @@ min:   -1.5000
 
 max:     0
 
-  obj = 278.257769 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.80 s
-
-Iter  11 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 273.426540 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.70 s
-
-Iter  12 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 267.974241 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.60 s
-
-Iter  13 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 262.236213 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.77 s
-
-Iter  14 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 258.623002 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.72 s
-
-Iter  15 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 255.384479 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.71 s
-
-Iter  16 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 251.996486 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.74 s
-
-Iter  17 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 248.196527 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.88 s
-
-Iter  18 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 243.231156 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.22 s
-
-Iter  19 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 237.186569 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.85 s
-
-Iter  20 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 233.219718 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.91 s
-
-Iter  21 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 230.151398 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.75 s
-
-Iter  22 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 227.776063 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.90 s
-
-Iter  23 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 244.848496 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.34 s
-
-Iter  24 | Stage 2
-Pi scaler: 1.000e+00 used
-range of Pi plus
-min:     0
-
-max:     1
-
-range of Pi minus
-min:   -1.5000
-
-max:     0
-
-  obj = 222.131564 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.74 s
-
-  --> Stage 2: 20 iterations reached (max_iter_stage2)
-  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 24, obj = 222.131564; last iter 24, obj = 222.131564)
-  --> Saved K_stage{2}
-  --> Advancing to Stage 3
-Iter  25 | Stage 3
-D warm-start:
-     1
-
-E warm-start:
-     0
-
-  [etaLower] eta = 0.01 -> true (slack = 0)
-    D = 1.189
-    E = -2.616e-14-9.169e-09i
-D warm-start:
-    1.1892
-
-E warm-start:
-  -2.6156e-14 - 9.1693e-09i
-
-  [expand] eta = 0.9 -> true (slack = 0)
-    D = 1.499
-    E = -2.56e-14+5.97e-06i
-D warm-start:
-    1.4986
-
-E warm-start:
-  -2.5596e-14 + 5.9702e-06i
-
-  [expand] eta = 1.8 -> false (slack = 0)
-D warm-start:
-    1.4986
-
-E warm-start:
-  -2.5596e-14 + 5.9702e-06i
-
-  [bisect  1] eta = 1.35 -> false (slack = 0)
-D warm-start:
-    1.4986
-
-E warm-start:
-  -2.5596e-14 + 5.9702e-06i
-
-  [bisect  2] eta = 1.125 -> false (slack = 0)
-D warm-start:
-    1.4986
-
-E warm-start:
-  -2.5596e-14 + 5.9702e-06i
-
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced.m', 164)" style="font-weight:bold">datadriven.Objective.IQC_reduced</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced.m',164,0)">line 164</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 213)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',213,0)">line 213</a>)
+                        [LMIs, OBJ] = datadriven.Objective.IQC_reduced( ...
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m', 150)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m',150,0)">line 150</a>)
+        pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

@@ -68,15 +68,15 @@ old_id      = 'old_sswp10hz/GFRF_iddata_newsim_etfe_nat';   % archived morning i
 % first pass on the new id: only the settings of the gain-corrected picks
 % (full sweeps: orderK [16 18], peak_extra [500 1000], zeta_d [0.001 0.003]; est peak_extra
 %  [1500 2000 3000], eta0 [0.05 0.1 0.2])
-robust.orderK_list     = [ 18 ];
-robust.peak_extra_list = 1000;               % W1 peak -40 dB  (500: -34 dB)
-robust.eta0_list       = 0.9;                % 1 = whole identified mass range: fails in stage 1 on the new id
+robust.orderK_list     = [16 18 ];
+robust.peak_extra_list = [500 800];               % W1 peak -40 dB  (500: -34 dB)
+robust.eta0_list       = [0.9 1];                % 1 = whole identified mass range: fails in stage 1 on the new id
                                              % (K OL unstable on every new id); 0.5 only one that passed
 robust.zeta_d_list     = 0.001;              % (0.003 also tried; 0.006: 4-8 dB shallower)   % W1 peak width: -3 dB band f_dist*(1 +/- zeta_d),
                                              % +/- 0.04 / 0.12 / 0.24 Hz at 40 Hz, same peak height.
                                              % b's dense grid covers +/- 0.25 Hz at 40 Hz
 
-est.orderK_list        = 16;
+est.orderK_list        = [16 18 ];
 est.peak_extra_list    = [3000 5000];        % W1 peak -50 / -54 dB  (1500 / 2000: -44 / -46 dB)
 est.eta0_list          = [0.1 0.15];         % estimation error |dm - dmhat|/dm_bound
                                              % (-54 dB / 0.15: best of the sweep on the morning id)
