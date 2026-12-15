@@ -16,13 +16,18 @@ function out = a_frfID(P)
 %               "new": new Simulink sweeps (identification and control in one model), input
 %               g_block*x_command (Y(1)), output Payload_acc1 (Y(10)): same scale as the gain-corrected
 %               old id, no correction. Files missing on disk are skipped (warning)
+%   P.test      labels of operating points kept OUT of the identification (source "new"), e.g.
+%               "3.8kg_right": saved apart as GFRF_test / realmass_test / label_test to test the
+%               controllers on a point the LFT has not seen. Default: none
 %   P.redo      false: nothing is done when the output file exists, has the same masses and has no
 %               duplicate frequencies
 %
-%   Output Data/<outname>.mat: GFRF (1 x nOP frd), GFRF_cell, d (iddata), realmass
+%   Output Data/<outname>.mat: GFRF (1 x nOP frd), GFRF_cell, d (iddata), realmass, label,
+%                              GFRF_test, GFRF_test_cell, realmass_test, label_test
 %   out.file = P.outname
 
 if ~isfield(P, 'source'), P.source = "old"; end
+if ~isfield(P, 'test'),   P.test   = strings(1, 0); end
 out.file = P.outname;
 outfile  = fullfile('Data', [P.outname, '.mat']);
 
@@ -34,20 +39,19 @@ switch P.source
                     fullfile('Data', 'MIVIDA 261028', '261028_gfrf5.9kg_xsswp.mat'), ...
                     fullfile('Data', 'MIVIDA 261028', '261028_gfrf7.6kg_xsswp.mat')};
         realmass = [0 2.1 5.9 7.6];          % added mass of each file (kg)
+        label    = string(realmass) + "kg";
         itmax    = {[], [], [], 65000};      % last sample kept per file ([] = whole record)
         figname  = 'frf_multimodel.pdf';
     case "new"      % new Simulink (identification + control model), no gain correction
         % all from the same campaign (2026-12-15): Payload_acc1 has the opposite sign of the old
         % sweeps and of the 261118 0 kg sweep (180 deg in a_compareID); kept as measured, the id
         % is the plant the controller sees on this setup. Do not mix with 261118 (other sign)
-        files    = {fullfile('Data', 'MIVIDA 151226', 'gfrf_0kg_xssweep_id.mat'), ...
-                    fullfile('Data', 'MIVIDA 151226', 'gfrf_2.1kg_xssweep_id.mat'), ...
-                    fullfile('Data', 'MIVIDA 151226', 'gfrf_3.8kg_xssweep_id.mat'), ...
-                    fullfile('Data', 'MIVIDA 151226', 'gfrf_5.9kg_xssweep_id.mat'), ...
-                    fullfile('Data', 'MIVIDA 151226', 'gfrf_7.6kg_xssweep_id.mat')};
-        realmass = [0 2.1 3.8 5.9 7.6];
-        itmax    = {[], [], [], [], []};
-        ysign    = [1 1 1 1 1];              % sign of Payload_acc1 per file (sensor mounting)
+        % file Data/MIVIDA 151226/gfrf_<label>_xssweep_id.mat; "_right"/"_left": mass off-centre
+        label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg" "7.6kg"];
+        realmass = [0     2.1     3.8           5.9     7.6];
+        files    = cellstr(fullfile('Data', 'MIVIDA 151226', "gfrf_" + label + "_xssweep_id.mat"));
+        itmax    = repmat({[]}, 1, numel(files));
+        ysign    = ones(1, numel(files));    % sign of Payload_acc1 per file (sensor mounting)
         g_block  = 0.1;                      % x_command -> Command (V) gain of the old model
         figname  = 'frf_multimodel_new.pdf';
         here_f   = cellfun(@(f) exist(f, 'file') == 2, files);
@@ -55,14 +59,18 @@ switch P.source
             warning('a_frfID: %s not found, %g kg skipped', files{i}, realmass(i));
         end
         files = files(here_f);   realmass = realmass(here_f);   itmax = itmax(here_f);   ysign = ysign(here_f);
+        label = label(here_f);
     otherwise
         error('a_frfID: unknown source "%s" (old or new)', P.source);
 end
 
 if ~P.redo && exist(outfile, 'file')
-    S_old = load(outfile, 'GFRF', 'realmass');   w_old = S_old.GFRF.Frequency;
-    if ~isequal(S_old.realmass(:), realmass(:))
-        fprintf('a_frfID: %s has other masses: recomputed\n', outfile);
+    S_old = load(outfile, 'GFRF', 'realmass', 'label', 'label_test');   w_old = S_old.GFRF.Frequency;
+    if ~isfield(S_old, 'label'),      S_old.label      = string(S_old.realmass) + "kg"; end   % files saved
+    if ~isfield(S_old, 'label_test'), S_old.label_test = strings(1, 0);                  end   % before labels
+    if ~isempty(setxor([S_old.label(:); S_old.label_test(:)], label(:))) || ...
+            ~isempty(setxor(S_old.label_test(:), intersect(label(:), P.test(:))))
+        fprintf('a_frfID: %s has other operating points: recomputed\n', outfile);
     elseif min(diff(w_old)) > 1e-6*max(w_old)
         fprintf('a_frfID: %s exists, skipped\n', outfile);   return
     else
@@ -116,11 +124,29 @@ for i = 1:nOP
     GFRF(1, i) = frd(GFRF_cell{i}.ResponseData, GFRF_cell{1}.Frequency, Ts); %#ok<AGROW>
 end
 
+%% Operating points kept out of the identification (test)
+is_test = ismember(label, P.test);
+for t = setdiff(P.test, label)
+    warning('a_frfID: test point %s not among the files, ignored', t);
+end
+GFRF_test_cell = GFRF_cell(is_test);   GFRF_test = GFRF(1, is_test);
+realmass_test  = realmass(is_test);    label_test = label(is_test);
+GFRF_cell = GFRF_cell(~is_test);   GFRF = GFRF(1, ~is_test);   d = d(~is_test);
+realmass  = realmass(~is_test);    label = label(~is_test);
+nOP = numel(GFRF_cell);
+if any(is_test)
+    fprintf('a_frfID: identification %s, test %s\n', strjoin(label, ', '), strjoin(label_test, ', '));
+end
+
 %% Figure
 figure('position', [969, 593, 442, 211]);
 fill([25 25 75 75], [-30 30 30 -30], 'k', 'FaceAlpha', 0.1, 'EdgeColor', 'none', 'HandleVisibility', 'off')
 for i = 1:nOP
     utils.magplot(GFRF_cell{i}, 'DisplayName', sprintf('$G_%d(j\\omega)$', i)); grid on;
+end
+for i = 1:numel(GFRF_test_cell)
+    utils.magplot(GFRF_test_cell{i}, 'Color', 'k', 'LineStyle', '--', ...
+        'DisplayName', char("test " + strrep(label_test(i), "_", " ")));
 end
 xlim([10 500])
 ylim([-25 25])
@@ -133,6 +159,7 @@ fontname('CMU Serif')
 exportgraphics(gcf, fullfile('plots', figname), 'ContentType', 'vector')
 
 %% Save
-save(outfile, 'GFRF_cell', 'GFRF', 'd', 'realmass')
+save(outfile, 'GFRF_cell', 'GFRF', 'd', 'realmass', 'label', ...
+    'GFRF_test_cell', 'GFRF_test', 'realmass_test', 'label_test')
 fprintf('a_frfID: saved %s\n', outfile);
 end
