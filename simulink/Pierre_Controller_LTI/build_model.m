@@ -111,12 +111,17 @@ T_end = 20+PRBS.t(end);
 
 
 % Generate sinusoidal frequency sweep
-f1 = 10;
+f1 = 1;            % was 10: starting at 10 Hz at full amplitude kicks the resonance
 f2 = 500;
 time = 0:Ts:f2/10;
-f= (f1+(f2-f1)/(2*time(end))*time);
+f = f1 + (f2-f1)/(2*time(end))*time;
 signal = sin(2*pi*f.*time);
-signal = amp*signal(:);
+n = round(0.5/Ts);                              % 0.5 s cosine fade-in and fade-out
+w = ones(size(time));
+w(1:n) = 0.5*(1 - cos(pi*(0:n-1)/n));
+w(end-n+1:end) = flip(w(1:n));
+signal = amp*(w.*signal);
+signal = signal(:);
 
 signal = [zeros(1,5*Fs) signal' zeros(1,5*Fs)];  % Add zeros in the beginning to account for DAQ time lag in ControlDesk
 time = 0:Ts:f2/10+10;
