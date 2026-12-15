@@ -49,7 +49,9 @@ f_dist_list = 40;                           % disturbance frequencies (Hz): one 
 synth_f_dist = 40;                           % syntheses (c) only at these f_dist; the others only
                                              % evaluate their picks (80 Hz: controllers of the previous
                                              % interpolated grid, evaluated on the native-grid FRFs)
-f_min       = 10;                            % lower end of the synthesis grid (Hz)
+f_min       = 18;                            % lower end of the synthesis grid (Hz): also the band of W2.
+                                             % New id: below ~17 Hz the FRFs are noisy (SNR 13-17 dB) and W2
+                                             % rose to +10 dB there (gain-corrected id: 0 dB), blocking eta0 1
 frf_grid    = "native";                      % "native" etfe grid (0.25 Hz) or "interp" (previous grid)
 id_source   = "new";                          % identification used by b, c, d:
                                              %   "gc" : old sweeps (1110) x gain correction
@@ -68,10 +70,10 @@ old_id      = 'old_sswp10hz/GFRF_iddata_newsim_etfe_nat';   % archived morning i
 % first pass on the new id: only the settings of the gain-corrected picks
 % (full sweeps: orderK [16 18], peak_extra [500 1000], zeta_d [0.001 0.003]; est peak_extra
 %  [1500 2000 3000], eta0 [0.05 0.1 0.2])
-robust.orderK_list     = [ 18 ];
+robust.orderK_list     = [16 18];
 robust.peak_extra_list = 1000;               % W1 peak -40 dB  (500: -34 dB)
-robust.eta0_list       = 0.9;                % 1 = whole identified mass range: fails in stage 1 on the new id
-                                             % (K OL unstable on every new id); 0.5 only one that passed
+robust.eta0_list       = 1;                  % 1 = whole identified mass range (fmin 10 on the new id: stage 1
+                                             % failed at 1, attenuation lost above eta ~0.85)
 robust.zeta_d_list     = 0.001;              % (0.003 also tried; 0.006: 4-8 dB shallower)   % W1 peak width: -3 dB band f_dist*(1 +/- zeta_d),
                                              % +/- 0.04 / 0.12 / 0.24 Hz at 40 Hz, same peak height.
                                              % b's dense grid covers +/- 0.25 Hz at 40 Hz
