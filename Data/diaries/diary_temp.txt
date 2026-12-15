@@ -1,6 +1,6 @@
 
-===== Controller order 16, peak_extra 3000, zeta_d 0.001, eta0 0.15 =====
-lft_id = 20261215T155213.857
+===== Controller order 18, peak_extra 1000, zeta_d 0.001, eta0 0.9 =====
+lft_id = 20261215T155213.709
 Initial controller: ||K0||_inf = 0, max |pole| = 0.978
 Iter   1 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -14,35 +14,379 @@ min:   -1.5000
 
 max:     0
 
-{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('sdpvar/horzcat', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\horzcat.m', 115)" style="font-weight:bold">sdpvar/horzcat</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\horzcat.m',115,0)">line 115</a>)
+  obj = 0.019154 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.92 s
 
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
 
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('lmi/imag2reallmi', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\@lmi\imag2reallmi.m', 16)" style="font-weight:bold">lmi/imag2reallmi</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\@lmi\imag2reallmi.m',16,0)">line 16</a>)
-                Freal.clauses{j}.data = [reF imF;-imF reF];
-                                         ^^^
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('compileinterfacedata', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\compileinterfacedata.m', 721)" style="font-weight:bold">compileinterfacedata</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\compileinterfacedata.m',721,0)">line 721</a>)
-    F = imag2reallmi(F);
-        ^^^^^^^^^^^^^^^
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('solvesdp', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\solvesdp.m', 301)" style="font-weight:bold">solvesdp</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\solvesdp.m',301,0)">line 301</a>)
-[interfacedata,recoverdata,solver,diagnostic,F,Fremoved,ForiginalQuadratics] = compileinterfacedata(F,[],logdetStruct,h,options,0,solving_parametric,solvers);
-                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('optimize', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\optimize.m', 31)" style="font-weight:bold">optimize</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\extras\optimize.m',31,0)">line 31</a>)
-[varargout{1:nargout}] = solvesdp(varargin{:});
-                         ^^^^^^^^^^^^^^^^^^^^^
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 243)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',243,0)">line 243</a>)
-                JOB = optimize(LMIs, OBJ, opts_sdp);
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m', 155)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m',155,0)">line 155</a>)
-        pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, ...
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-} 
-{Operation terminated by user during matlab.graphics.internal.toolstrip.FigureToolstripManager.generateList
-} 
-{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct', 'C:\Program Files\MATLAB\R2025b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 220)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2025b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',220,0)">line 220</a>)
+max:     1
 
+range of Pi minus
+min:   -1.5000
 
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay', 'C:\Program Files\MATLAB\R2025b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m', 56)" style="font-weight:bold">internal.matlab.datatoolsservices.WSBUtil.getWorkspaceDisplay</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2025b\toolbox\matlab\datatools\datatoolsservices\matlab\+internal\+matlab\+datatoolsservices\WSBUtil.m',56,0)">line 56</a>)
-                info = internal.matlab.datatoolsservices.WSBUtil.getDisplayStruct( ...
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-} 
-diary off
+max:     0
+
+  obj = 0.001251 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.81 s
+
+Iter   3 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.68 s
+
+Iter   4 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = -0.000000 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.77 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 307.236958 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.73 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 301.045476 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.50 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 292.243331 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.33 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 298.757549 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.83 s
+
+Iter   9 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 284.414251 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.52 s
+
+Iter  10 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 278.257769 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.80 s
+
+Iter  11 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 273.426540 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.70 s
+
+Iter  12 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 267.974241 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.60 s
+
+Iter  13 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 262.236213 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.77 s
+
+Iter  14 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 258.623002 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.72 s
+
+Iter  15 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 255.384479 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.71 s
+
+Iter  16 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 251.996486 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.74 s
+
+Iter  17 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 248.196527 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.88 s
+
+Iter  18 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 243.231156 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.22 s
+
+Iter  19 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 237.186569 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.85 s
+
+Iter  20 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 233.219718 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.91 s
+
+Iter  21 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 230.151398 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.75 s
+
+Iter  22 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 227.776063 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.90 s
+
+Iter  23 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 244.848496 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.34 s
+
+Iter  24 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 222.131564 | eta = 0.9 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 3.74 s
+
+  --> Stage 2: 20 iterations reached (max_iter_stage2)
+  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 24, obj = 222.131564; last iter 24, obj = 222.131564)
+  --> Saved K_stage{2}
+  --> Advancing to Stage 3
+Iter  25 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.189
+    E = -2.616e-14-9.169e-09i
+D warm-start:
+    1.1892
+
+E warm-start:
+  -2.6156e-14 - 9.1693e-09i
+
+  [expand] eta = 0.9 -> true (slack = 0)
+    D = 1.499
+    E = -2.56e-14+5.97e-06i
+D warm-start:
+    1.4986
+
+E warm-start:
+  -2.5596e-14 + 5.9702e-06i
+
+  [expand] eta = 1.8 -> false (slack = 0)
+D warm-start:
+    1.4986
+
+E warm-start:
+  -2.5596e-14 + 5.9702e-06i
+
+  [bisect  1] eta = 1.35 -> false (slack = 0)
+D warm-start:
+    1.4986
+
+E warm-start:
+  -2.5596e-14 + 5.9702e-06i
+
+  [bisect  2] eta = 1.125 -> false (slack = 0)
+D warm-start:
+    1.4986
+
+E warm-start:
+  -2.5596e-14 + 5.9702e-06i
+
