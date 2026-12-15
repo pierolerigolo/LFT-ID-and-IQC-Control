@@ -111,10 +111,10 @@ T_end = 20+PRBS.t(end);
 
 Krob=ss(tf(0));
 % Generate sinusoidal frequency sweep
-f1 = 2;
+f1 = 1;            % as in the Multivariable_Identification_OSIP_Vib build_model (no fade-in)
 f2 = 500;
 time = 0:Ts:f2/10;
-f= (f1+(f2-f1)/(2*time(end))*time);
+f= f1+(f2-f1)/(2*time(end))*time;
 signal = sin(2*pi*f.*time);
 signal = amp*signal(:);
 
