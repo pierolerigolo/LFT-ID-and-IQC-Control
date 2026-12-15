@@ -321,23 +321,26 @@ cand = {datadir, fullfile('LFT-ID-and-IQC-Control', 'Data'), ...
         fullfile('..', 'Pierre_Controller_LTI', 'LFT-ID-and-IQC-Control', 'Data')};
 datadir = cand{find(cellfun(@(d) exist(d, 'dir') == 7, cand), 1)};
 fprintf('Data folder: %s\n', datadir);
+% Controller on the setup: designed on the morning id (10 Hz sweep), archived in Data/old_sswp10hz
+% (the files under Data/ with the same names are the new 1 Hz sweep id).
+iddir   = fullfile(datadir, 'old_sswp10hz');
 expname = 'newsim_etfe_nat';
 lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40';   % b_lftID (G_dm, G_nom)
 estname = [lftname, '_estfix0'];                                          % b_lftEst (dm_i)
 fn      = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq';
 f_design = 40;          % Hz, disturbance frequency of the controller (TMS_freq1 below)
 
-opensave = load(fullfile(datadir, 'controller', [fn, '.mat']));
+opensave = load(fullfile(iddir, 'controller', [fn, '.mat']));
 K = opensave.K_final;   % order 16, W1 -50 dB: worst |S(40 Hz)| -46.1 dB, spread 1.2 dB, eta 0.27
 
 % Nominal second order model (block "Nominal 2nd Order Model")
-modelsave = load(fullfile(datadir, [lftname, '.mat']), 'Gdmnom');
+modelsave = load(fullfile(iddir, [lftname, '.mat']), 'Gdmnom');
 [Gnomnum, Gnomden] = tfdata(modelsave.Gdmnom, 'v');
 
 % Mass estimate (block "dmhat"), in the mass-offset units of the LFT: from the identified
 % operating points, linear in the added mass. eta = 0.27 allows |dm - dmhat| <= eta*dm_bound
 mass_kg  = 7.6;           % added mass on the platform (kg) -> dmhat
-estsave  = load(fullfile(datadir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF');
+estsave  = load(fullfile(iddir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF');
 dmhat    = interp1(estsave.realmass, estsave.dm_i, mass_kg, 'linear', 'extrap');
 kg_per_dm = (max(estsave.realmass) - min(estsave.realmass))/(max(estsave.dm_i) - min(estsave.dm_i));
 fprintf('dmhat = %.4f for %.2f kg (mass-estimate error allowed: +/- %.2f kg, eta %.2f)\n', ...
@@ -386,7 +389,7 @@ for i = 1:size(estsave.GFRF, 2)
     Gi = squeeze(interp(estsave.GFRF(i), w_d).ResponseData);          % already compensated
     fprintf('|S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, estsave.realmass(i), mag2db(abs(1/(1 + Kd*Gi))));
 end
-idsave = load(fullfile(datadir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+idsave = load(fullfile(iddir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
 for j = 1:numel(idsave.realmass_test)
     dm_j = interp1(estsave.realmass, estsave.dm_i, idsave.realmass_test(j), 'linear', 'extrap');
     Gj   = squeeze(interp(idsave.GFRF_test(j), w_d).ResponseData)*(1 + dm_j*Gn_d);
