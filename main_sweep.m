@@ -45,9 +45,11 @@ est.orderK_list        = 16;
 est.peak_extra_list    = [2000 3000 4000 5000];   % W1 peak -46 / -50 / -52 / -54 dB
 est.eta0_list          = [0.05 0.1 0.15];
 
-%% b: LFTs (computed only if missing / older than the id)
-B  = pipeline.b_lftID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'redo', redo));
-BE = pipeline.b_lftEst(struct('lftname', B.file, 'redo', redo));
+%% b: LFTs (computed only if missing)
+% use_existing: the LFTs pulled from git are used as they are (dates after a pull are meaningless;
+% a recomputed LFT would differ from the other computer's and its controllers would not match)
+B  = pipeline.b_lftID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'redo', redo, 'use_existing', true));
+BE = pipeline.b_lftEst(struct('lftname', B.file, 'redo', redo, 'use_existing', true));
 
 %% c: syntheses (EST first, the short ones)
 pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, ...

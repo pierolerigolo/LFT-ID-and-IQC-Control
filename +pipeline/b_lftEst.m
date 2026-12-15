@@ -30,7 +30,9 @@ switch dmhat_mode
 end
 out.file = sprintf('%s_%s', lftname, tag);
 outfile  = fullfile('Data', [out.file, '.mat']);
-if ~P.redo && utils.isuptodate(outfile, fullfile('Data', [lftname, '.mat']))
+% P.use_existing = true: an existing file is used whatever the file dates (after a git pull
+% the dates are those of the checkout)
+if ~P.redo && ((isfield(P, 'use_existing') && P.use_existing && exist(outfile, 'file')) || utils.isuptodate(outfile, fullfile('Data', [lftname, '.mat'])))
     fprintf('b_lftEst: %s up to date, skipped\n', outfile);   return
 end
 

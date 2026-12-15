@@ -57,7 +57,9 @@ if ~isempty(f_dense_band), gridtag = sprintf('%s_d%g', gridtag, f_dist); end
 if n_grid ~= n_grid_default, gridtag = sprintf('%s_n%d', gridtag, n_grid); end
 out.file = sprintf('LFT_GFRF_GdmGLTIW2%s_%s_%dhz_fmin%g%s', W2tag, expname, f_dist, f_min, gridtag);
 outfile  = fullfile('Data', [out.file, '.mat']);
-if ~P.redo && utils.isuptodate(outfile, fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname)))
+% P.use_existing = true: an existing file is used whatever the file dates (after a git pull
+% the dates are those of the checkout)
+if ~P.redo && ((isfield(P, 'use_existing') && P.use_existing && exist(outfile, 'file')) || utils.isuptodate(outfile, fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname))))
     fprintf('b_lftID: %s up to date, skipped\n', outfile);   return
 end
 
