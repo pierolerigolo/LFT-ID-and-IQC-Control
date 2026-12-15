@@ -37,13 +37,17 @@ switch P.source
         itmax    = {[], [], [], 65000};      % last sample kept per file ([] = whole record)
         figname  = 'frf_multimodel.pdf';
     case "new"      % new Simulink (identification + control model), no gain correction
-        files    = {fullfile('Data', 'MIVIDA 261118 sswp new simulink', 'gfrf0_ssweep_id.mat'), ...
+        % all from the same campaign (2026-12-15): Payload_acc1 has the opposite sign of the old
+        % sweeps and of the 261118 0 kg sweep (180 deg in a_compareID); kept as measured, the id
+        % is the plant the controller sees on this setup. Do not mix with 261118 (other sign)
+        files    = {fullfile('Data', 'MIVIDA 151226', 'gfrf_0kg_xssweep_id.mat'), ...
                     fullfile('Data', 'MIVIDA 151226', 'gfrf_2.1kg_xssweep_id.mat'), ...
+                    fullfile('Data', 'MIVIDA 151226', 'gfrf_3.8kg_xssweep_id.mat'), ...
                     fullfile('Data', 'MIVIDA 151226', 'gfrf_5.9kg_xssweep_id.mat'), ...
                     fullfile('Data', 'MIVIDA 151226', 'gfrf_7.6kg_xssweep_id.mat')};
-        realmass = [0 2.1 5.9 7.6];
-        itmax    = {[], [], [], []};
-        ysign    = [1 1 1 1];                % sign of Payload_acc1 per file (sensor mounting)
+        realmass = [0 2.1 3.8 5.9 7.6];
+        itmax    = {[], [], [], [], []};
+        ysign    = [1 1 1 1 1];              % sign of Payload_acc1 per file (sensor mounting)
         g_block  = 0.1;                      % x_command -> Command (V) gain of the old model
         figname  = 'frf_multimodel_new.pdf';
         here_f   = cellfun(@(f) exist(f, 'file') == 2, files);
