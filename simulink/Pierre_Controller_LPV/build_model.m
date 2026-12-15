@@ -302,17 +302,41 @@ fdname=fullfile('LFT-ID-and-IQC-Control/','Data/','controller/');
 % K=opensave.K_itr{21};
 % % K=opensave.K_stage{2};
 
-%
-fn='LFT_GFRF_GdmGLTIW2opt_1110_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai0.35_etaf0.36_multi_freq'
-% fn='DISK_1028_etfe_controller_order18_80hz_-34db_nperfhinf';
-opensave=load(fullfile(fdname,[fn,'.mat']));
-% K=opensave.K_stage{2};
-K=opensave.K_final;
+% previous (gain-corrected id, 80 Hz):
+% fn='LFT_GFRF_GdmGLTIW2opt_1110_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai0.35_etaf0.36_multi_freq'
+% modelsave=load('../../data/LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb.mat');
 
+%% EST controller of the new-Simulink id (40 Hz) + its nominal 2nd-order model
+% Controller subsystem: u = (1 + dmhat*G_nom)*u_K, u_K = K*(Reference_x - Payload acc1),
+% x_command = (1/10)*u: the loop is S = 1/(1 + K*G*(1 + dmhat*G_nom)) with G = 0.1*(x_command ->
+% Payload_acc1), the convention of the identification and of the synthesis.
+% The new id has the opposite sign of the gain-corrected one (sensor): do NOT use the
+% gain-corrected controllers or their G_nom on the current setup without flipping their sign.
+repo    = fullfile(fileparts(mfilename('fullpath')), '..', '..');   % LFT-ID-and-IQC-Control
+datadir = fullfile(repo, 'Data');
+if ~exist(datadir, 'dir'), datadir = fullfile('LFT-ID-and-IQC-Control', 'Data'); end   % run from a copy
+expname = 'newsim_etfe_nat';
+lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40';   % b_lftID (G_dm, G_nom)
+estname = [lftname, '_estfix0'];                                          % b_lftEst (dm_i)
+fn      = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq';
+f_design = 40;          % Hz, disturbance frequency of the controller (TMS_freq1 below)
 
-% Nominal second order model
-modelsave=load('../../data/LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb.mat');
-[Gnomnum,Gnomden]=tfdata(modelsave.Gdmnom);
+opensave = load(fullfile(datadir, 'controller', [fn, '.mat']));
+K = opensave.K_final;   % order 16, W1 -50 dB: worst |S(40 Hz)| -46.1 dB, spread 1.2 dB, eta 0.27
+
+% Nominal second order model (block "Nominal 2nd Order Model")
+modelsave = load(fullfile(datadir, [lftname, '.mat']), 'Gdmnom');
+[Gnomnum, Gnomden] = tfdata(modelsave.Gdmnom, 'v');
+
+% Mass estimate (block "dmhat"), in the mass-offset units of the LFT: from the identified
+% operating points, linear in the added mass. eta = 0.27 allows |dm - dmhat| <= eta*dm_bound
+mass_kg  = 0;           % added mass on the platform (kg) -> dmhat
+estsave  = load(fullfile(datadir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF');
+dmhat    = interp1(estsave.realmass, estsave.dm_i, mass_kg, 'linear', 'extrap');
+kg_per_dm = (max(estsave.realmass) - min(estsave.realmass))/(max(estsave.dm_i) - min(estsave.dm_i));
+fprintf('dmhat = %.4f for %.2f kg (mass-estimate error allowed: +/- %.2f kg, eta %.2f)\n', ...
+    dmhat, mass_kg, opensave.eta*estsave.dm_bound*kg_per_dm, opensave.eta);
+disp(table(estsave.realmass(:), estsave.dm_i(:), 'VariableNames', {'mass_kg', 'dmhat'}))
 
 
 % opensave=load(fullfile('LFT-ID-and-IQC-Control/Data/finalrepportcont/', ...
@@ -344,10 +368,30 @@ K(3,3)=c2d(tf(0),Ts);
 % figure
 % bodemag(K, options)
 
-% checking s and t with the controller and the last measured frf
-load("C:\Users\pgr\Github_local\pdm-pierre-gretillat\controller syn\Data\sus_data_2907_lft_full.mat")
-W_lft=GLFT.frequency;
-norminf_W1S = norm(interp(W1_frd_current, W_lft) * frd(feedback(K(1,1)*GLFT(2,2),1), W_lft), inf)
+% checking S at f_design on the measured FRFs of the new id, each compensated with its own
+% dmhat (as in the synthesis), and on the test point(s) kept out of the id with the dmhat of
+% their mass. W1-weighted norm on the synthesis grid
+% (old check: sus_data_2907_lft_full.mat, pdm-pierre-gretillat)
+w_d  = 2*pi*f_design;
+K11  = K(1,1);
+Kd   = squeeze(freqresp(K11, w_d));
+Gn_d = squeeze(freqresp(modelsave.Gdmnom, w_d));
+for i = 1:size(estsave.GFRF, 2)
+    Gi = squeeze(interp(estsave.GFRF(i), w_d).ResponseData);          % already compensated
+    fprintf('|S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, estsave.realmass(i), mag2db(abs(1/(1 + Kd*Gi))));
+end
+idsave = load(fullfile(datadir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+for j = 1:numel(idsave.realmass_test)
+    dm_j = interp1(estsave.realmass, estsave.dm_i, idsave.realmass_test(j), 'linear', 'extrap');
+    Gj   = squeeze(interp(idsave.GFRF_test(j), w_d).ResponseData)*(1 + dm_j*Gn_d);
+    fprintf('|S(%g Hz)| test %s (dmhat %.3f): %6.1f dB\n', f_design, idsave.label_test(j), dm_j, ...
+        mag2db(abs(1/(1 + Kd*Gj))));
+end
+W_g = W1_frd_current.Frequency;      % W1 grid, within the measured range
+W_g = W_g(W_g >= min(estsave.GFRF.Frequency) & W_g <= max(estsave.GFRF.Frequency));
+G_g = squeeze(interp(estsave.GFRF, W_g).ResponseData).';               % N x nOP
+norminf_W1S = max(abs(squeeze(interp(W1_frd_current, W_g).ResponseData)) ./ ...
+    min(abs(1 + squeeze(freqresp(K11, W_g)).*G_g), [], 2))              % worst operating point
 % %%
 % % figure;hold on;bode(inv(W1_frd_current),options)
 % for i =1:length(GFRF_dm)
@@ -386,7 +430,7 @@ BUTTER = ss(A,B,C,D,Ts);
 TMS_amp=2;
 % freq = 30:10:100;
 % TMS_freq1=freq(index_freq);
-TMS_freq1=80;
+TMS_freq1=f_design;   % disturbance at the controller's frequency (was 80)
 TMS_freq2=0;
 TMS_freq3=0;
 Sweep_amp = 0.5;
