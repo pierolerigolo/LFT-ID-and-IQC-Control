@@ -106,7 +106,7 @@ if run_a
         T_id = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_gc], 'name_new', ['GFRF_iddata_', expname_new]));
         disp(T_id)
     end
-    close all
+    % close all
 end
 
 results = struct();
