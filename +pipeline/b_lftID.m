@@ -79,7 +79,8 @@ figure; bode(GFRF_cell{:})
 exportgraphics(gcf, fullfile('plots', 'GFRFbode.jpg'), 'Resolution', 300)
 
 %% 1. Mass-dependent part G_dm
-[Gdm, Gdmnom, sys_est_Gdm, dm_bound, m0, m] = utils.Gdm_greyestid(GFRF, fmin_dm, fmax_dm);
+[Gdm, Gdmnom, sys_est_Gdm, dm_bound, m0, m, phasesgn] = utils.Gdm_greyestid(GFRF, fmin_dm, fmax_dm, ...
+    'phasesgn', 0);   % 0: sign chosen by the fit (the new-Simulink sweeps have the opposite sign)
 exportgraphics(gcf, fullfile('plots', 'gdmcompare.jpg'), 'Resolution', 300)
 
 T_Gdm = param_table(sys_est_Gdm, [compose("m_%d", 1:nOP), "c", "k"]);
@@ -193,7 +194,7 @@ GLFT_delta    = GdmLFT*GLTILFT;
 
 save(outfile, "GLFT_delta", "GLFT", "Delta", "dm_bound", "m0", "m", "GFRF", "GFRF_cell", ...
     "realmass", "W2", "W2frd", "Hpf", "GLTI", "GLTImean", "relerr", ...
-    "Gdm", "Gdmnom")
+    "Gdm", "Gdmnom", "phasesgn")
 fprintf('b_lftID: saved %s\n', outfile);
 end
 

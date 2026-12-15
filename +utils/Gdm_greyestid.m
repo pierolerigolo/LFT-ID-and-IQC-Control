@@ -1,4 +1,4 @@
-function [Gdm, Gdmnom, sys_est, dm_bound, m0, m_est] = Gdm_greyestid(GFRF, freqmin, freqmax, options)
+function [Gdm, Gdmnom, sys_est, dm_bound, m0, m_est, phasesgn] = Gdm_greyestid(GFRF, freqmin, freqmax, options)
 %GDM_GREYESTID Grey-box fit of the mass-dependent 2nd-order part G_dm
 %
 %   [Gdm, Gdmnom, sys_est, dm_bound, m0, m_est] = utils.Gdm_greyestid(GFRF, fmin, fmax)
@@ -7,7 +7,10 @@ function [Gdm, Gdmnom, sys_est, dm_bound, m0, m_est] = Gdm_greyestid(GFRF, freqm
 %   one channel per operating point), the models
 %       G_i(s) = s^2 / (m_i s^2 + c s + k)        (Tustin-discretised)
 %   with one mass m_i per operating point and common c, k (grey-box model
-%   Gdm.m).
+%   Gdm.m), times the sign -phasesgn.
+%
+%   Option 'phasesgn': 1 (default, the old sweeps), -1 (sensor of the other sign),
+%   0 = automatic: both signs are fitted and the better fit (mean FitPercent) is kept.
 %
 %   Outputs
 %     Gdm      1 x n discrete tf, one model per operating point
@@ -37,10 +40,27 @@ end
 
     % Grey-box estimation
     Parameters = {'masses', ones(1, n)*m; 'damping', c; 'rigidity', k};
-    sys0 = idgrey(@Gdm, Parameters, 'd', {options.phasesgn}, Ts);
     opt  = greyestOptions('Display', 'on');
     opt.EnforceStability = true;
-    sys_est = greyest(GFRF_crop, sys0, opt);
+    if options.phasesgn == 0
+        sgn_try = [1 -1];
+    else
+        sgn_try = options.phasesgn;
+    end
+    fit = -Inf(size(sgn_try));   sys_try = cell(size(sgn_try));
+    for j = 1:numel(sgn_try)
+        sys0 = idgrey(@Gdm, Parameters, 'd', {sgn_try(j)}, Ts);
+        sys_try{j} = greyest(GFRF_crop, sys0, opt);
+        fit(j) = mean(sys_try{j}.Report.Fit.FitPercent);
+    end
+    [~, jbest] = max(fit);
+    sys_est  = sys_try{jbest};
+    phasesgn = sgn_try(jbest);
+    options.phasesgn = phasesgn;
+    if numel(sgn_try) > 1
+        fprintf('Gdm_greyestid: phasesgn %+d (mean fit %.1f %%; %+d: %.1f %%)\n', ...
+            phasesgn, fit(jbest), sgn_try(3 - jbest), fit(3 - jbest));
+    end
 
     estim_param = sys_est.Report.Parameters.ParVector;
     m_est = estim_param(1:n)';
