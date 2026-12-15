@@ -87,9 +87,10 @@ title(sprintf('Measured FRFs (grey) and with the estimate compensation (eps\\_te
 
 %% Save (names expected by the c step)
 realmass = L.realmass;   m0 = L.m0;   m = L.m;   W2frd = L.W2frd;   GLTI = L.GLTI;   GLTImean = L.GLTImean; %#ok<NASGU>
+lft_id = char(datetime('now', 'Format', 'yyyyMMdd''T''HHmmss.SSS'));   % id of this LFT, stored in its controllers
 save(outfile, 'GLFT_delta', 'GLFT', 'Delta', 'dm_bound', ...
     'dmhat_mode', 'dmhat_design', 'dm_i', 'eps_test', 'GFRF', 'GFRF_raw', 'realmass', ...
-    'm0', 'm', 'W2frd', 'GLTI', 'GLTImean', 'Gn')
+    'm0', 'm', 'W2frd', 'GLTI', 'GLTImean', 'Gn', 'lft_id')
 fprintf('b_lftEst: saved %s\n', outfile);
 if dmhat_mode == "range"
     warning('b:range', ['"range" LFT has the blocks d, dmhat (x2) and eps: the c step treats all ' ...

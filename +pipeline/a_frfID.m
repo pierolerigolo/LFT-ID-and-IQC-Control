@@ -65,7 +65,10 @@ switch P.source
 end
 
 if ~P.redo && exist(outfile, 'file')
-    S_old = load(outfile, 'GFRF', 'realmass', 'label', 'label_test');   w_old = S_old.GFRF.Frequency;
+    S_old = load(outfile, 'GFRF', 'realmass');   w_old = S_old.GFRF.Frequency;
+    vars_old = who('-file', outfile);
+    if ismember('label', vars_old),      S_old.label      = getfield(load(outfile, 'label'), 'label');           end %#ok<GFLD>
+    if ismember('label_test', vars_old), S_old.label_test = getfield(load(outfile, 'label_test'), 'label_test'); end %#ok<GFLD>
     if ~isfield(S_old, 'label'),      S_old.label      = string(S_old.realmass) + "kg"; end   % files saved
     if ~isfield(S_old, 'label_test'), S_old.label_test = strings(1, 0);                  end   % before labels
     if ~isempty(setxor([S_old.label(:); S_old.label_test(:)], label(:))) || ...

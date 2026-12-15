@@ -84,7 +84,10 @@ zeta_d_default  = zeta_d;
 out.files       = {};
 
 %% Load the LFT plant
-S = load(fullfile('Data', sprintf('%s.mat', idname)), 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'realmass');
+lftfile = fullfile('Data', sprintf('%s.mat', idname));
+S = load(lftfile, 'GLFT', 'Delta', 'dm_bound', 'GFRF', 'realmass');
+lft_id = '';   % id of the LFT (b_lftID / b_lftEst); '' for LFT files saved before the ids
+if ismember('lft_id', who('-file', lftfile)), lft_id = getfield(load(lftfile, 'lft_id'), 'lft_id'); end %#ok<GFLD>
 GLFT = S.GLFT;   Delta = S.Delta;   dm_bound = S.dm_bound;   realmass = S.realmass;
 GFRF = utils.addfreq(S.GFRF, omega_d);   % make sure the attenuation frequency is an FRF point
 W_lft = GLFT.Frequency;
@@ -146,6 +149,14 @@ for orderK = orderK_list
             done = done(~cellfun(@isempty, regexp({done.name}, pat, 'once')));
             failfile = fullfile('Data', 'diaries', sprintf('FAILED_%s%s_controller_order%d_%.0fhz_%.0fdb%s_etai%.2f.txt', ...
                 prefix, idname, orderK, omega_d/2/pi, mag2db(min(abs(1./W1_frd.ResponseData))), zdtag, eta0));
+            % results of another LFT (b recomputed since): moved to old_lft/ and the run is redone
+            if ~P.redo
+                [done, failfile_ok] = drop_other_lft(done, failfile, lft_id);
+                if ~failfile_ok
+                    fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g: earlier result of another LFT moved to old_lft/, recomputed\n', ...
+                        orderK, peak_extra, zeta_d, eta0);
+                end
+            end
             if ~P.redo && exist(failfile, 'file')
                 fprintf('order %d, peak_extra %g, zeta_d %g, eta0 %.3g failed in stage 1 before (%s): skipped\n', ...
                     orderK, peak_extra, zeta_d, eta0, failfile);
@@ -164,6 +175,7 @@ for orderK = orderK_list
             diary(diaryfile)
 
             fprintf('\n===== Controller order %d, peak_extra %g, zeta_d %g, eta0 %.3g =====\n', orderK, peak_extra, zeta_d, eta0);
+            fprintf('lft_id = %s\n', lft_id);
             try
             yalmip('clear');     % YALMIP numbering restarts, as in a fresh session
             rng(seed);
@@ -424,7 +436,7 @@ for orderK = orderK_list
             save(fullfile('Data', 'controller', sprintf('%s.mat', ctrlname)), ...
                 'K_final', 'K_stage', 'K_itr', 'D_itr', 'E_itr', 'eta_itr', ...
                 'hist_obj', 'hist_stable', 'hist_stage', 'D_val', 'E_val', ...
-                'eta', 'eta0', 'dm_bound', 'W1_frd', 'zeta_d', 'orderK', 'idname', 'STAGE', 'converged', 'norminf_W1S')
+                'eta', 'eta0', 'dm_bound', 'W1_frd', 'zeta_d', 'orderK', 'idname', 'STAGE', 'converged', 'norminf_W1S', 'lft_id')
 
             %% Closed-loop analysis of this run (in its diary)
             fprintf('\n----- Closed-loop analysis, order %d, peak_extra %g, eta0 %.3g, eta %.3g -----\n', ...
@@ -494,4 +506,36 @@ function [ok, idx] = select_stable(hist_stage, hist_stable, hist_obj, stage, mod
     else
         idx = cand(end);
     end
+end
+
+function [done, ok] = drop_other_lft(done, failfile, lft_id)
+%DROP_OTHER_LFT  Keep only the saved results of the current LFT (lft_id); move the others to old_lft/
+%   A controller (or FAILED diary) without an id belongs to an LFT without an id.
+ok = true;
+keep = true(size(done));
+for j = 1:numel(done)
+    f = fullfile(done(j).folder, done(j).name);
+    id_j = '';
+    if ismember('lft_id', who('-file', f)), id_j = getfield(load(f, 'lft_id'), 'lft_id'); end %#ok<GFLD>
+    if ~strcmp(id_j, lft_id)
+        keep(j) = false;   ok = false;
+        movetoold(f);
+        movetoold(fullfile('Data', 'diaries', strrep(done(j).name, '.mat', '.txt')));
+    end
+end
+done = done(keep);
+if exist(failfile, 'file')
+    id_f = regexp(fileread(failfile), 'lft_id = (\S*)', 'tokens', 'once');
+    if isempty(id_f), id_f = ''; else, id_f = id_f{1}; end
+    if ~strcmp(id_f, lft_id)
+        movetoold(failfile);   ok = false;
+    end
+end
+end
+
+function movetoold(f)
+if ~exist(f, 'file'), return; end
+[d, n, e] = fileparts(f);
+if ~exist(fullfile(d, 'old_lft'), 'dir'), mkdir(fullfile(d, 'old_lft')); end
+movefile(f, fullfile(d, 'old_lft', [n, e]));
 end

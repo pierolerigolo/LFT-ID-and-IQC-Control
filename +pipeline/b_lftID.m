@@ -192,9 +192,10 @@ GdmLFT   = lft(ureal('dm', 0, 'PlusMinus', dm_bound), Gdm_H);
 GLFT_delta    = GdmLFT*GLTILFT;
 [GLFT, Delta] = lftdata(GLFT_delta);
 
+lft_id = char(datetime('now', 'Format', 'yyyyMMdd''T''HHmmss.SSS'));   % id of this LFT, stored in its controllers
 save(outfile, "GLFT_delta", "GLFT", "Delta", "dm_bound", "m0", "m", "GFRF", "GFRF_cell", ...
     "realmass", "W2", "W2frd", "Hpf", "GLTI", "GLTImean", "relerr", ...
-    "Gdm", "Gdmnom", "phasesgn")
+    "Gdm", "Gdmnom", "phasesgn", "lft_id")
 fprintf('b_lftID: saved %s\n', outfile);
 end
 
