@@ -89,9 +89,9 @@ pick.f80.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0
 
 %% Controllers compared side by side (sensitivity on the measured FRFs + zoom at f_dist)
 % Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
-compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
-                      'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-40db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.03_multi_freq'};
-compare.f40.est    = {};
+% compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
+%                       'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-40db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.03_multi_freq'};
+compare.f40.est={'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq',pick.f40.est};
 
 %% a: measured FRFs
 if id_source == "gc"
