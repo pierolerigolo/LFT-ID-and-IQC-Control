@@ -91,7 +91,8 @@ pick.f80.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0
 % Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
 % compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
 %                       'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-40db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.03_multi_freq'};
-compare.f40.est={'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq',pick.f40.est};
+compare.f40.est    = {'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq'
+                      pick.f40.est};   % new id vs gain-corrected pick, each on its own FRFs
 
 %% a: measured FRFs
 if id_source == "gc"
@@ -119,17 +120,12 @@ for f_dist = f_dist_list
     fprintf('\n################ f_dist = %g Hz ################\n', f_dist);
     fk = sprintf('f%d', f_dist);
     if ~isfield(pick, fk), pick.(fk) = struct('robust', '', 'est', ''); end
-    % with the new id, picks / comparisons of the gain-corrected id are ignored (best of the sweep instead)
+    % with the new id, picks of the gain-corrected id are ignored (best of the sweep instead).
+    % The comparison lists are kept as they are: d_compare evaluates each controller on the FRFs
+    % of its own identification, so gain-corrected and new controllers can be compared
     if id_source == "new"
         if ~contains(pick.(fk).robust, ['_', expname, '_']), pick.(fk).robust = ''; end
         if ~contains(pick.(fk).est,    ['_', expname, '_']), pick.(fk).est    = ''; end
-        if isfield(compare, fk)
-            for cm = ["robust" "est"]
-                if isfield(compare.(fk), cm)
-                    compare.(fk).(cm) = compare.(fk).(cm)(contains(compare.(fk).(cm), ['_', expname, '_']));
-                end
-            end
-        end
     end
 
     %% b: LFTs (with run_b = false an existing file is never recomputed; a missing one still is,
