@@ -10,7 +10,7 @@
 %     b  pipeline.b_lftID        LFT  G_dm(dm) G_LTI (1 + W2 Delta)   (b_LFT2ndorderID)
 %        pipeline.b_lftEst       LFT with the mass-estimate compensation (b_LFTdmhatEstimate)
 %     c  pipeline.c_synthesis    IQC synthesis, "robust" or "est"     (c_IQCcontrolSynW2 / W2Est)
-%        pipeline.c_analysis     plots and tables of one controller
+%        pipeline.c_analysis man     plots and tables of one controller
 %     d  pipeline.d_sweep        table of a sweep, best controllers   (d_ESTsweep)
 %        pipeline.d_summary      results summary, figure, LaTeX table (d_resultsSummary)
 %
