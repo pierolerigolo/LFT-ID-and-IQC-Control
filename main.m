@@ -6,6 +6,7 @@
 %
 %     a  pipeline.a_frfID        measured FRFs (etfe)                 (a_MultimodelFRFID)
 %        pipeline.a_gainCorrect  gain-corrected FRFs                  (a_GainCorrectID)
+%        pipeline.a_compareID    new-Simulink id vs gain-corrected id
 %     b  pipeline.b_lftID        LFT  G_dm(dm) G_LTI (1 + W2 Delta)   (b_LFT2ndorderID)
 %        pipeline.b_lftEst       LFT with the mass-estimate compensation (b_LFTdmhatEstimate)
 %     c  pipeline.c_synthesis    IQC synthesis, "robust" or "est"     (c_IQCcontrolSynW2 / W2Est)
@@ -49,8 +50,13 @@ synth_f_dist = 40;                           % syntheses (c) only at these f_dis
                                              % interpolated grid, evaluated on the native-grid FRFs)
 f_min       = 10;                            % lower end of the synthesis grid (Hz)
 frf_grid    = "native";                      % "native" etfe grid (0.25 Hz) or "interp" (previous grid)
-frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output (Data/<frf_name>.mat)
-expname     = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname>.mat
+id_source   = "gc";                          % identification used by b, c, d:
+                                             %   "gc" : old sweeps (1110) x gain correction
+                                             %   "new": new-Simulink sweeps (id + control model), no correction
+compare_id  = true;                          % plot the new id against the gain-corrected one (a)
+frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output, old sweeps (Data/<frf_name>.mat)
+expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname_gc>.mat
+expname_new = 'newsim_etfe_nat';             % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
 
 %% Sweeps (every combination is synthesised)
 robust.orderK_list     = [16 18];
@@ -82,9 +88,24 @@ compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40
 compare.f40.est    = {};
 
 %% a: measured FRFs
+if id_source == "gc"
+    expname = expname_gc;    rtag = '';
+else
+    expname = expname_new;   rtag = '_new';   % suffix of the d_summary / d_sweep / d_compare outputs
+end
 if run_a
-    pipeline.a_frfID(struct('outname', frf_name, 'frf_grid', frf_grid, 'f_add', f_dist_list, 'redo', redo));
-    pipeline.a_gainCorrect(struct('inname', frf_name, 'outname', ['GFRF_iddata_', expname], 'redo', redo));
+    if id_source == "gc" || compare_id
+        pipeline.a_frfID(struct('outname', frf_name, 'frf_grid', frf_grid, 'f_add', f_dist_list, 'redo', redo));
+        pipeline.a_gainCorrect(struct('inname', frf_name, 'outname', ['GFRF_iddata_', expname_gc], 'redo', redo));
+    end
+    if id_source == "new" || compare_id
+        pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_new], 'source', "new", 'frf_grid', frf_grid, ...
+            'f_add', f_dist_list, 'redo', redo));
+    end
+    if compare_id
+        T_id = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_gc], 'name_new', ['GFRF_iddata_', expname_new]));
+        disp(T_id)
+    end
     close all
 end
 
@@ -93,6 +114,18 @@ for f_dist = f_dist_list
     fprintf('\n################ f_dist = %g Hz ################\n', f_dist);
     fk = sprintf('f%d', f_dist);
     if ~isfield(pick, fk), pick.(fk) = struct('robust', '', 'est', ''); end
+    % with the new id, picks / comparisons of the gain-corrected id are ignored (best of the sweep instead)
+    if id_source == "new"
+        if ~contains(pick.(fk).robust, ['_', expname, '_']), pick.(fk).robust = ''; end
+        if ~contains(pick.(fk).est,    ['_', expname, '_']), pick.(fk).est    = ''; end
+        if isfield(compare, fk)
+            for cm = ["robust" "est"]
+                if isfield(compare.(fk), cm)
+                    compare.(fk).(cm) = compare.(fk).(cm)(contains(compare.(fk).(cm), ['_', expname, '_']));
+                end
+            end
+        end
+    end
 
     %% b: LFTs (with run_b = false an existing file is never recomputed; a missing one still is,
     %  the c and d steps need it. The names are returned in every case)
@@ -117,10 +150,10 @@ for f_dist = f_dist_list
     %% d: tables, chosen controllers, summary
     if run_d
         file_rob = pick.(fk).robust;
-        T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist));
+        T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, 'tag', rtag));
         if isempty(file_rob) && height(T_rob) > 0, file_rob = char(T_rob.file(1)); end
         file_pd = pick.(fk).est;
-        T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob));
+        T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob, 'tag', rtag));
         if isempty(file_pd) && height(T_est) > 0, file_pd = char(T_est.file(1)); end
         close all
         fprintf('\nchosen at %g Hz:\n  robust: %s\n  est   : %s\n', f_dist, file_rob, file_pd);
@@ -134,14 +167,14 @@ for f_dist = f_dist_list
         end
         if isfield(compare, fk)
             if isfield(compare.(fk), 'robust') && ~isempty(compare.(fk).robust)
-                pipeline.d_compare(struct('files', {compare.(fk).robust}, 'idname', B.file, 'f_dist', f_dist, 'name', 'robust'));
+                pipeline.d_compare(struct('files', {compare.(fk).robust}, 'idname', B.file, 'f_dist', f_dist, 'name', ['robust', rtag]));
             end
             if isfield(compare.(fk), 'est') && ~isempty(compare.(fk).est)
-                pipeline.d_compare(struct('files', {compare.(fk).est}, 'idname', BE.file, 'f_dist', f_dist, 'name', 'est'));
+                pipeline.d_compare(struct('files', {compare.(fk).est}, 'idname', BE.file, 'f_dist', f_dist, 'name', ['est', rtag]));
             end
         end
         if ~isempty(file_rob) && ~isempty(file_pd)
-            pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist));
+            pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist, 'tag', rtag));
         end
         results.(fk) = struct('lft', B.file, 'lft_est', BE.file, 'robust', file_rob, 'est', file_pd, ...
             'T_robust', T_rob, 'T_est', T_est);

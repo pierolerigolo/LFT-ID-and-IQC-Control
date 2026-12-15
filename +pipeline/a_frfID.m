@@ -11,28 +11,60 @@ function out = a_frfID(P)
 %               plus P.f_add; "interp": interpolated on the previous log/linear grid
 %   P.f_add     extra points (Hz), e.g. the disturbance frequencies (already on the native
 %               grid when they are multiples of 1/(2*n_etfe*Ts) = 0.25 Hz)
-%   P.redo      false: nothing is done when the output file exists (and has no duplicate frequencies)
+%   P.source    "old" (default): 2026-10-28/11-10 sweeps, old Simulink, command Y(2) -> measurement Y(4)
+%               (needs the gain correction a_gainCorrect afterwards);
+%               "new": new Simulink sweeps (identification and control in one model), input
+%               g_block*x_command (Y(1)), output Payload_acc1 (Y(10)): same scale as the gain-corrected
+%               old id, no correction. Files missing on disk are skipped (warning)
+%   P.redo      false: nothing is done when the output file exists, has the same masses and has no
+%               duplicate frequencies
 %
 %   Output Data/<outname>.mat: GFRF (1 x nOP frd), GFRF_cell, d (iddata), realmass
 %   out.file = P.outname
 
+if ~isfield(P, 'source'), P.source = "old"; end
 out.file = P.outname;
 outfile  = fullfile('Data', [P.outname, '.mat']);
-if ~P.redo && exist(outfile, 'file')
-    S_old = load(outfile, 'GFRF');   w_old = S_old.GFRF.Frequency;
-    if min(diff(w_old)) > 1e-6*max(w_old)
-        fprintf('a_frfID: %s exists, skipped\n', outfile);   return
-    end
-    fprintf('a_frfID: %s has (nearly) duplicate frequencies: recomputed\n', outfile);
+
+%% Experiments
+switch P.source
+    case "old"      % old Simulink (0 kg re-identified on 2026-11-10)
+        files    = {fullfile('Data', 'MIVIDA 261110', '261110_gfrf0kg_xsswp.mat'), ...
+                    fullfile('Data', 'MIVIDA 261028', '261028_gfrf2.1kg_xsswp.mat'), ...
+                    fullfile('Data', 'MIVIDA 261028', '261028_gfrf5.9kg_xsswp.mat'), ...
+                    fullfile('Data', 'MIVIDA 261028', '261028_gfrf7.6kg_xsswp.mat')};
+        realmass = [0 2.1 5.9 7.6];          % added mass of each file (kg)
+        itmax    = {[], [], [], 65000};      % last sample kept per file ([] = whole record)
+        figname  = 'frf_multimodel.pdf';
+    case "new"      % new Simulink (identification + control model), no gain correction
+        files    = {fullfile('Data', 'MIVIDA 261118 sswp new simulink', 'gfrf0_ssweep_id.mat'), ...
+                    fullfile('Data', 'MIVIDA 151226', 'gfrf_2.1kg_xssweep_id.mat'), ...
+                    fullfile('Data', 'MIVIDA 151226', 'gfrf_5.9kg_xssweep_id.mat'), ...
+                    fullfile('Data', 'MIVIDA 151226', 'gfrf_7.6kg_xssweep_id.mat')};
+        realmass = [0 2.1 5.9 7.6];
+        itmax    = {[], [], [], []};
+        ysign    = [1 1 1 1];                % sign of Payload_acc1 per file (sensor mounting)
+        g_block  = 0.1;                      % x_command -> Command (V) gain of the old model
+        figname  = 'frf_multimodel_new.pdf';
+        here_f   = cellfun(@(f) exist(f, 'file') == 2, files);
+        for i = find(~here_f)
+            warning('a_frfID: %s not found, %g kg skipped', files{i}, realmass(i));
+        end
+        files = files(here_f);   realmass = realmass(here_f);   itmax = itmax(here_f);   ysign = ysign(here_f);
+    otherwise
+        error('a_frfID: unknown source "%s" (old or new)', P.source);
 end
 
-%% Experiments (0 kg re-identified on 2026-11-10)
-files    = {fullfile('Data', 'MIVIDA 261110', '261110_gfrf0kg_xsswp.mat'), ...
-            fullfile('Data', 'MIVIDA 261028', '261028_gfrf2.1kg_xsswp.mat'), ...
-            fullfile('Data', 'MIVIDA 261028', '261028_gfrf5.9kg_xsswp.mat'), ...
-            fullfile('Data', 'MIVIDA 261028', '261028_gfrf7.6kg_xsswp.mat')};
-realmass = [0 2.1 5.9 7.6];          % added mass of each file (kg)
-itmax    = {[], [], [], 65000};      % last sample kept per file ([] = whole record)
+if ~P.redo && exist(outfile, 'file')
+    S_old = load(outfile, 'GFRF', 'realmass');   w_old = S_old.GFRF.Frequency;
+    if ~isequal(S_old.realmass(:), realmass(:))
+        fprintf('a_frfID: %s has other masses: recomputed\n', outfile);
+    elseif min(diff(w_old)) > 1e-6*max(w_old)
+        fprintf('a_frfID: %s exists, skipped\n', outfile);   return
+    else
+        fprintf('a_frfID: %s has (nearly) duplicate frequencies: recomputed\n', outfile);
+    end
+end
 
 %% Estimation settings
 Ts      = 0.001;
@@ -51,7 +83,13 @@ nOP       = numel(files);
 GFRF_cell = cell(1, nOP);
 d         = cell(1, nOP);
 for i = 1:nOP
-    [u, y] = utils.openIOtemp(files{i}, 1, itmax{i});
+    if P.source == "old"
+        [u, y] = utils.openIOtemp(files{i}, 1, itmax{i});
+    else
+        [y, ~, x] = utils.loadexp(files{i});
+        if isempty(itmax{i}), itmax{i} = numel(y); end
+        y = ysign(i)*y(1:itmax{i});   u = x(1:itmax{i})/g_block;   % G = g_block * (x_command -> acc)
+    end
 
     d{i} = iddata(y(:), u(:), Ts, 'InputName', 'u'+string(i), 'OutputName', 'y');
     d{i} = detrend(d{i});                          % remove the operating-point offset
@@ -88,7 +126,7 @@ ax.LabelFontSizeMultiplier = 16/13;
 legend('Position', [0.331903945266931, 0.257081791774958, 0.1766898470227, 0.299052134509335], ...
        'Interpreter', 'latex', 'FontSize', 13)
 fontname('CMU Serif')
-exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vector')
+exportgraphics(gcf, fullfile('plots', figname), 'ContentType', 'vector')
 
 %% Save
 save(outfile, 'GFRF_cell', 'GFRF', 'd', 'realmass')

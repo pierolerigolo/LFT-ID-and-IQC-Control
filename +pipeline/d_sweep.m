@@ -23,6 +23,7 @@ n_top      = 0;          % best controllers plotted together (sensitivities + Ny
                          % only the picks are plotted (c_analysis, d_summary)
 
 if ~isfield(P, 'ref_file'), P.ref_file = ''; end
+if ~isfield(P, 'tag'), P.tag = ''; end   % suffix of the output names
 omega_d = 2*pi*P.f_dist;
 prefix  = '';   if P.mode == "est", prefix = 'EST_'; end
 L = load(fullfile('Data', [P.idname, '.mat']));
@@ -30,7 +31,7 @@ GFRF = utils.addfreq(L.GFRF, omega_d);   realmass = L.realmass;
 if isfield(L, 'GFRF_raw'), GFRF_raw = utils.addfreq(L.GFRF_raw, omega_d); else, GFRF_raw = GFRF; end
 nOP  = size(GFRF, 2);
 cdir = fullfile('Data', 'controller');
-ftag = sprintf('d_sweep_%s_%dhz', P.mode, P.f_dist);
+ftag = sprintf('d_sweep_%s_%dhz%s', P.mode, P.f_dist, P.tag);
 
 %% All sweep controllers
 files = dir(fullfile(cdir, [prefix, P.idname, '_controller_*.mat']));

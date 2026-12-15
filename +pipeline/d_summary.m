@@ -13,9 +13,12 @@ function d_summary(P)
 %   P.file_rob  robust controller (Data/controller/<file_rob>.mat)
 %   P.file_pd   EST controller
 %   P.f_dist    disturbance frequency (Hz)
-%   Outputs: results/results_summary_<f_dist>hz.txt, results/results_tables_<f_dist>hz.tex,
-%            plots/sensitivity_<f_dist>hz.pdf
+%   P.tag       suffix of the output names ('' default, e.g. '_new' for the new-Simulink id)
+%   Outputs: results/results_summary_<f_dist>hz<tag>.txt, results/results_tables_<f_dist>hz<tag>.tex,
+%            plots/sensitivity_<f_dist>hz<tag>.pdf
 
+if ~isfield(P, 'tag'), P.tag = ''; end
+tag = P.tag;
 omega_d    = 2*pi*P.f_dist;
 S_notch_dB = -20;        % notch width: band around f_dist where |S| < S_notch_dB on every operating point
 file_rob = P.file_rob;   file_pd = P.file_pd;
@@ -36,7 +39,7 @@ for c = 1:size(cases, 1)
     R{c} = cleval(cases{c, 1}, cases{c, 2}, cases{c, 3}, omega_d, realmass, cases{c, 4}, S_notch_dB);
 end
 
-fid = fopen(fullfile('results', sprintf('results_summary_%dhz.txt', P.f_dist)), 'w');
+fid = fopen(fullfile('results', sprintf('results_summary_%dhz%s.txt', P.f_dist, tag)), 'w');
 pr(fid, 'Results summary (pipeline.d_summary), disturbance at %g Hz\n\n', P.f_dist);
 ctrl = {ROB, "Robust", file_rob; PD, "Param.-dependent", file_pd};
 for k = 1:2
@@ -90,10 +93,10 @@ for t = 1:2
     ax(t).LabelFontSizeMultiplier = 1;
 end
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
-exportgraphics(gcf, fullfile('plots', sprintf('sensitivity_%dhz.pdf', P.f_dist)), 'ContentType', 'vector')
+exportgraphics(gcf, fullfile('plots', sprintf('sensitivity_%dhz%s.pdf', P.f_dist, tag)), 'ContentType', 'vector')
 
 %% Task 4: LaTeX table A (synthesis); table B needs the experiment recordings (Task 3)
-fid = fopen(fullfile('results', sprintf('results_tables_%dhz.tex', P.f_dist)), 'w');
+fid = fopen(fullfile('results', sprintf('results_tables_%dhz%s.tex', P.f_dist, tag)), 'w');
 fprintf(fid, '%% Table A: synthesis (pipeline.d_summary, %g Hz)\n', P.f_dist);
 fprintf(fid, '\\begin{tabular}{|l|c|c|}\n\\hline\n & Robust & Param.-dependent \\\\\n\\hline\n');
 fprintf(fid, 'Certified $\\eta$ & %.2f & %.2f \\\\\n', ROB.eta, PD.eta);
@@ -102,7 +105,7 @@ fprintf(fid, 'Spread at %g Hz (dB) & %.1f & %.1f \\\\\n', P.f_dist, R{1}.spread,
 fprintf(fid, '$\\min |1+L|$ & %.1f & %.1f \\\\\n', min(R{1}.min1pL), min(R{2}.min1pL));
 fprintf(fid, '\\hline\n\\end{tabular}\n');
 fclose(fid);
-type(fullfile('results', sprintf('results_tables_%dhz.tex', P.f_dist)))
+type(fullfile('results', sprintf('results_tables_%dhz%s.tex', P.f_dist, tag)))
 end
 
 %% Local functions
