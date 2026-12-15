@@ -17,16 +17,28 @@ function T = d_compare(P)
 
 zoom_Hz = 2;             % half-width of the zoom (Hz)
 omega_d = 2*pi*P.f_dist;
+% A file is looked up in Data/controller, else as a path under Data (e.g. 'old_sswp10hz/controller/<name>':
+% its LFT is then taken from the same archive folder). Missing files are skipped with a warning.
+cfiles = strings(0, 1);   roots = strings(0, 1);   keep = false(numel(P.files), 1);
+for k = 1:numel(P.files)
+    c1 = fullfile('Data', 'controller', [P.files{k}, '.mat']);   c2 = fullfile('Data', [P.files{k}, '.mat']);
+    if isfile(c1),     cfiles(end+1, 1) = c1; roots(end+1, 1) = 'Data';                       keep(k) = true; %#ok<AGROW>
+    elseif isfile(c2), cfiles(end+1, 1) = c2; roots(end+1, 1) = fileparts(fileparts(c2));      keep(k) = true; %#ok<AGROW>
+    else,              warning('d_compare: %s not found (Data/controller or Data/), skipped', P.files{k});
+    end
+end
+P.files = P.files(keep);
 n   = numel(P.files);
+if n == 0, T = table(); return; end
 col = orderedcolors("gem");
 K = cell(n, 1);   lab = strings(n, 1);   W1 = cell(n, 1);   LL = cell(n, 1);
 for k = 1:n
-    cfile = fullfile('Data', 'controller', [P.files{k}, '.mat']);
+    cfile = char(cfiles(k));
     C = load(cfile, 'K_final', 'eta', 'orderK', 'W1_frd');
     K{k} = C.K_final;   W1{k} = C.W1_frd;
     idk = P.idname;
     if ismember('idname', who('-file', cfile)), idk = getfield(load(cfile, 'idname'), 'idname'); end %#ok<GFLD>
-    L = load(fullfile('Data', [idk, '.mat']), 'GFRF', 'GLFT', 'Delta', 'realmass');
+    L = load(fullfile(roots(k), [idk, '.mat']), 'GFRF', 'GLFT', 'Delta', 'realmass');
     [nq, np] = size(L.Delta);
     LL{k} = struct('GFRF', utils.addfreq(L.GFRF, omega_d), 'G_hat', L.GLFT(np+1:end, nq+1:end), ...
         'realmass', L.realmass);
@@ -34,6 +46,7 @@ for k = 1:n
     zd  = '0.001';   if numel(tok) > 1 && ~isempty(tok{2}), zd = erase(tok{2}, '_zd'); end
     idtag = regexp(idk, 'GdmGLTIW2\w*?_(.+?)_\d+hz', 'tokens', 'once');
     if isempty(idtag), idtag = {idk}; end
+    if roots(k) ~= "Data", idtag{1} = [idtag{1}, ' (', char(erase(roots(k), ["Data/", "Data\"])), ')']; end
     lab(k) = sprintf('%s: order %d, W_1 %s dB, \\zeta_d %s, \\eta %.2f', ...
         strrep(idtag{1}, '_', '\_'), C.orderK, tok{1}, zd, C.eta);
 end

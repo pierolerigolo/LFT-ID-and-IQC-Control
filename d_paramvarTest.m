@@ -28,6 +28,7 @@ lftname  = 'LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40';
 estname  = [lftname, '_estfix0'];
 ctrlname = ['EST_', estname, '_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq'];
 expname  = 'newsim_etfe_nat';                   % id with the test points (GFRF_test)
+iddir    = fullfile('Data', 'old_sswp10hz');   % id/LFT/controller of the test: morning id (10 Hz sweep), archived
 win_s    = 1;            % lock-in window (s)
 trans_s  = 2;            % skipped after the controller is switched on (s)
 
@@ -60,9 +61,9 @@ att_rms  = mag2db(rms(detrend(y(t >= min(tw(CL)) & t <= max(tw(CL))))) / ...
                   rms(detrend(y(t >= min(tw(OL)) & t <= max(tw(OL))))));
 
 %% Prediction on the measured FRFs (as in build_model)
-C  = load(fullfile('Data', 'controller', [ctrlname, '.mat']), 'K_final', 'eta');
-E  = load(fullfile('Data', [estname, '.mat']), 'dm_i', 'realmass', 'GFRF');
-M  = load(fullfile('Data', [lftname, '.mat']), 'Gdmnom');
+C  = load(fullfile(iddir, 'controller', [ctrlname, '.mat']), 'K_final', 'eta');
+E  = load(fullfile(iddir, [estname, '.mat']), 'dm_i', 'realmass', 'GFRF');
+M  = load(fullfile(iddir, [lftname, '.mat']), 'Gdmnom');
 w_d  = 2*pi*f_dist;
 Kd   = squeeze(freqresp(C.K_final(1,1), w_d));
 Gn_d = squeeze(freqresp(M.Gdmnom, w_d));
@@ -74,7 +75,7 @@ if ~isempty(i)                                   % identified point: GFRF compen
     G = squeeze(interp(E.GFRF(i), w_d).ResponseData) / (1 + dm_true*Gn_d);
     src = sprintf('identified FRF %.1f kg', mass_kg);
 else
-    I = load(fullfile('Data', ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+    I = load(fullfile(iddir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
     j = find(abs(I.realmass_test - mass_kg) < 1e-6, 1);
     if ~isempty(j)
         G = squeeze(interp(I.GFRF_test(j), w_d).ResponseData);

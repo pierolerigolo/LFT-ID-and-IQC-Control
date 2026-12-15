@@ -60,10 +60,9 @@ expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_id
 expname_new = 'newsim_etfe_nat';             % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
 id_test     = "3.8kg_right";                 % new id: operating points kept out of the identification, to
                                              % test the controllers on (labels of a_frfID; strings(1,0) = none)
-compare_sweep = true;                        % new id with the 1 Hz sweep (fade-in) vs the 10 Hz one of the morning
-expname_1hz = 'newsim1hz_etfe_nat';          %   FRFs: Data/GFRF_iddata_<expname_1hz>.mat
-dir_1hz     = 'MIVIDA 151226 1hzsswp';       %   folder under Data
-pattern_1hz = "gfrf_<label>_1hzxssweep_id.mat";   % file name per operating point (missing ones skipped)
+compare_sweep = true;                        % new id (1 Hz sweep, fade-in) vs the morning one (10 Hz sweep)
+old_id      = 'old_sswp10hz/GFRF_iddata_newsim_etfe_nat';   % archived morning id (Data/<old_id>.mat); its raw
+                                             % sweeps: Data/MIVIDA 151226/gfrf_<label>_oldsswp10hz_id.mat
 
 %% Sweeps (every combination is synthesised)
 % first pass on the new id: only the settings of the gain-corrected picks
@@ -95,8 +94,10 @@ pick.f80.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0
 % Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
 % compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
 %                       'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order18_40hz_-40db_zd0.003_nperfoptiIQC_notconv_etai1.00_etaf1.03_multi_freq'};
-compare.f40.est    = {'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq'
-                      pick.f40.est};   % new id vs gain-corrected pick, each on its own FRFs
+% controller on the setup (morning id, archived) vs gain-corrected pick, each on its own FRFs;
+% add the new-id EST controller here once synthesised (its etaf is in the file name)
+compare.f40.est    = {'old_sswp10hz/controller/EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq'
+                      pick.f40.est};
 
 %% a: measured FRFs
 if id_source == "gc"
@@ -114,9 +115,7 @@ if run_a
             'f_add', f_dist_list, 'redo', redo));
     end
     if compare_sweep
-        pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_1hz], 'source', "new", 'dir', dir_1hz, ...
-            'pattern', pattern_1hz, 'frf_grid', frf_grid, 'f_add', f_dist_list, 'redo', redo));
-        T_sw = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_new], 'name_new', ['GFRF_iddata_', expname_1hz], ...
+        T_sw = pipeline.a_compareID(struct('name_ref', old_id, 'name_new', ['GFRF_iddata_', expname_new], ...
             'band', [10 40], 'lab_ref', '10 Hz sweep (morning)', 'lab_new', '1 Hz sweep, fade-in'));
         disp(T_sw)
     end
