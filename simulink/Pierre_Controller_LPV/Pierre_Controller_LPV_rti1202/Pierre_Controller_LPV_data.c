@@ -5,7 +5,7 @@
  *
  * Model version              : 7.0
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Tue Dec 15 11:39:52 2026
+ * C source code generated on : Tue Dec 15 11:43:49 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -119,7 +119,7 @@ P_Pierre_Controller_LPV_T Pierre_Controller_LPV_P = {
   /* Variable: dmhat
    * Referenced by: '<S2>/Multiply'
    */
-  -1.8702585370911247,
+  1.8702585370911251,
 
   /* Expression: 0
    * Referenced by: '<S2>/Zero_command'
