@@ -108,7 +108,6 @@ if run_a
         T_id = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_gc], 'name_new', ['GFRF_iddata_', expname_new]));
         disp(T_id)
     end
-    % close all
 end
 
 results = struct();
@@ -133,20 +132,17 @@ for f_dist = f_dist_list
     %  the c and d steps need it. The names are returned in every case)
     B   = pipeline.b_lftID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'redo', redo && run_b));
     BE  = pipeline.b_lftEst(struct('lftname', B.file, 'redo', redo && run_b));
-    close all
 
     %% c: syntheses
     if run_c_robust && ismember(f_dist, synth_f_dist)
         pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
             'orderK_list', robust.orderK_list, 'peak_extra_list', robust.peak_extra_list, ...
             'eta0_list', robust.eta0_list, 'zeta_d_list', robust.zeta_d_list, 'redo', redo));
-        close all
     end
     if run_c_est && ismember(f_dist, synth_f_dist)
         pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, ...
             'orderK_list', est.orderK_list, 'peak_extra_list', est.peak_extra_list, ...
             'eta0_list', est.eta0_list, 'redo', redo));
-        close all
     end
 
     %% d: tables, chosen controllers, summary
@@ -157,7 +153,6 @@ for f_dist = f_dist_list
         file_pd = pick.(fk).est;
         T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob, 'tag', rtag));
         if isempty(file_pd) && height(T_est) > 0, file_pd = char(T_est.file(1)); end
-        close all
         fprintf('\nchosen at %g Hz:\n  robust: %s\n  est   : %s\n', f_dist, file_rob, file_pd);
 
         if ~isempty(file_rob)
