@@ -16,6 +16,9 @@ function out = a_frfID(P)
 %               "new": new Simulink sweeps (identification and control in one model), input
 %               g_block*x_command (Y(1)), output Payload_acc1 (Y(10)): same scale as the gain-corrected
 %               old id, no correction. Files missing on disk are skipped (warning)
+%   P.dir       source "new": folder of the sweeps under Data (default 'MIVIDA 151226')
+%   P.pattern   source "new": file name, <label> replaced by the operating point
+%               (default "gfrf_<label>_xssweep_id.mat")
 %   P.test      labels of operating points kept OUT of the identification (source "new"), e.g.
 %               "3.8kg_right": saved apart as GFRF_test / realmass_test / label_test to test the
 %               controllers on a point the LFT has not seen. Default: none
@@ -28,6 +31,8 @@ function out = a_frfID(P)
 
 if ~isfield(P, 'source'), P.source = "old"; end
 if ~isfield(P, 'test'),   P.test   = strings(1, 0); end
+if ~isfield(P, 'dir'),     P.dir     = 'MIVIDA 151226'; end
+if ~isfield(P, 'pattern'), P.pattern = "gfrf_<label>_xssweep_id.mat"; end
 out.file = P.outname;
 outfile  = fullfile('Data', [P.outname, '.mat']);
 
@@ -49,11 +54,11 @@ switch P.source
         % file Data/MIVIDA 151226/gfrf_<label>_xssweep_id.mat; "_right"/"_left": mass off-centre
         label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg" "7.6kg"];
         realmass = [0     2.1     3.8           5.9     7.6];
-        files    = cellstr(fullfile('Data', 'MIVIDA 151226', "gfrf_" + label + "_xssweep_id.mat"));
+        files    = cellstr(fullfile('Data', P.dir, replace(string(P.pattern), "<label>", label)));
         itmax    = repmat({[]}, 1, numel(files));
         ysign    = ones(1, numel(files));    % sign of Payload_acc1 per file (sensor mounting)
         g_block  = 0.1;                      % x_command -> Command (V) gain of the old model
-        figname  = 'frf_multimodel_new.pdf';
+        figname  = ['frf_multimodel_', P.outname, '.pdf'];
         here_f   = cellfun(@(f) exist(f, 'file') == 2, files);
         for i = find(~here_f)
             warning('a_frfID: %s not found, %g kg skipped', files{i}, realmass(i));

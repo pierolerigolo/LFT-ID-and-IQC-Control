@@ -6,23 +6,33 @@ function T = a_compareID(P)
 %   P.name_ref  reference FRFs  (Data/<name_ref>.mat, e.g. GFRF_iddata_1110gc_etfe_nat)
 %   P.name_new  new FRFs        (Data/<name_new>.mat, a_frfID with source "new")
 %   P.band      band of the ratio statistics (Hz), default [20 200]
+%   P.lab_ref, P.lab_new  legend entries (default 'gain-corrected old', 'new Simulink')
 %
+%   Bottom row: coherence of the input/output records (from the iddata d saved by a_frfID,
+%   4 s Hann windows), where both files have them: low coherence = the FRF there is noise.
 %   One column per mass present in both files: magnitude (top) and phase (bottom) of
 %   both FRFs. T: per mass, median |G_new/G_ref| (dB) and median phase difference (deg)
 %   over P.band. A phase difference near +/-180 deg means the new record has the opposite
 %   sign (check ysign in a_frfID).
 %   Output: plots/id_compare_<name_new>.pdf
 
-if ~isfield(P, 'band'), P.band = [20 200]; end
-R = load(fullfile('Data', [P.name_ref, '.mat']), 'GFRF_cell', 'realmass');
-N = load(fullfile('Data', [P.name_new, '.mat']), 'GFRF_cell', 'realmass');
+if ~isfield(P, 'band'),    P.band    = [20 200]; end
+if ~isfield(P, 'lab_ref'), P.lab_ref = 'gain-corrected old'; end
+if ~isfield(P, 'lab_new'), P.lab_new = 'new Simulink'; end
+f_ref = fullfile('Data', [P.name_ref, '.mat']);   f_new = fullfile('Data', [P.name_new, '.mat']);
+R = load(f_ref, 'GFRF_cell', 'realmass');
+N = load(f_new, 'GFRF_cell', 'realmass');
+has_d = ismember('d', who('-file', f_ref)) && ismember('d', who('-file', f_new));
+if has_d, R.d = getfield(load(f_ref, 'd'), 'd'); N.d = getfield(load(f_new, 'd'), 'd'); end %#ok<GFLD>
+has_d = has_d && iscell(R.d) && iscell(N.d);
+nrow = 2 + has_d;
 
 [m, i_ref, i_new] = intersect(R.realmass, N.realmass, 'stable');
 nm = numel(m);
 ratio_dB = zeros(nm, 1);   dphase_deg = zeros(nm, 1);
 
-figure('position', [100, 100, 330*max(nm, 1), 420]);
-tl = tiledlayout(2, max(nm, 1), 'TileSpacing', 'compact');
+figure('position', [100, 100, 330*max(nm, 1), 210*nrow]);
+tl = tiledlayout(nrow, max(nm, 1), 'TileSpacing', 'compact');
 for k = 1:nm
     Gr = R.GFRF_cell{i_ref(k)};   Gn = N.GFRF_cell{i_new(k)};
     fr = Gr.Frequency/2/pi;       fn = Gn.Frequency/2/pi;
@@ -39,12 +49,21 @@ for k = 1:nm
     semilogx(fr, 20*log10(abs(hr)), 'k', fn, 20*log10(abs(hn)), 'm'); grid on
     xlim([10 500]);   ylim([-40 30])
     title(sprintf('%g kg: %+.1f dB, %+.0f deg', m(k), ratio_dB(k), dphase_deg(k)))
-    if k == 1, ylabel('|G| (dB)'); legend('gain-corrected old', 'new Simulink', 'Location', 'southwest'); end
+    if k == 1, ylabel('|G| (dB)'); legend(P.lab_ref, P.lab_new, 'Location', 'southwest'); end
 
     nexttile(nm + k)
     semilogx(fr, rad2deg(angle(hr)), 'k.', fn, rad2deg(angle(hn)), 'm.', 'MarkerSize', 3); grid on
-    xlim([10 500]);   ylim([-180 180]);   yticks(-180:90:180);   xlabel('Frequency (Hz)')
+    xlim([10 500]);   ylim([-180 180]);   yticks(-180:90:180);
+    if ~has_d, xlabel('Frequency (Hz)'); end
     if k == 1, ylabel('phase (deg)'); end
+
+    if has_d
+        nexttile(2*nm + k)
+        [Cr, fc] = cohere(R.d{i_ref(k)});   [Cn, fcn] = cohere(N.d{i_new(k)});
+        semilogx(fc, Cr, 'k', fcn, Cn, 'm'); grid on
+        xlim([1 500]);   ylim([0 1.05]);   xlabel('Frequency (Hz)')
+        if k == 1, ylabel('coherence'); end
+    end
 end
 title(tl, sprintf('%s vs %s (ratio: median over %g-%g Hz)', ...
     strrep(P.name_new, '_', '\_'), strrep(P.name_ref, '_', '\_'), P.band))
@@ -54,4 +73,10 @@ T = table(m(:), ratio_dB, dphase_deg, 'VariableNames', {'mass_kg', 'ratio_dB', '
 if nm < numel(N.realmass) || nm < numel(R.realmass)
     fprintf('a_compareID: masses compared: %s kg\n', mat2str(m));
 end
+end
+
+function [C, f] = cohere(d)
+% input/output coherence of one record (4 s Hann windows, 50 % overlap)
+    nw = min(4/d.Ts, floor(numel(d.OutputData)/2));
+    [C, f] = mscohere(d.InputData, d.OutputData, hann(nw), [], [], 1/d.Ts);
 end

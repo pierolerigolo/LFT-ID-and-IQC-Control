@@ -60,6 +60,10 @@ expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_id
 expname_new = 'newsim_etfe_nat';             % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
 id_test     = "3.8kg_right";                 % new id: operating points kept out of the identification, to
                                              % test the controllers on (labels of a_frfID; strings(1,0) = none)
+compare_sweep = true;                        % new id with the 1 Hz sweep (fade-in) vs the 10 Hz one of the morning
+expname_1hz = 'newsim1hz_etfe_nat';          %   FRFs: Data/GFRF_iddata_<expname_1hz>.mat
+dir_1hz     = 'MIVIDA 151226 1hzsswp';       %   folder under Data
+pattern_1hz = "gfrf_<label>_1hzxssweep_id.mat";   % file name per operating point (missing ones skipped)
 
 %% Sweeps (every combination is synthesised)
 % first pass on the new id: only the settings of the gain-corrected picks
@@ -108,6 +112,13 @@ if run_a
     if id_source == "new" || compare_id
         pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_new], 'source', "new", 'test', id_test, 'frf_grid', frf_grid, ...
             'f_add', f_dist_list, 'redo', redo));
+    end
+    if compare_sweep
+        pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_1hz], 'source', "new", 'dir', dir_1hz, ...
+            'pattern', pattern_1hz, 'frf_grid', frf_grid, 'f_add', f_dist_list, 'redo', redo));
+        T_sw = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_new], 'name_new', ['GFRF_iddata_', expname_1hz], ...
+            'band', [10 40], 'lab_ref', '10 Hz sweep (morning)', 'lab_new', '1 Hz sweep, fade-in'));
+        disp(T_sw)
     end
     if compare_id
         T_id = pipeline.a_compareID(struct('name_ref', ['GFRF_iddata_', expname_gc], 'name_new', ['GFRF_iddata_', expname_new]));
