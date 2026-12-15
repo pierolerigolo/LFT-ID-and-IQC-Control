@@ -1,0 +1,15 @@
+[System]
+Version=2.2
+SystemType=SingleProcessorSystem
+DAQService=DsDAQ
+DsDAQBackground=1
+Status=Start
+File=pierre_controller_robustlti_paramvar.rta
+RTP=Master
+
+[Master]
+Type=DS1202
+State=Enabled
+ServiceID=1
+TraceFile=pierre_controller_robustlti_paramvar.trc
+ID=37C4E2ED-CBD1-472B-9D2B-08AF08872BEA

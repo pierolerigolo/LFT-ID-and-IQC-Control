@@ -1,0 +1,2854 @@
+-- ****************************************************************************
+--
+--  Trace file: Pierre_Controller_robustlti_paramvar.trc
+--
+--  RTI1202 25.2 (02-Nov-2025)
+--  Tue Dec 15 15:09:21 2026
+--
+--  Copyright 2026, dSPACE GmbH. All rights reserved.
+--
+-- ****************************************************************************
+--
+--  Used options:
+--    TRCGenerateVirtualBlocks      = 0
+--    TRCGenerateLabels             = 0
+--    TRCGenerateStates             = 0
+--    TRCGenerateDerivatives        = 0
+--    TRCGenerateParamValues        = 1
+--    TRCGenerateApplicationKeyword = 0
+--    TRCOnlyGlobals                = 0
+--    TRCIsOmitVdOn                 = 0
+--
+--  Trace file format: 3
+
+-- ******** Keywords **********************************************************
+-- _application "Pierre_Controller_robustlti_paramvar.map"
+
+_genname     "RTI"
+_genversion  "25.2"
+_gendate     "12/15/2026 03:09:24"
+_description ""
+_author      "RTI1202 25.2 (02-Nov-2025)"
+_model       "Pierre_Controller_robustlti_paramvar"
+
+-- Default data type formats
+_floating_point_type(64,IEEE)
+_integer_type(32)
+
+-- No Data Capture blocks within model: use base sample time as sampling period
+sampling_period[0]
+{
+  value:       0.001
+  alias:       "HostService"
+  increment:   0.001
+  unit:        "s"
+}
+
+
+
+
+
+
+-- Type definitions for arrays
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_3 flt(64,IEEE)[3]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_256 flt(64,IEEE)[256]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_16 flt(64,IEEE)[16]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_6 flt(64,IEEE)[6]
+
+
+-- ******** Simulation control variables **************************************
+
+finalTime
+{
+ type:  flt(64,IEEE)*
+ alias: "finalTime"
+ desc:  "Simulation stop time. When reached, simState switches to STOP."
+ flags:  READONLY
+ unit:  "s"
+}
+
+currentTime
+{
+ type:  flt(64,IEEE)*
+ alias: "currentTime"
+ desc:  "Current simulation time. Increments with execution of Timer Task 1."
+ flags: READONLY
+ unit:  "s"
+}
+
+modelStepSize
+{
+ type:  flt(64,IEEE)
+ alias: "modelStepSize"
+ desc:  "Fixed step size of the model, sample time of Timer Task 1."
+ flags: READONLY
+ unit:  "s"
+}
+
+simState
+{
+ type:  int(32)
+ alias: "simState"
+ desc:  "Simulation state: STOP=0 RUN=2"
+ value: 2
+ unit:  "-"
+}
+
+p_msg_last_error_no
+{
+ type:  uint(32)*
+ alias: "errorNumber"
+ desc:  "Error number of last error message (zero if no error)."
+ unit:  "-"
+ flags: READONLY
+}
+
+p_dsts_sum_of_reset_time
+{
+ type:  flt(64,IEEE)*
+ alias: "sumOfResetTime"
+ desc:  "Internal variable for summing up reset time."
+ unit:  "s"
+ flags: READONLY|HIDDEN
+}
+
+
+-- ******** Task Information variables ****************************************
+group "Task Info"
+{
+ 
+}
+  group "Timer Task 1"
+  {
+   
+  }
+
+  pRti_TIMERA_STime
+  {
+   type:  flt(64,IEEE)*
+   alias: "sampleTime"
+   flags: READONLY
+  }
+  pRti_TIMERA_TTime
+  {
+   type:  flt(64,IEEE)*
+   alias: "turnaroundTime"
+   flags: READONLY
+  }
+  pRti_TIMERA_TState
+  {
+   type:  int(32)*
+   alias: "state"
+   flags: READONLY
+  }
+  pRti_TIMERA_OType
+  {
+   type:  int(32)*
+   alias: "overrunCheckType"
+   flags: READONLY
+  }
+  pRti_TIMERA_OMax
+  {
+   type:  int(32)*
+   alias: "overrunQueueMax"
+   flags: READONLY
+  }
+  pRti_TIMERA_ORpt
+  {
+   type:  int(32)*
+   alias: "overrunQueueCount"
+   flags: READONLY
+  }
+  pRti_TIMERA_OCnt
+  {
+   type:  int(32)*
+   alias: "overrunCount"
+   flags: READONLY
+  }
+  pRti_TIMERA_TCnt
+  {
+   type:  flt(64,IEEE)*
+   alias: "taskCallCount"
+   flags: READONLY
+  }
+  pRti_TIMERA_Prio
+  {
+   type:  int(32)*
+   alias: "priority"
+   flags: READONLY
+  }
+  endgroup
+
+
+endgroup
+
+
+-- ******** Model variables ***************************************************
+
+group "Model Root"
+	group "F_shaker" -- block-group
+	{
+	 block: "Outport"
+	}
+		p_3_Pierre_Controller_robustlti_paramvar_real_T_0[0]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "In1"
+		 flags:   READONLY
+		}
+
+
+
+	endgroup -- block-group "F_shaker"
+
+	group "Id on or dist" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		p_1_Pierre_Controller_robustlti_paramvar_real_T_0[622]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Value"
+		 value:   0.0
+		 flags:   PARAM
+		}
+
+
+	endgroup -- block-group "Id on or dist"
+
+	group "OFF_TMS" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		p_1_Pierre_Controller_robustlti_paramvar_real_T_0[620]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Value"
+		 value:   0.0
+		 flags:   PARAM
+		}
+
+
+	endgroup -- block-group "OFF_TMS"
+
+	group "Reference_x" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		p_1_Pierre_Controller_robustlti_paramvar_real_T_0[28]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Value"
+		 value:   0.0
+		 flags:   PARAM
+		}
+
+
+	endgroup -- block-group "Reference_x"
+
+	group "Reference_y" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		p_1_Pierre_Controller_robustlti_paramvar_real_T_0[31]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Value"
+		 value:   0.0
+		 flags:   PARAM
+		}
+
+
+	endgroup -- block-group "Reference_y"
+
+	group "Reference_z" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		p_1_Pierre_Controller_robustlti_paramvar_real_T_0[34]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Value"
+		 value:   0.0
+		 flags:   PARAM
+		}
+
+
+	endgroup -- block-group "Reference_z"
+
+	group "Switch Excitation_TMS" -- block-group
+	{
+	 block: "Constant"
+	}
+		-- Skipping output Out1
+		trcref0_Switch_excit
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "Switch_excit"
+		 alias:    "Switch_excit"
+		}
+		trcref0_Value
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "Switch_excit"
+		 alias:    "Value"
+		 flags:    DEPRECATED|HIDDEN
+		}
+
+
+	endgroup -- block-group "Switch Excitation_TMS"
+
+	group "PRBS_TMS" -- block-group
+	{
+	 block: "FromWorkspace"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[40]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+	endgroup -- block-group "PRBS_TMS"
+
+	group "Multiport\nSwitch2" -- block-group
+	{
+	 block: "MultiPortSwitch"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[41]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+	endgroup -- block-group "Multiport\nSwitch2"
+
+	group "Saturation" -- block-group
+	{
+	 block: "Saturate"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[47]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+		trcref0_V_sat
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "V_sat"
+		}
+		-- Skipping parameter "V_sat"
+		trcref0_UpperLimit
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "UpperLimit"
+		 flags:    DEPRECATED|HIDDEN
+		}
+		-- Skipping parameter "LowerLimit"
+
+
+	endgroup -- block-group "Saturation"
+
+	group "Saturation1" -- block-group
+	{
+	 block: "Saturate"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[36]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+		trcref0_V_sat
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "V_sat"
+		}
+		-- Skipping parameter "V_sat"
+		trcref0_UpperLimit
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "UpperLimit"
+		 flags:    DEPRECATED|HIDDEN
+		}
+		-- Skipping parameter "LowerLimit"
+
+
+	endgroup -- block-group "Saturation1"
+
+	group "Saturation2" -- block-group
+	{
+	 block: "Saturate"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[49]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+		trcref0_V_sat
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "V_sat"
+		}
+		-- Skipping parameter "V_sat"
+		trcref0_UpperLimit
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat"
+		 alias:    "UpperLimit"
+		 flags:    DEPRECATED|HIDDEN
+		}
+		-- Skipping parameter "LowerLimit"
+
+
+	endgroup -- block-group "Saturation2"
+
+	group "Saturation_TMS" -- block-group
+	{
+	 block: "Saturate"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[42]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+		trcref0_V_sat_TMS
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat_TMS"
+		 alias:    "V_sat_TMS"
+		}
+		-- Skipping parameter "V_sat_TMS"
+		trcref0_UpperLimit
+		{
+		 refgroup: "/Tunable Parameters"
+		 refvar:   "V_sat_TMS"
+		 alias:    "UpperLimit"
+		 flags:    DEPRECATED|HIDDEN
+		}
+		-- Skipping parameter "LowerLimit"
+
+
+	endgroup -- block-group "Saturation_TMS"
+
+	group "Sum" -- block-group
+	{
+	 block: "Sum"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[5]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+	endgroup -- block-group "Sum"
+
+	group "Sum1" -- block-group
+	{
+	 block: "Sum"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[9]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+	endgroup -- block-group "Sum1"
+
+	group "Sum2" -- block-group
+	{
+	 block: "Sum"
+	}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[13]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Out1"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+	endgroup -- block-group "Sum2"
+
+  
+  
+	group "Clock" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[1]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Timestamp"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "Clock" -- block-group
+		{
+		 block: "Clock"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[1]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Clock"
+
+
+
+	endgroup -- subsystem-group "Clock"
+  
+  
+	group "Controller" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[46]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "x_command"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[35]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "y_command"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[48]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "z_command"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "Switch_Controller" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[27]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Value"
+			 value:   2.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Switch_Controller"
+
+		group "Switch_Controller_Type" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[26]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Value"
+			 value:   2.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Switch_Controller_Type"
+
+		group "Zero_command" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[24]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Value"
+			 value:   0.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Zero_command"
+
+		group "Controller K param var" -- block-group
+		{
+		 block: "DiscreteStateSpace"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[17]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[37]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_256*
+			 alias:   "A"
+			 value:   [-0.048305596817682206, 0.0926826465621677, 0.040429791783256806, 1.530052220884289, -1.6025982810981509, 5.5165803816639825, 44.206955484677259, 42.125863653693806, 2.648407478717389, -1.5150266873533071, -0.57786106656606173, -392.18848918716662, -461.89101577091759, 34.401490732130362, -316.91049025501314, 14191.90367611377, -1.5513856218403588, 0.13488046709880874, -0.984467960413742, -3.2610080757793822, 3.41562586267208, -11.757515808771112, -94.2185089328755, -89.783067335102217, -5.644564321510873, 3.2289840797885092, 1.2315982284979317, 835.87332053798343, 984.4306697508564, -73.320072063612756, 675.43293876827579, -30247.276443769239, -0.041735749379226091, 0.89298560568036311, 0.3300973446191045, -0.087728424099295182, 0.091887989014992233, -0.31630352003330414, -2.5346890033969318, -2.4153656860316057, -0.15185142788550413, 0.086866906851759226, 0.0331327519585446, 22.486865243324154, 26.48339080595996, -1.9724742249987328, 18.170659478889839, -813.71951066800921, -0.722545113888121, -0.092000302168306056, -0.040132141221996515, -1.9491598686811555, 2.2317611348897266, -5.4759664389645213, -43.881496843135473, -41.815726341404613, -2.6289094813814, 1.5038728197738838, 0.57360676143098732, 389.30113511539787, 458.49050060571324, -34.1482214825759, 314.577344791411, -14087.420622696513, 0.97088382631644443, 0.12362080052106565, 0.05392555575971554, 1.3998335485273361, -2.5679295941434943, 7.3580557765220993, 58.96356468359307, 56.187788983969909, 3.5324655128985634, -2.0207538179843629, -0.770755371027714, -523.10391197067452, -616.07365824183353, 45.884963163750996, -422.6975593815219, 18929.266248156466, 0.079549808390249374, 0.010128926580032211, 0.0044184149655665363, 0.16721346642337254, -0.17514174366655566, 0.40188671418973149, 4.0899830191506581, 4.6037720748782283, 0.28943417026771467, -0.16557138420403272, -0.0631521922799299, -42.860757216789793, -50.478275710243693, 3.7596053500229343, -34.633916998496183, 1550.9780492708126, 0.15459779248102082, 0.019684644390259191, 0.0085867862382609916, 0.32496411123123825, -0.34037199447792954, 1.9128767408067309, 9.1880100159986018, 8.9470108635633352, 0.56248889466149021, -0.3217728743028353, -0.12273052210155713, -83.295969957268568, -98.099921935305915, 7.3064498768123212, -67.307856816845657, 3014.1842885089559, -0.16525277101821911, -0.021041322646297947, -0.0091785930267273448, -0.34736084520112104, 0.36383064959598982, -1.2524043283223616, -10.036105442238449, -9.812186480194093, -1.2577190174296642, 0.3439496661866539, 0.13118918802339924, 89.036781374344713, 104.86103117203604, -7.8100150660119514, 71.946757271108936, -3221.923793619716, 0.33668483536963167, 0.042869443020396206, 0.018700400986243312, 0.70771054705946, -0.74126601089277211, 2.5516397849143466, 20.447490760683106, 20.141365312041135, 0.97645281189062549, -0.70076063488657492, -0.26728393054942556, -181.40291321080559, -213.64312864051382, 15.912069858390895, -146.58381809846645, 6564.3249147619854, -0.013524137025148777, -0.0017220027773544937, -0.00075116773550411482, -0.028427696786721517, 0.0297755706531697, -0.10249563527896095, -0.82134577449663437, -0.78268000430329476, -0.04920624521504964, 1.0059210767140792, 0.010736404261873778, 7.2866895009711836, 8.5817317641993487, -0.63916455542870765, 5.8880574156443108, -263.67932350554173, -0.03614921836610771, -0.0046028115738458181, -0.0020078269282408552, -0.075985552118981836, 0.07958833924230066, -0.27396477086724375, -2.1954086756993703, -2.0920573589082423, -0.13152538309449019, 0.075239353103255385, 0.87523762526273841, 19.476890055669486, 22.938461428372896, -1.7084490524684193, 15.738429215446706, -704.79923608467925, -0.13503547036597369, -0.017193810930721407, -0.0075002411095746492, -0.28384416690528091, 0.29730238469850323, -1.0233958953992128, -8.2009530653241711, -7.814884035158987, -0.4913133056254711, 0.28105673913700252, 0.10720058491313761, 72.823101150591938, 85.396759527928268, -6.3819145149946817, 58.790930702999312, -2632.77881680298, -0.040322330035803933, -0.0051341659864833442, -0.0022396130183331376, -0.084757420740443734, 0.088776118184021355, -0.30559161189082878, -2.4488494409055983, -2.3335671168707872, -0.14670884032706721, 0.0839250795628341, 0.032010680995028136, 22.015231459635931, 25.653649782759469, -1.9056745804378383, 17.555293468402347, -786.16215483745475, -0.65557753637140448, -0.083473447237596, -0.036412577935859607, -1.3780220793013713, 1.4433597660655868, -4.9684379816658977, -39.814432399810975, -37.940123501718929, -2.3852545232411662, 1.3644895235648036, 0.52044322254337894, 353.21957641119923, 415.99627076479914, -30.392935688462611, 285.42140377485651, -12781.757606743857, 1.3354899247554282, 0.17004540513611752, 0.074176780426110756, 2.8071959469259515, -2.9402966368358046, 10.121302970527507, 81.106765225830159, 77.288573615519581, 4.8590490171420653, -2.77962851082616, -1.060205149738634, -719.550563209494, -847.43420498697412, 63.116620487393412, -581.08274747144026, 26037.970426738135, 0.026447721497745883, 0.003367538334544163, 0.0014689791318856235, 0.055593033850476328, -0.058228927923985194, 0.20043985147086871, 1.6062188853043222, 1.5306043363192241, 0.0962274389099594, -0.055047094971523186, -0.020996047975351376, -14.249806416769484, -16.782383322931985, 1.2499463826619319, -11.514649873934193, 516.05497939403108]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[293]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_16*
+			 alias:   "B"
+			 value:   [-0.43874764611300626, 0.93510508835888384, 0.025156422143895213, 0.4355175161183476, -0.58520486036016184, -0.0479490267000496, -0.093184557316291439, 0.099606896486013424, -0.20293839152249987, 0.0081517381428849889, 0.021789113911113826, 0.081393274290092008, 0.024304476888368707, 0.39515248913255957, -0.80497292646646079, -0.015941490368270111]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[309]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_16*
+			 alias:   "C"
+			 value:   [-0.15010826212610218, 0.033866995761489015, 0.0626222941766648, -2.9666916644473993, -1.3655182369223777, 4.4666334382688886, -33.019837218870542, -45.603890564745264, 6.8973280141756454, 8.50740991152622, 79.521039810752839, 592.84520711396544, 251.57915890994423, -123.36835909864325, 612.414854936472, -30695.773292106565]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[325]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "D"
+			 value:   -0.34277587128110765
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[326]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "InitialCondition"
+			 value:   0.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Controller K param var"
+
+		group "Controller K robust" -- block-group
+		{
+		 block: "DiscreteStateSpace"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[23]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[328]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_256*
+			 alias:   "A"
+			 value:   [-0.048305596817682206, 0.0926826465621677, 0.040429791783256806, 1.530052220884289, -1.6025982810981509, 5.5165803816639825, 44.206955484677259, 42.125863653693806, 2.648407478717389, -1.5150266873533071, -0.57786106656606173, -392.18848918716662, -461.89101577091759, 34.401490732130362, -316.91049025501314, 14191.90367611377, -1.5513856218403588, 0.13488046709880874, -0.984467960413742, -3.2610080757793822, 3.41562586267208, -11.757515808771112, -94.2185089328755, -89.783067335102217, -5.644564321510873, 3.2289840797885092, 1.2315982284979317, 835.87332053798343, 984.4306697508564, -73.320072063612756, 675.43293876827579, -30247.276443769239, -0.041735749379226091, 0.89298560568036311, 0.3300973446191045, -0.087728424099295182, 0.091887989014992233, -0.31630352003330414, -2.5346890033969318, -2.4153656860316057, -0.15185142788550413, 0.086866906851759226, 0.0331327519585446, 22.486865243324154, 26.48339080595996, -1.9724742249987328, 18.170659478889839, -813.71951066800921, -0.722545113888121, -0.092000302168306056, -0.040132141221996515, -1.9491598686811555, 2.2317611348897266, -5.4759664389645213, -43.881496843135473, -41.815726341404613, -2.6289094813814, 1.5038728197738838, 0.57360676143098732, 389.30113511539787, 458.49050060571324, -34.1482214825759, 314.577344791411, -14087.420622696513, 0.97088382631644443, 0.12362080052106565, 0.05392555575971554, 1.3998335485273361, -2.5679295941434943, 7.3580557765220993, 58.96356468359307, 56.187788983969909, 3.5324655128985634, -2.0207538179843629, -0.770755371027714, -523.10391197067452, -616.07365824183353, 45.884963163750996, -422.6975593815219, 18929.266248156466, 0.079549808390249374, 0.010128926580032211, 0.0044184149655665363, 0.16721346642337254, -0.17514174366655566, 0.40188671418973149, 4.0899830191506581, 4.6037720748782283, 0.28943417026771467, -0.16557138420403272, -0.0631521922799299, -42.860757216789793, -50.478275710243693, 3.7596053500229343, -34.633916998496183, 1550.9780492708126, 0.15459779248102082, 0.019684644390259191, 0.0085867862382609916, 0.32496411123123825, -0.34037199447792954, 1.9128767408067309, 9.1880100159986018, 8.9470108635633352, 0.56248889466149021, -0.3217728743028353, -0.12273052210155713, -83.295969957268568, -98.099921935305915, 7.3064498768123212, -67.307856816845657, 3014.1842885089559, -0.16525277101821911, -0.021041322646297947, -0.0091785930267273448, -0.34736084520112104, 0.36383064959598982, -1.2524043283223616, -10.036105442238449, -9.812186480194093, -1.2577190174296642, 0.3439496661866539, 0.13118918802339924, 89.036781374344713, 104.86103117203604, -7.8100150660119514, 71.946757271108936, -3221.923793619716, 0.33668483536963167, 0.042869443020396206, 0.018700400986243312, 0.70771054705946, -0.74126601089277211, 2.5516397849143466, 20.447490760683106, 20.141365312041135, 0.97645281189062549, -0.70076063488657492, -0.26728393054942556, -181.40291321080559, -213.64312864051382, 15.912069858390895, -146.58381809846645, 6564.3249147619854, -0.013524137025148777, -0.0017220027773544937, -0.00075116773550411482, -0.028427696786721517, 0.0297755706531697, -0.10249563527896095, -0.82134577449663437, -0.78268000430329476, -0.04920624521504964, 1.0059210767140792, 0.010736404261873778, 7.2866895009711836, 8.5817317641993487, -0.63916455542870765, 5.8880574156443108, -263.67932350554173, -0.03614921836610771, -0.0046028115738458181, -0.0020078269282408552, -0.075985552118981836, 0.07958833924230066, -0.27396477086724375, -2.1954086756993703, -2.0920573589082423, -0.13152538309449019, 0.075239353103255385, 0.87523762526273841, 19.476890055669486, 22.938461428372896, -1.7084490524684193, 15.738429215446706, -704.79923608467925, -0.13503547036597369, -0.017193810930721407, -0.0075002411095746492, -0.28384416690528091, 0.29730238469850323, -1.0233958953992128, -8.2009530653241711, -7.814884035158987, -0.4913133056254711, 0.28105673913700252, 0.10720058491313761, 72.823101150591938, 85.396759527928268, -6.3819145149946817, 58.790930702999312, -2632.77881680298, -0.040322330035803933, -0.0051341659864833442, -0.0022396130183331376, -0.084757420740443734, 0.088776118184021355, -0.30559161189082878, -2.4488494409055983, -2.3335671168707872, -0.14670884032706721, 0.0839250795628341, 0.032010680995028136, 22.015231459635931, 25.653649782759469, -1.9056745804378383, 17.555293468402347, -786.16215483745475, -0.65557753637140448, -0.083473447237596, -0.036412577935859607, -1.3780220793013713, 1.4433597660655868, -4.9684379816658977, -39.814432399810975, -37.940123501718929, -2.3852545232411662, 1.3644895235648036, 0.52044322254337894, 353.21957641119923, 415.99627076479914, -30.392935688462611, 285.42140377485651, -12781.757606743857, 1.3354899247554282, 0.17004540513611752, 0.074176780426110756, 2.8071959469259515, -2.9402966368358046, 10.121302970527507, 81.106765225830159, 77.288573615519581, 4.8590490171420653, -2.77962851082616, -1.060205149738634, -719.550563209494, -847.43420498697412, 63.116620487393412, -581.08274747144026, 26037.970426738135, 0.026447721497745883, 0.003367538334544163, 0.0014689791318856235, 0.055593033850476328, -0.058228927923985194, 0.20043985147086871, 1.6062188853043222, 1.5306043363192241, 0.0962274389099594, -0.055047094971523186, -0.020996047975351376, -14.249806416769484, -16.782383322931985, 1.2499463826619319, -11.514649873934193, 516.05497939403108]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[584]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_16*
+			 alias:   "B"
+			 value:   [-0.43874764611300626, 0.93510508835888384, 0.025156422143895213, 0.4355175161183476, -0.58520486036016184, -0.0479490267000496, -0.093184557316291439, 0.099606896486013424, -0.20293839152249987, 0.0081517381428849889, 0.021789113911113826, 0.081393274290092008, 0.024304476888368707, 0.39515248913255957, -0.80497292646646079, -0.015941490368270111]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[600]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_16*
+			 alias:   "C"
+			 value:   [-0.15010826212610218, 0.033866995761489015, 0.0626222941766648, -2.9666916644473993, -1.3655182369223777, 4.4666334382688886, -33.019837218870542, -45.603890564745264, 6.8973280141756454, 8.50740991152622, 79.521039810752839, 592.84520711396544, 251.57915890994423, -123.36835909864325, 612.414854936472, -30695.773292106565]
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[616]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "D"
+			 value:   -0.34277587128110765
+			 flags:   PARAM
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[617]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "InitialCondition"
+			 value:   0.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Controller K robust"
+
+		group "Gain" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[50]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[624]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   1.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Gain"
+
+		group "Gain1" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[51]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[625]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   1.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Gain1"
+
+		group "Gain2" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[52]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[626]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   1.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Gain2"
+
+		group "Gain3" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[45]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Px
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Px"
+			 alias:    "Px"
+			}
+			trcref0_Gain
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Px"
+			 alias:    "Gain"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Gain3"
+
+		group "Gain4" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[35]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Py
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Py"
+			 alias:    "Py"
+			}
+			trcref0_Gain
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Py"
+			 alias:    "Gain"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Gain4"
+
+		group "Gain5" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[48]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Pz
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Pz"
+			 alias:    "Pz"
+			}
+			trcref0_Gain
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Pz"
+			 alias:    "Gain"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Gain5"
+
+		group "Gain6" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[44]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[623]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.33333333333333331
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Gain6"
+
+		group "Multiply" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[95]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_dmhat
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "dmhat"
+			 alias:    "dmhat"
+			}
+			trcref0_Gain
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "dmhat"
+			 alias:    "Gain"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Multiply"
+
+		group "Stability Gain" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[32]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[619]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   1.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "Stability Gain"
+
+		group "dSpace Conversion" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[29]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[618]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.1
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "dSpace Conversion"
+
+		group "Multiport\nSwitch1" -- block-group
+		{
+		 block: "MultiPortSwitch"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[26]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Multiport\nSwitch1"
+
+		group "Multiport\nSwitch2" -- block-group
+		{
+		 block: "MultiPortSwitch"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[14]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Multiport\nSwitch2"
+
+		group "Add" -- block-group
+		{
+		 block: "Sum"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[46]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Add"
+
+		group "Sum" -- block-group
+		{
+		 block: "Sum"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[98]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Sum"
+
+		group "Nominal 2nd Order Model" -- block-group
+		{
+		 block: "DiscreteTransferFcn"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[20]
+			{
+			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[327]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "InitialStates"
+			 value:   0.0
+			 flags:   PARAM
+			}
+			trcref0_Gnomnum
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Gnomnum"
+			 alias:    "Gnomnum"
+			}
+			trcref1_Gnomden
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Gnomden"
+			 alias:    "Gnomden"
+			}
+			trcref0_Numerator
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Gnomnum"
+			 alias:    "Numerator"
+			 flags:    DEPRECATED|HIDDEN
+			}
+			trcref1_Denominator
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Gnomden"
+			 alias:    "Denominator"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Nominal 2nd Order Model"
+
+
+
+	endgroup -- subsystem-group "Controller"
+  
+  
+	group "Current monitoring" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA1_current"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA2_current"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA3_current"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA4_current"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA5_current"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "PMA6_current"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "GainADC_Ch1" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[54]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[627]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch1"
+
+		group "GainADC_Ch2" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[57]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[629]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch2"
+
+		group "GainADC_Ch3" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[60]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[631]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch3"
+
+		group "GainADC_Ch4" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[63]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[633]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch4"
+
+		group "GainADC_Ch5" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[66]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[635]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch5"
+
+		group "GainADC_Ch6" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[69]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[637]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch6"
+
+  
+  
+		group "PMA1_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[53]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA1_monitoring"
+  
+  
+		group "PMA2_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[56]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA2_monitoring"
+  
+  
+		group "PMA3_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[59]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA3_monitoring"
+  
+  
+		group "PMA4_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[62]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA4_monitoring"
+  
+  
+		group "PMA5_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[65]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA5_monitoring"
+  
+  
+		group "PMA6_monitoring" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[68]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "PMA6_monitoring"
+  
+  
+		group "Subsystem" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA1_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[628]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem"
+  
+  
+		group "Subsystem1" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA2_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[630]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem1"
+  
+  
+		group "Subsystem2" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA3_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[632]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem2"
+  
+  
+		group "Subsystem3" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA4_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[634]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem3"
+  
+  
+		group "Subsystem4" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA5_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[636]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem4"
+  
+  
+		group "Subsystem5" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "PMA6_monitoring (A)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "V2A_PMA_monitoring" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[638]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   0.2
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "V2A_PMA_monitoring"
+
+
+
+		endgroup -- subsystem-group "Subsystem5"
+
+
+	endgroup -- subsystem-group "Current monitoring"
+  
+  
+	group "Force_measure" -- subsystem-group
+
+		p_3_Pierre_Controller_robustlti_paramvar_real_T_0[0]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Excitation [N]"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "GainADC_Ch1" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_3_Pierre_Controller_robustlti_paramvar_real_T_0[0]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[25]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   50.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch1"
+
+
+
+	endgroup -- subsystem-group "Force_measure"
+  
+  
+	group "IMU" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Acc_X (m/s^2)"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Acc_Y (m/s^2)"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Acc_Z (m/s^2)"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Gyro_X (rad/s)"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Gyro_Y (rad/s)"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Gyro_Z (rad/s)"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "GainADC_ACCE_X" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[72]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[639]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_ACCE_X"
+
+		group "GainADC_ACCE_Y" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[76]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[641]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_ACCE_Y"
+
+		group "GainADC_ACCE_Z" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[80]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[643]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_ACCE_Z"
+
+		group "GainADC_GIRO_X" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[84]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[645]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_GIRO_X"
+
+		group "GainADC_GIRO_Y" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[87]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[646]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_GIRO_Y"
+
+		group "GainADC_GIRO_Z" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[90]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[647]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   10.0
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_GIRO_Z"
+
+		group "V2g_Wilcoxon" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[73]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_AX
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_AX"
+			 alias:    "Sen_AX"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon"
+
+		group "V2g_Wilcoxon1" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[77]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_AY
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_AY"
+			 alias:    "Sen_AY"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon1"
+
+		group "V2g_Wilcoxon2" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[81]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_AZ
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_AZ"
+			 alias:    "Sen_AZ"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon2"
+
+		group "V2g_Wilcoxon3" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_GX
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_GX"
+			 alias:    "Sen_GX"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon3"
+
+		group "V2g_Wilcoxon4" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_GY
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_GY"
+			 alias:    "Sen_GY"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon4"
+
+		group "V2g_Wilcoxon5" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			trcref0_Sen_GZ
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sen_GZ"
+			 alias:    "Sen_GZ"
+			}
+			-- Skipping parameter "Gain"
+
+
+		endgroup -- block-group "V2g_Wilcoxon5"
+
+  
+  
+		group "ACCE_X" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[71]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "ACCE_X"
+  
+  
+		group "ACCE_Y" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[75]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "ACCE_Y"
+  
+  
+		group "ACCE_Z" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[79]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "ACCE_Z"
+  
+  
+		group "GIRO_X" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[83]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "GIRO_X"
+  
+  
+		group "GIRO_Y" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[86]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "GIRO_Y"
+  
+  
+		group "GIRO_Z" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[89]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "GIRO_Z"
+  
+  
+		group "Subsystem1" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gyro_X (rad/s)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+
+
+		endgroup -- subsystem-group "Subsystem1"
+  
+  
+		group "Subsystem12" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Acc_X (m/s^2)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[640]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem12"
+  
+  
+		group "Subsystem13" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Acc_Y (m/s^2)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[642]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem13"
+  
+  
+		group "Subsystem14" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Acc_Z (m/s^2)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[644]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem14"
+  
+  
+		group "Subsystem2" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gyro_Y (rad/s)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+
+
+		endgroup -- subsystem-group "Subsystem2"
+  
+  
+		group "Subsystem3" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gyro_Z (rad/s)"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+
+
+		endgroup -- subsystem-group "Subsystem3"
+
+
+	endgroup -- subsystem-group "IMU"
+  
+  
+	group "Micromega PMA1" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA1"
+  
+  
+	group "Micromega PMA2" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA2"
+  
+  
+	group "Micromega PMA3" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA3"
+  
+  
+	group "Micromega PMA4" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA4"
+  
+  
+	group "Micromega PMA5" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA5"
+  
+  
+	group "Micromega PMA6" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Micromega PMA6"
+  
+  
+	group "PCB208C01" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[0]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "ADC"
+		 flags:   OUTPUT|READONLY
+		}
+
+	endgroup -- subsystem-group "PCB208C01"
+  
+  
+	group "Payload Accelerometers" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[4]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Payload_acc1"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[8]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Payload_acc2"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[12]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Payload_acc3"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "GainADC_Ch14" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[3]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[29]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.5
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch14"
+
+		group "GainADC_Ch15" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[7]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[32]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.5
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch15"
+
+		group "GainADC_Ch16" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[11]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[35]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.5
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainADC_Ch16"
+
+  
+  
+		group "Accelerometer_Wilcoxon#4546" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[2]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "Accelerometer_Wilcoxon#4546"
+  
+  
+		group "Accelerometer_Wilcoxon#4786" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[6]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "Accelerometer_Wilcoxon#4786"
+  
+  
+		group "Accelerometer_Wilcoxon#4787" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[10]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "ADC"
+			 flags:   OUTPUT|READONLY
+			}
+
+		endgroup -- subsystem-group "Accelerometer_Wilcoxon#4787"
+  
+  
+		group "DocBlock" -- subsystem-group
+
+
+
+  
+  
+			group "EmptySubsystem" -- subsystem-group
+
+
+
+
+
+			endgroup -- subsystem-group "EmptySubsystem"
+
+
+		endgroup -- subsystem-group "DocBlock"
+  
+  
+		group "Subsystem12" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[4]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "g2ms^2_Wilcoxon1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[4]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[30]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem12"
+  
+  
+		group "Subsystem13" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[8]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "g2ms^2_Wilcoxon2"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[8]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[33]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem13"
+  
+  
+		group "Subsystem14" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[12]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "g2ms^2_Wilcoxon3"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+			group "g2ms^2_Wilcoxon" -- block-group
+			{
+			 block: "Gain"
+			}
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[12]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Out1"
+				 flags:   OUTPUT|READONLY
+				}
+				p_1_Pierre_Controller_robustlti_paramvar_real_T_0[36]
+				{
+				 type:    flt(64,IEEE)*
+				 alias:   "Gain"
+				 value:   9.80655
+				 flags:   PARAM
+				}
+
+
+			endgroup -- block-group "g2ms^2_Wilcoxon"
+
+
+
+		endgroup -- subsystem-group "Subsystem14"
+
+
+	endgroup -- subsystem-group "Payload Accelerometers"
+  
+  
+	group "RTI Data" -- subsystem-group
+
+
+	endgroup -- subsystem-group "RTI Data"
+  
+  
+	group "Shaker TMS_2007E" -- subsystem-group
+
+
+	endgroup -- subsystem-group "Shaker TMS_2007E"
+  
+  
+	group "SineSweep_TMS" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[39]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Signal"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "Amplitude (Sweep)" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			trcref0_Sweep_amp
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sweep_amp"
+			 alias:    "Sweep_amp"
+			}
+			trcref0_Value
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "Sweep_amp"
+			 alias:    "Value"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Amplitude (Sweep)"
+
+		group "SineSweep" -- block-group
+		{
+		 block: "FromWorkspace"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[38]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "SineSweep"
+
+		group "Product" -- block-group
+		{
+		 block: "Product"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[39]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Product"
+
+
+
+	endgroup -- subsystem-group "SineSweep_TMS"
+  
+  
+	group "Sinus_TMS" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[92]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Signal"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "Clock" -- block-group
+		{
+		 block: "Clock"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[37]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+		endgroup -- block-group "Clock"
+
+		group "Amplitude (Sinus)" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			trcref0_TMS_amp
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_amp"
+			 alias:    "TMS_amp"
+			}
+			trcref0_Value
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_amp"
+			 alias:    "Value"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Amplitude (Sinus)"
+
+		group "Frequency 1" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			trcref0_TMS_freq1
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq1"
+			 alias:    "TMS_freq1"
+			}
+			trcref0_Value
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq1"
+			 alias:    "Value"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Frequency 1"
+
+		group "Frequency 2" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			trcref0_TMS_freq2
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq2"
+			 alias:    "TMS_freq2"
+			}
+			trcref0_Value
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq2"
+			 alias:    "Value"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Frequency 2"
+
+		group "Frequency 3" -- block-group
+		{
+		 block: "Constant"
+		}
+			-- Skipping output Out1
+			trcref0_TMS_freq3
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq3"
+			 alias:    "TMS_freq3"
+			}
+			trcref0_Value
+			{
+			 refgroup: "/Tunable Parameters"
+			 refvar:   "TMS_freq3"
+			 alias:    "Value"
+			 flags:    DEPRECATED|HIDDEN
+			}
+
+
+		endgroup -- block-group "Frequency 3"
+
+  
+  
+		group "MATLAB Function" -- subsystem-group
+
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[92]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "signal"
+			 flags:   OUTPUT|READONLY
+			}
+
+
+
+
+		endgroup -- subsystem-group "MATLAB Function"
+
+
+	endgroup -- subsystem-group "Sinus_TMS"
+  
+  
+	group "TMS_Command" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "Command (V)"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+		group "GainDAC_Ch1" -- block-group
+		{
+		 block: "Gain"
+		}
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Out1"
+			 flags:   OUTPUT|READONLY
+			}
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[621]
+			{
+			 type:    flt(64,IEEE)*
+			 alias:   "Gain"
+			 value:   0.1
+			 flags:   PARAM
+			}
+
+
+		endgroup -- block-group "GainDAC_Ch1"
+
+
+
+	endgroup -- subsystem-group "TMS_Command"
+  
+  
+	group "MATLAB Function" -- subsystem-group
+
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[93]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "u_exc_cmd"
+		 flags:   OUTPUT|READONLY
+		}
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[94]
+		{
+		 type:    flt(64,IEEE)*
+		 alias:   "u_exc_dist"
+		 flags:   OUTPUT|READONLY
+		}
+
+
+
+
+	endgroup -- subsystem-group "MATLAB Function"
+
+
+
+endgroup -- "Model Root"
+-- ******** Tunable Parameters ************************************************
+
+group "Tunable Parameters"
+
+
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[0]
+	{
+	 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+	 alias:   "Gnomden"
+	 value:   [1.0, -1.9178183463683045, 0.97482386586606362]
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[3]
+	{
+	 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
+	 alias:   "Gnomnum"
+	 value:   [0.22960985845591469, -0.45921971691182939, 0.22960985845591469]
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[6]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Px"
+	 value:   1.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[7]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Py"
+	 value:   1.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[8]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Pz"
+	 value:   1.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[9]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_AX"
+	 value:   0.5424
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[10]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_AY"
+	 value:   0.53845
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[11]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_AZ"
+	 value:   0.54161
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[12]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_GX"
+	 value:   0.18811
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[13]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_GY"
+	 value:   0.18991
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[14]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sen_GZ"
+	 value:   0.18764
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[15]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Sweep_amp"
+	 value:   0.5
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[16]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "Switch_excit"
+	 value:   4.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[17]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "TMS_amp"
+	 value:   2.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[18]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "TMS_freq1"
+	 value:   40.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[19]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "TMS_freq2"
+	 value:   0.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[20]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "TMS_freq3"
+	 value:   0.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[21]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "V_sat"
+	 value:   0.2
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[22]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "V_sat_TMS"
+	 value:   5.0
+	 flags:   PARAM
+	}
+	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[23]
+	{
+	 type:    flt(64,IEEE)*
+	 alias:   "dmhat"
+	 value:   1.8702585370911251
+	 flags:   PARAM
+	}
+
+endgroup
+
+-- ******** State Machine Data ************************************************
+
+group "State Machine Data"
+
+
+
+endgroup
+
+
+-- ******** Labels ************************************************************
+
+-- Generation of labels turned off with TRCGenerateLabels option.
+
+-- ******** RTT Dynamic Variables *********************************************
+
+group "RTT Dynamic Variables"
+
+endgroup
+
+-- ******** User variables from model_usr.trc *********************************
+
+-- RTI_USR_TRC_BEGIN
+
+-- No user file Pierre_Controller_robustlti_paramvar_usr.trc found.
+
+-- RTI_USR_TRC_END
+
+-- ******** EESPort States Variables ******************************************
+group "XIL API"
+{ 
+  
+}
+
+  group "EESPort"
+  {  
+    
+  }
+
+    p_xilapi_eesport_activeerrorset_uint32_T
+    {
+      type:    uint(32)*
+      alias:   "Active ErrorSet"
+      desc:    "Index of active ErrorSet or 0 if no ErrorSet is active."
+      flags:   OUTPUT|READONLY
+      range:   < 0 ; 4294967295 >
+    }
+
+    p_xilapi_eesport_erroractivated_uint32_T
+    {
+      type:    uint(32)*
+      alias:   "Error Activated"
+      desc:    "0 - no error is activated on hardware, 1 - at least one error is activated on hardware."  
+      flags:   OUTPUT|READONLY
+      range:   < 0 ; 1 >
+    }
+
+    p_xilapi_eesport_errorswitching_uint32_T
+    {
+      type:    uint(32)*
+      alias:   "Error Switching"
+      desc:    "0 - no switching operation running on hardware, 1 -  switching operation running on hardware."
+      flags:   OUTPUT|READONLY
+      range:   < 0 ; 1 >
+    }
+
+    xilapi_eesport_flags_uint32_T
+    {
+      type:    uint(32)
+      alias:   "Flags"
+      flags:   OUTPUT|READONLY
+      range:   < 0 ; 4294967295 >
+    }
+
+    xilapi_eesport_trigger_uint32_T
+    {
+      type:    uint(32)
+      alias:   "Trigger"
+      flags:   OUTPUT|READONLY
+      range:   < 0 ; 4294967295 >
+    }
+
+    endgroup -- "EESPort"
+
+endgroup -- "XILAPI"
+
+
+
+-- ******** [EOF] *************************************************************
+

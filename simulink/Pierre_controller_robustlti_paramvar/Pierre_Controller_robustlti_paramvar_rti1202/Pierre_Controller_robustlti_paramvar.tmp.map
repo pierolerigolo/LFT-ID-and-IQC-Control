@@ -1,0 +1,717 @@
+Archive member included to satisfy reference by file (symbol)
+
+C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a(RtVersion.o)
+                              (--whole-archive)
+C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+                              (--whole-archive)
+C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+                              C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librt1202.so (pow)
+C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+                              C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o) (__ieee754_pow)
+C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+                              C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o) (scalbn)
+
+As-needed library included to satisfy reference by file (symbol)
+
+libDsRealTimeTestingRP.so.1   rti_sim_engine.o07 (dsrtt_script_service_pre_computation)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+LOAD c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+                0x0000000000000000                _DSPACE_START = 0x0
+                0x0000000000000000                _DSPACE_START_ = 0x0
+                0x00000000000004b2                DS_TARGET_PLATFORM = 0x4b2
+START GROUP
+LOAD Pierre_Controller_robustlti_paramvar.o07
+LOAD Pierre_Controller_robustlti_paramvar_data.o07
+LOAD Pierre_Controller_robustlti_paramvar_trc_ptr.o07
+LOAD rti_sim_engine.o07
+LOAD rti_init_c.o07
+LOAD rt_sim.o07
+LOAD rti_assert.o07
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtcan.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtj1939.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtser.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librt13xxio.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librt1202.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtwrap.so
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a
+END GROUP
+LOAD C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libstdc++.so
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/libm.so
+LOAD c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0\libgcc.a
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/libc.so
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib\libc.a
+LOAD c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0\libgcc.a
+LOAD c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+LOAD C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+                [!provide]                        PROVIDE (__stack, 0x0)
+                [!provide]                        PROVIDE (___stack, 0x0)
+                [!provide]                        PROVIDE (__executable_start, 0x48040000)
+                0x0000000048040134                . = (0x48040000 + SIZEOF_HEADERS)
+
+.interp         0x0000000048040134       0x14
+ *(.interp)
+ .interp        0x0000000048040134       0x14 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.note           0x0000000048040150       0x18
+ .note          0x0000000048040150       0x18 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+
+.note.gnu.build-id
+                0x0000000048040168       0x20
+ *(.note.gnu.build-id)
+ .note.gnu.build-id
+                0x0000000048040168       0x20 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.hash           0x0000000048040188      0x31c
+ *(.hash)
+ .hash          0x0000000048040188      0x31c C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.gnu.hash
+ *(.gnu.hash)
+
+.dynsym         0x00000000480404a4      0x640
+ *(.dynsym)
+ .dynsym        0x00000000480404a4      0x640 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.dynstr         0x0000000048040ae4      0x82a
+ *(.dynstr)
+ .dynstr        0x0000000048040ae4      0x82a C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.gnu.version    0x000000004804130e        0x0
+ *(.gnu.version)
+ .gnu.version   0x000000004804130e        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.gnu.version_d  0x0000000048041310        0x0
+ *(.gnu.version_d)
+ .gnu.version_d
+                0x0000000048041310        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.gnu.version_r  0x0000000048041310        0x0
+ *(.gnu.version_r)
+ .gnu.version_r
+                0x0000000048041310        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.rel.dyn
+ *(.rel.init)
+ *(.rel.text .rel.text.* .rel.gnu.linkonce.t.*)
+ *(.rel.fini)
+ *(.rel.rodata .rel.rodata.* .rel.gnu.linkonce.r.*)
+ *(.rel.data.rel.ro* .rel.gnu.linkonce.d.rel.ro.*)
+ *(.rel.data .rel.data.* .rel.gnu.linkonce.d.*)
+ *(.rel.tdata .rel.tdata.* .rel.gnu.linkonce.td.*)
+ *(.rel.tbss .rel.tbss.* .rel.gnu.linkonce.tb.*)
+ *(.rel.ctors)
+ *(.rel.dtors)
+ *(.rel.got)
+ *(.rel.sdata .rel.sdata.* .rel.gnu.linkonce.s.*)
+ *(.rel.sbss .rel.sbss.* .rel.gnu.linkonce.sb.*)
+ *(.rel.sdata2 .rel.sdata2.* .rel.gnu.linkonce.s2.*)
+ *(.rel.sbss2 .rel.sbss2.* .rel.gnu.linkonce.sb2.*)
+ *(.rel.bss .rel.bss.* .rel.gnu.linkonce.b.*)
+
+.rela.dyn       0x0000000048041310       0x6c
+ *(.rela.init)
+ *(.rela.text .rela.text.* .rela.gnu.linkonce.t.*)
+ .rela.text     0x0000000048041310        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ *(.rela.fini)
+ *(.rela.rodata .rela.rodata.* .rela.gnu.linkonce.r.*)
+ .rela.rodata   0x0000000048041310        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ *(.rela.data .rela.data.* .rela.gnu.linkonce.d.*)
+ *(.rela.tdata .rela.tdata.* .rela.gnu.linkonce.td.*)
+ *(.rela.tbss .rela.tbss.* .rela.gnu.linkonce.tb.*)
+ *(.rela.ctors)
+ *(.rela.dtors)
+ *(.rela.got)
+ .rela.got      0x0000000048041310       0x48 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ *(.rela.got1)
+ *(.rela.got2)
+ *(.rela.sdata .rela.sdata.* .rela.gnu.linkonce.s.*)
+ *(.rela.sbss .rela.sbss.* .rela.gnu.linkonce.sb.*)
+ .rela.sbss     0x0000000048041358        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ *(.rela.sdata2 .rela.sdata2.* .rela.gnu.linkonce.s2.*)
+ *(.rela.sbss2 .rela.sbss2.* .rela.gnu.linkonce.sb2.*)
+ *(.rela.bss .rela.bss.* .rela.gnu.linkonce.b.*)
+ .rela.bss      0x0000000048041358       0x24 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ .rela.iplt     0x000000004804137c        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.rel.plt
+ *(.rel.plt)
+
+.rela.plt       0x000000004804137c      0x3cc
+ *(.rela.plt)
+ .rela.plt      0x000000004804137c      0x3cc C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.init           0x0000000048041748       0x24
+ *(.init)
+ .init          0x0000000048041748        0xc C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+                0x0000000048041748                _init
+ .init          0x0000000048041754        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .init          0x0000000048041758        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+ .init          0x000000004804175c       0x10 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+
+.text           0x0000000048041770     0x427c
+                0x0000000048041770                _btext = .
+ *(.text .stub .text.* .gnu.linkonce.t.*)
+ .text          0x0000000048041770      0x118 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x0000000048041770                _start
+ .text          0x0000000048041888        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+ .text          0x0000000048041888      0x2b0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ *fill*         0x0000000048041b38        0x8 00000000
+ .text          0x0000000048041b40     0x1b68 Pierre_Controller_robustlti_paramvar.o07
+                0x0000000048041b40                Pierre_Controller_robustlti_paramvar_output
+                0x00000000480428c0                Pierre_Controller_robustlti_paramvar_update
+                0x0000000048043460                Pierre_Controller_robustlti_paramvar_initialize
+                0x00000000480435c0                Pierre_Controller_robustlti_paramvar_terminate
+ .text          0x00000000480436a8        0x0 Pierre_Controller_robustlti_paramvar_data.o07
+ .text          0x00000000480436a8       0xa4 Pierre_Controller_robustlti_paramvar_trc_ptr.o07
+                0x0000000048043718                Pierre_Controller_robustlti_paramvar_rti_init_trc_pointers
+ *fill*         0x000000004804374c        0x4 00000000
+ .text          0x0000000048043750      0x7b4 rti_sim_engine.o07
+                0x0000000048043e90                rtk_idle_function
+                0x0000000048043ea0                rti_th_timertask1_trigger_source
+                0x0000000048043ef0                initConditions
+                0x0000000048043f00                initVariables
+ *fill*         0x0000000048043f04        0xc 00000000
+ .text.startup  0x0000000048043f10      0xed0 rti_sim_engine.o07
+                0x0000000048043f10                main
+ .text          0x0000000048044de0       0x40 rti_init_c.o07
+                0x0000000048044de0                rti_init
+ .text          0x0000000048044e20       0x44 rt_sim.o07
+                0x0000000048044e20                rt_SimInitTimingEngine
+                0x0000000048044e50                rt_SimGetNextSampleHit
+                0x0000000048044e60                rt_SimUpdateDiscreteTaskSampleHits
+ *fill*         0x0000000048044e64        0xc 00000000
+ .text          0x0000000048044e70       0xd4 rti_assert.o07
+                0x0000000048044e70                rti_assertion_handler
+                0x0000000048044f00                rti_assertion_mode_msg
+ .text          0x0000000048044f44        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a(RtVersion.o)
+ *fill*         0x0000000048044f44        0xc 00000000
+ .text          0x0000000048044f50        0x4 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+                0x0000000048044f50                DsEesPort_init()
+ .text          0x0000000048044f54       0x20 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+                0x0000000048044f54                pow
+ .text          0x0000000048044f74      0x85c C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+                0x0000000048044f74                __ieee754_pow
+ .text          0x00000000480457d0      0x188 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+                0x00000000480457d0                scalbn
+ .text          0x0000000048045958       0x94 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+ .text          0x00000000480459ec        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+ *(.gnu.warning)
+ *(.glink)
+ .glink         0x00000000480459ec        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.fini           0x00000000480459ec       0x20
+ *(.fini)
+ .fini          0x00000000480459ec        0xc C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+                0x00000000480459ec                _fini
+ .fini          0x00000000480459f8        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .fini          0x00000000480459fc       0x10 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+                [!provide]                        PROVIDE (__etext, .)
+                0x0000000048045a0c                PROVIDE (_etext, .)
+                [!provide]                        PROVIDE (etext, .)
+
+.rodata         0x0000000048045a10      0xd88
+ *(.rodata .rodata.* .gnu.linkonce.r.*)
+ .rodata        0x0000000048045a10      0x884 Pierre_Controller_robustlti_paramvar.o07
+                0x0000000048046290                Pierre_Controller_robustlti__M
+ .rodata.cst4   0x0000000048046294       0x10 Pierre_Controller_robustlti_paramvar.o07
+ *fill*         0x00000000480462a4        0x4 
+ .rodata.cst8   0x00000000480462a8       0x10 Pierre_Controller_robustlti_paramvar.o07
+ .rodata.str1.4
+                0x00000000480462b8       0x12 Pierre_Controller_robustlti_paramvar.o07
+ *fill*         0x00000000480462ca        0x2 
+ .rodata        0x00000000480462cc        0xc rti_sim_engine.o07
+                0x00000000480462cc                rtiDataSetStorageEnabled
+                0x00000000480462d0                p_dsts_sum_of_reset_time
+                0x00000000480462d4                p_msg_last_error_no
+ .rodata.cst4   0x00000000480462d8        0x4 rti_sim_engine.o07
+ .rodata.cst8   0x00000000480462d8        0x8 rti_sim_engine.o07
+ .rodata.str1.4
+                0x00000000480462d8      0x284 rti_sim_engine.o07
+ .rodata.cst4   0x000000004804655c        0x4 rt_sim.o07
+                                          0x8 (size before relaxing)
+ .rodata.str1.4
+                0x0000000048046560       0x71 rt_sim.o07
+ *fill*         0x00000000480465d1        0x3 
+ .rodata.str1.4
+                0x00000000480465d4       0x70 rti_assert.o07
+                                         0x6d (size before relaxing)
+ *fill*         0x0000000048046644        0x4 
+ .rodata        0x0000000048046648       0x30 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .rodata.cst4   0x0000000048046678        0x8 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .rodata.cst8   0x0000000048046680       0xe8 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .rodata.cst8   0x0000000048046768       0x30 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+
+.rodata1
+ *(.rodata1)
+
+.sdata2         0x0000000048046798        0x0
+                0x0000000000008000                PROVIDE (_SDA2_BASE_, 0x8000)
+ *(.sdata2 .sdata2.* .gnu.linkonce.s2.*)
+ .sdata2        0x0000000048046798        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+
+.sbss2
+ *(.sbss2 .sbss2.* .gnu.linkonce.sb2.*)
+
+.eh_frame_hdr   0x0000000048046798       0x14
+ *(.eh_frame_hdr)
+ .eh_frame_hdr  0x0000000048046798       0x14 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+
+.eh_frame       0x00000000480467ac       0x2c
+ *(.eh_frame)
+ .eh_frame      0x00000000480467ac        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ .eh_frame      0x00000000480467ac        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .eh_frame      0x00000000480467ac       0x28 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+ .eh_frame      0x00000000480467d4        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+                0x00000000480467d8                . = (ALIGN (0x1000) - ((0x1000 - .) & 0xfff))
+                0x00000000480477d8                . = DATA_SEGMENT_ALIGN (0x1000, 0x1000)
+
+.eh_frame
+ *(.eh_frame)
+
+.gcc_except_table
+ *(.gcc_except_table .gcc_except_table.*)
+
+.tdata
+ *(.tdata .tdata.* .gnu.linkonce.td.*)
+
+.tbss
+ *(.tbss .tbss.* .gnu.linkonce.tb.*)
+ *(.tcommon)
+
+.preinit_array  0x00000000480477d8        0x0
+                0x00000000480477d8                PROVIDE (__preinit_array_start, .)
+ *(.preinit_array)
+                0x00000000480477d8                PROVIDE (__preinit_array_end, .)
+
+.init_array     0x00000000480477d8        0x0
+                0x00000000480477d8                PROVIDE (__init_array_start, .)
+ *(SORT(.init_array.*))
+ *(.init_array)
+                0x00000000480477d8                PROVIDE (__init_array_end, .)
+
+.fini_array     0x00000000480477d8        0x0
+                0x00000000480477d8                PROVIDE (__fini_array_start, .)
+ *(.fini_array)
+ *(SORT(.fini_array.*))
+                0x00000000480477d8                PROVIDE (__fini_array_end, .)
+
+.ctors          0x00000000480477d8        0x8
+ *crtbegin.o(.ctors)
+ .ctors         0x00000000480477d8        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT(.ctors.*))
+ *(.ctors)
+ .ctors         0x00000000480477dc        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+
+.dtors          0x00000000480477e0        0x8
+ *crtbegin.o(.dtors)
+ .dtors         0x00000000480477e0        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT(.dtors.*))
+ *(.dtors)
+ .dtors         0x00000000480477e4        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+                0x00000000480477e4                __DTOR_END__
+
+.jcr            0x00000000480477e8        0x4
+ *(.jcr)
+ .jcr           0x00000000480477e8        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .jcr           0x00000000480477e8        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+
+.data.rel.ro
+ *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
+ *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
+
+.fixup
+ *(.fixup)
+
+.got1
+ *(.got1)
+
+.got2
+ *(.got2)
+
+.dynamic        0x00000000480477ec      0x100
+ *(.dynamic)
+ .dynamic       0x00000000480477ec      0x100 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x00000000480477ec                _DYNAMIC
+
+.got
+ *(.got)
+                0x00000000480478ec                . = DATA_SEGMENT_RELRO_END (., 0x0)
+
+.plt
+ *(.plt)
+
+.data           0x00000000480478f0   0x144930
+ *(.data .data.* .gnu.linkonce.d.*)
+ .data          0x00000000480478f0        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ .data          0x00000000480478f0        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+ .data          0x00000000480478f0        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .data.rel.local
+                0x00000000480478f0        0x4 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+                0x00000000480478f0                __dso_handle
+ *fill*         0x00000000480478f4        0x4 
+ .data          0x00000000480478f8   0x1434c8 Pierre_Controller_robustlti_paramvar.o07
+ .data          0x000000004818adc0     0x1440 Pierre_Controller_robustlti_paramvar_data.o07
+                0x000000004818adc0                Pierre_Controller_robustlti_p_P
+ .data          0x000000004818c200        0x0 Pierre_Controller_robustlti_paramvar_trc_ptr.o07
+ .data          0x000000004818c200       0x14 rti_sim_engine.o07
+                0x000000004818c200                simState
+                0x000000004818c210                lastSimState
+ .data          0x000000004818c214        0x0 rti_init_c.o07
+ .data          0x000000004818c214        0x0 rt_sim.o07
+ .data          0x000000004818c214        0x0 rti_assert.o07
+ .data          0x000000004818c214        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a(RtVersion.o)
+ .data          0x000000004818c214        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+ .data.rel      0x000000004818c214        0xc C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+                0x000000004818c214                p_xilapi_eesport_errorswitching_uint32_T
+                0x000000004818c218                p_xilapi_eesport_erroractivated_uint32_T
+                0x000000004818c21c                p_xilapi_eesport_activeerrorset_uint32_T
+ .data          0x000000004818c220        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+ .data          0x000000004818c220        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .data          0x000000004818c220        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+ .data          0x000000004818c220        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+ .data          0x000000004818c220        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+
+.tm_clone_table
+                0x000000004818c220        0x0
+ .tm_clone_table
+                0x000000004818c220        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ .tm_clone_table
+                0x000000004818c220        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+
+.data1
+ *(.data1)
+
+.got            0x000000004818c220       0x54
+ *(.got)
+ .got           0x000000004818c220       0x54 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x000000004818c268                _GLOBAL_OFFSET_TABLE_
+
+.sdata          0x000000004818c274        0x0
+                0x0000000000008000                PROVIDE (_SDA_BASE_, 0x8000)
+ *(.sdata .sdata.* .gnu.linkonce.s.*)
+ .sdata         0x000000004818c274        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x000000004818c274                _edata = .
+                [!provide]                        PROVIDE (edata, .)
+                0x000000004818c274                __bss_start = .
+
+.sbss           0x000000004818c274        0x0
+                [!provide]                        PROVIDE (__sbss_start, .)
+                [!provide]                        PROVIDE (___sbss_start, .)
+ *(.dynsbss)
+ .dynsbss       0x000000004818c274        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ *(.sbss .sbss.* .gnu.linkonce.sb.*)
+ *(.scommon)
+                [!provide]                        PROVIDE (__sbss_end, .)
+                [!provide]                        PROVIDE (___sbss_end, .)
+
+.plt            0x000000004818c274      0x414
+ *(.plt)
+ .plt           0x000000004818c274      0x414 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x000000004818c2bc                ts_reset
+                0x000000004818c2c4                __register_frame_info
+                0x000000004818c2cc                msg_error_clear
+                0x000000004818c2d4                AdcCl1AnalogIn_read
+                0x000000004818c2dc                dsrtt_set_current_time
+                0x000000004818c2e4                sqrt
+                0x000000004818c2ec                rtk_current_task_absolute_time_ptr_get
+                0x000000004818c2f4                DsTimeSync_simstateRun
+                0x000000004818c2fc                DacCl1AnalogOut_create
+                0x000000004818c304                rtk_setup_temp_overrun_handling
+                0x000000004818c30c                SrtkIntBase_requestTaskMode
+                0x000000004818c314                rtk_reset_tasks
+                0x000000004818c31c                __cxa_finalize
+                0x000000004818c324                AdcCl2AnalogIn_read
+                0x000000004818c32c                _init_array
+                0x000000004818c334                rtk_set_task_type
+                0x000000004818c33c                DsTimeSync_baserate
+                0x000000004818c344                rtk_task_name_set
+                0x000000004818c34c                DacCl1AnalogOut_apply
+                0x000000004818c354                dsrtt_script_service_post_computation
+                0x000000004818c35c                rtk_create_task
+                0x000000004818c364                msg_warning_printf
+                0x000000004818c36c                msg_last_error_number
+                0x000000004818c374                AdcCl1AnalogIn_setConversTrigger
+                0x000000004818c37c                dsparam_copy_data_set
+                0x000000004818c384                SrtkPreload_preloadRegion
+                0x000000004818c38c                msg_error_set
+                0x000000004818c394                rtk_enable_services
+                0x000000004818c39c                SrtkDaq_Init
+                0x000000004818c3a4                rtk_task_task_calls_get
+                0x000000004818c3ac                AdcCl2AnalogIn_start
+                0x000000004818c3b4                DsTimeSync_setCurrentTimePtr
+                0x000000004818c3bc                SrtkIntBase_enableIntGlobal
+                0x000000004818c3c4                AdcCl2AnalogIn_apply
+                0x000000004818c3cc                DacCl1AnalogOut_write
+                0x000000004818c3d4                AdcCl1AnalogIn_setConversionMode
+                0x000000004818c3dc                rtk_overrun_flag_clear
+                0x000000004818c3e4                rtk_bind_interrupt
+                0x000000004818c3ec                DacCl1AnalogOut_stop
+                0x000000004818c3f4                AdcCl1AnalogIn_apply
+                0x000000004818c3fc                _init_libc
+                0x000000004818c404                dsrtt_init
+                0x000000004818c40c                AdcCl1AnalogIn_write
+                0x000000004818c414                SrtkApp_terminate
+                0x000000004818c41c                AdcCl1AnalogIn_isDataReady
+                0x000000004818c424                msg_info_set
+                0x000000004818c42c                dsrtt_script_service_pre_computation
+                0x000000004818c434                DacCl1AnalogOut_start
+                0x000000004818c43c                msg_error_printf
+                0x000000004818c444                AdcCl2AnalogIn_create
+                0x000000004818c44c                memset
+                0x000000004818c454                _Sin
+                0x000000004818c45c                rtk_leave_idle_mode
+                0x000000004818c464                __wrap_exit
+                0x000000004818c46c                __wrap_atexit
+                0x000000004818c474                DacCl1AnalogOut_setOutputValue
+                0x000000004818c47c                AdcCl1AnalogIn_start
+                0x000000004818c484                _fini_array
+                0x000000004818c48c                SrtkDaq_Background
+                0x000000004818c494                _preinit_array
+                0x000000004818c49c                SrtkApp_init
+                0x000000004818c4a4                SrtkDaq_Service
+                0x000000004818c4ac                rtk_task_task_name_get
+                0x000000004818c4b4                AdcCl1AnalogIn_setConversSwTrigger
+                0x000000004818c4bc                SrtkSim_notifyStateTransition
+                0x000000004818c4c4                AdcCl1AnalogIn_getSingleValue
+                0x000000004818c4cc                msg_set
+                0x000000004818c4d4                rtk_get_subentry
+                0x000000004818c4dc                dsrtt_set_step_size
+                0x000000004818c4e4                rtk_enter_idle_mode
+                0x000000004818c4ec                rtk_initialize
+                0x000000004818c4f4                DacCl1AnalogOut_setOutputHighZ
+                0x000000004818c4fc                AdcCl2AnalogIn_getInputValue
+                0x000000004818c504                SrtkApp_background
+                0x000000004818c50c                rtk_default_overrun_fcn
+                0x000000004818c514                AdcCl1AnalogIn_create
+                0x000000004818c51c                vcm_module_register
+                0x000000004818c524                DsTimeSync_simstateStop
+                0x000000004818c52c                SrtkIntBase_disableIntGlobal
+                0x000000004818c534                SrtkSim_registerState
+                0x000000004818c53c                __deregister_frame_info
+
+.bss            0x000000004818c688      0x6e8
+ *(.dynbss)
+ .dynbss        0x000000004818c688       0x14 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x000000004818c688                errno
+                0x000000004818c690                dsts_sum_of_reseted_time
+                0x000000004818c698                msg_last_error_no
+ *(.bss .bss.* .gnu.linkonce.b.*)
+ .bss           0x000000004818c69c        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+ .bss           0x000000004818c69c        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crti.o
+ .bss           0x000000004818c69c       0x20 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+ *fill*         0x000000004818c6bc        0x4 
+ .bss           0x000000004818c6c0      0x5e8 Pierre_Controller_robustlti_paramvar.o07
+                0x000000004818c6c0                Pierre_Controller_robustlti_p_B
+                0x000000004818c9e8                Pierre_Controller_robustlti_p_Y
+                0x000000004818cb40                Pierre_Controller_robustlti__DW
+ .bss           0x000000004818cca8        0x0 Pierre_Controller_robustlti_paramvar_data.o07
+ .bss           0x000000004818cca8       0x14 Pierre_Controller_robustlti_paramvar_trc_ptr.o07
+                0x000000004818cca8                p_0_Pierre_Controller_robustlti_paramvar_real_T_0
+                0x000000004818ccac                p_1_Pierre_Controller_robustlti_paramvar_real_T_0
+                0x000000004818ccb0                p_2_Pierre_Controller_robustlti_paramvar_real_T_0
+                0x000000004818ccb4                p_2_Pierre_Controller_robustlti_paramvar_int_T_2
+                0x000000004818ccb8                p_3_Pierre_Controller_robustlti_paramvar_real_T_0
+ *fill*         0x000000004818ccbc        0x4 
+ .bss           0x000000004818ccc0       0x98 rti_sim_engine.o07
+                0x000000004818ccc0                currentTime
+                0x000000004818ccc4                finalTime
+                0x000000004818ccc8                modelStepSize
+                0x000000004818ccd0                pRTIDacC1AnalogOut_Ch_1
+                0x000000004818ccd4                pRTIDacC1AnalogOut_Ch_2
+                0x000000004818ccd8                pRTIDacC1AnalogOut_Ch_3
+                0x000000004818ccdc                pRTIDacC1AnalogOut_Ch_4
+                0x000000004818cce0                pRTIDacC1AnalogOut_Ch_5
+                0x000000004818cce4                pRTIDacC1AnalogOut_Ch_6
+                0x000000004818cce8                pRTIDacC1AnalogOut_Ch_9
+                0x000000004818ccec                pRTIAdcC1AnalogIn_Ch_16
+                0x000000004818ccf0                pRTIAdcC1AnalogIn_Ch_13
+                0x000000004818ccf4                pRTIAdcC1AnalogIn_Ch_14
+                0x000000004818ccf8                pRTIAdcC1AnalogIn_Ch_15
+                0x000000004818ccfc                pRTIAdcC1AnalogIn_Ch_9
+                0x000000004818cd00                pRTIAdcC1AnalogIn_Ch_10
+                0x000000004818cd04                pRTIAdcC1AnalogIn_Ch_11
+                0x000000004818cd08                pRTIAdcC1AnalogIn_Ch_17
+                0x000000004818cd0c                pRTIAdcC1AnalogIn_Ch_18
+                0x000000004818cd10                pRTIAdcC1AnalogIn_Ch_19
+                0x000000004818cd14                pRTIAdcC2AnalogIn_Ch_1
+                0x000000004818cd18                pRTIAdcC2AnalogIn_Ch_2
+                0x000000004818cd1c                pRTIAdcC2AnalogIn_Ch_3
+                0x000000004818cd20                pRTIAdcC2AnalogIn_Ch_4
+                0x000000004818cd24                pRTIAdcC2AnalogIn_Ch_5
+                0x000000004818cd28                pRTIAdcC2AnalogIn_Ch_6
+                0x000000004818cd2c                taskMode
+                0x000000004818cd30                pRti_TIMERA_STime
+                0x000000004818cd34                pRti_TIMERA_TTime
+                0x000000004818cd38                pRti_TIMERA_TState
+                0x000000004818cd3c                pRti_TIMERA_OType
+                0x000000004818cd40                pRti_TIMERA_OMax
+                0x000000004818cd44                pRti_TIMERA_ORpt
+                0x000000004818cd48                pRti_TIMERA_OCnt
+                0x000000004818cd4c                pRti_TIMERA_TCnt
+                0x000000004818cd50                pRti_TIMERA_Prio
+                0x000000004818cd54                rtiAssertionMode
+ .bss           0x000000004818cd58        0x4 rti_init_c.o07
+ .bss           0x000000004818cd5c        0x0 rt_sim.o07
+ .bss           0x000000004818cd5c        0x0 rti_assert.o07
+ .bss           0x000000004818cd5c        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a(RtVersion.o)
+ .bss           0x000000004818cd5c       0x14 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+                0x000000004818cd5c                xilapi_eesport_trigger_uint32_T
+                0x000000004818cd60                xilapi_eesport_flags_uint32_T
+                0x000000004818cd64                xilapi_eesport_errorswitching_uint32_T
+                0x000000004818cd68                xilapi_eesport_erroractivated_uint32_T
+                0x000000004818cd6c                xilapi_eesport_activeerrorset_uint32_T
+ .bss           0x000000004818cd70        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+ .bss           0x000000004818cd70        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .bss           0x000000004818cd70        0x0 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+ .bss           0x000000004818cd70        0x0 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+ .bss           0x000000004818cd70        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crtn.o
+ *(COMMON)
+                0x000000004818cd70                . = ALIGN ((. != 0x0)?0x4:0x1)
+
+.iplt           0x000000004818cd70        0x0
+ .iplt          0x000000004818cd70        0x0 C:\ProgramData\dSPACE\3595B598-AACB-42C0-9CEB-6136EBB614C0\Compiler\QNX650_520\target\qnx6/ppcbe/lib/crt1.o
+                0x000000004818cd70                . = ALIGN (0x4)
+                0x000000004818cd70                . = ALIGN (0x4)
+                0x000000004818cd70                __end = .
+                0x000000004818cd70                _end = .
+                [!provide]                        PROVIDE (end, .)
+                0x000000004818cd70                . = DATA_SEGMENT_END (.)
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment        0x0000000000000000       0x47
+ *(.comment)
+ .comment       0x0000000000000000       0x11 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtbegin.o
+                                         0x12 (size before relaxing)
+ .comment       0x0000000000000011       0x12 Pierre_Controller_robustlti_paramvar.o07
+ .comment       0x0000000000000011       0x12 Pierre_Controller_robustlti_paramvar_data.o07
+ .comment       0x0000000000000011       0x12 Pierre_Controller_robustlti_paramvar_trc_ptr.o07
+ .comment       0x0000000000000011       0x12 rti_sim_engine.o07
+ .comment       0x0000000000000011       0x12 rti_init_c.o07
+ .comment       0x0000000000000011       0x12 rt_sim.o07
+ .comment       0x0000000000000011       0x12 rti_assert.o07
+ .comment       0x0000000000000011       0x12 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtversion.a(RtVersion.o)
+ .comment       0x0000000000000011       0x12 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/librtglobals.a(DsEESPort.o)
+ .comment       0x0000000000000011       0x12 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+ .comment       0x0000000000000023       0x12 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .comment       0x0000000000000035       0x12 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+ .comment       0x0000000000000047       0x12 c:/programdata/dspace/3595b598-aacb-42c0-9ceb-6136ebb614c0/compiler/qnx650_520/host/win32/x86/usr/bin/../lib/gcc/powerpc-unknown-nto-qnx6.5.0/5.2.0/crtend.o
+
+.PPC.EMB.apuinfo
+                0x0000000000000000       0x18
+ .PPC.EMB.apuinfo
+                0x0000000000000000       0x18 rti_sim_engine.o07
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges
+ *(.debug_aranges)
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.debug_info
+ *(.debug_info .gnu.linkonce.wi.*)
+
+.debug_abbrev
+ *(.debug_abbrev)
+
+.debug_line
+ *(.debug_line)
+
+.debug_frame
+ *(.debug_frame)
+
+.debug_str
+ *(.debug_str)
+
+.debug_loc
+ *(.debug_loc)
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+
+.debug_pubtypes
+ *(.debug_pubtypes)
+
+.debug_ranges
+ *(.debug_ranges)
+
+.gnu.attributes
+                0x0000000000000000       0x14
+ *(.gnu.attributes)
+ .gnu.attributes
+                0x0000000000000000       0x10 Pierre_Controller_robustlti_paramvar.o07
+ .gnu.attributes
+                0x0000000000000010       0x10 rti_sim_engine.o07
+ .gnu.attributes
+                0x0000000000000020       0x10 rt_sim.o07
+ .gnu.attributes
+                0x0000000000000030       0x10 rti_assert.o07
+ .gnu.attributes
+                0x0000000000000040       0x14 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(w_pow.o)
+ .gnu.attributes
+                0x0000000000000054       0x14 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(e_pow.o)
+ .gnu.attributes
+                0x0000000000000068       0x14 C:\Program Files\dSPACE RCPHIL 2025-B\DS1202\Lib/libm_fastpow.a(s_scalbn.o)
+
+/DISCARD/
+ *(.note.GNU-stack)
+ *(.gnu_debuglink)
+OUTPUT(Pierre_Controller_robustlti_paramvar.ppc elf32-powerpc)
