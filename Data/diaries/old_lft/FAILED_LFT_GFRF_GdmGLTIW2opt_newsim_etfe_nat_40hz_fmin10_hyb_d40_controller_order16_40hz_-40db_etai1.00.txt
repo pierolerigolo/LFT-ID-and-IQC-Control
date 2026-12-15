@@ -1,5 +1,6 @@
 
 ===== Controller order 16, peak_extra 1000, zeta_d 0.001, eta0 1 =====
+lft_id = 20261215T143230.787
 Initial controller: ||K0||_inf = 0, max |pole| = 0.978
 Iter   1 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -13,7 +14,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.048545 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 3.89 s
+  obj = 0.218741 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 4.48 s
 
 Iter   2 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -27,7 +28,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.047071 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.94 s
+  obj = 0.100692 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.36 s
 
 Iter   3 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -41,7 +42,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.045539 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.95 s
+  obj = 0.090139 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.99 s
 
 Iter   4 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -55,7 +56,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.043950 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.80 s
+  obj = 0.079973 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.14 s
 
 Iter   5 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -69,7 +70,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.042306 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.88 s
+  obj = 0.069716 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.15 s
 
 Iter   6 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -83,7 +84,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.040610 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.76 s
+  obj = 0.059551 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.07 s
 
 Iter   7 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -97,7 +98,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.038866 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.81 s
+  obj = 0.049766 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.005 1.005] at [199 199] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.94 s
 
 Iter   8 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -111,7 +112,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.037078 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.74 s
+  obj = 0.040633 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.026 1.026] at [199 199] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.47 s
 
 Iter   9 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -125,7 +126,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.035254 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.78 s
+  obj = 0.032354 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.107 1.107] at [199 199] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.45 s
 
 Iter  10 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -139,7 +140,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.033400 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.76 s
+  obj = 0.025051 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.332 1.332] at [190 190] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.94 s
 
 Iter  11 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -153,7 +154,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.031525 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.77 s
+  obj = 0.018672 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.562 1.562] at [157 157] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.94 s
 
 Iter  12 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -167,7 +168,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.029639 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.75 s
+  obj = 0.012963 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.611 1.611] at [118 118] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.03 s
 
 Iter  13 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -181,7 +182,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.027753 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.68 s
+  obj = 0.007548 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.491 1.491] at [86.9 86.9] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.39 s
 
 Iter  14 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -195,7 +196,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.025878 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.66 s
+  obj = 0.002153 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.276 1.276] at [67.1 67.1] Hz) | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 2.05 s
 
 Iter  15 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -209,7 +210,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.024027 | eta = 1 | K OL stable | N_enc [0  0  0  0] -> stage 1 not feasible yet | time = 1.72 s
+  obj = 0.000000 | eta = 1 | K OL unstable (2 pole(s) |z| = [1.205 1.205] at [64.5 64.5] Hz) | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.89 s
 
   --> Stage 1: 15 iterations reached (max_iter_stage1)
   --> Stage 1: no feasible, OL-stable, non-encircling controller: run stopped
