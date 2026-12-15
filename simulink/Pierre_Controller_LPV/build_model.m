@@ -330,7 +330,7 @@ modelsave = load(fullfile(datadir, [lftname, '.mat']), 'Gdmnom');
 
 % Mass estimate (block "dmhat"), in the mass-offset units of the LFT: from the identified
 % operating points, linear in the added mass. eta = 0.27 allows |dm - dmhat| <= eta*dm_bound
-mass_kg  = 0;           % added mass on the platform (kg) -> dmhat
+mass_kg  = 7.6;           % added mass on the platform (kg) -> dmhat
 estsave  = load(fullfile(datadir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF');
 dmhat    = interp1(estsave.realmass, estsave.dm_i, mass_kg, 'linear', 'extrap');
 kg_per_dm = (max(estsave.realmass) - min(estsave.realmass))/(max(estsave.dm_i) - min(estsave.dm_i));
@@ -441,5 +441,5 @@ Switch_excit=4;
 
 
 %% Build 
-rti_build2('Pierre_Controller_LTI')
+rti_build2('Pierre_Controller_LPV')
 
