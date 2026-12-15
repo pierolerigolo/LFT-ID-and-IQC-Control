@@ -26,7 +26,7 @@ function out = a_frfID(P)
 %               duplicate frequencies
 %
 %   Output Data/<outname>.mat: GFRF (1 x nOP frd), GFRF_cell, d (iddata), realmass, label,
-%                              GFRF_test, GFRF_test_cell, realmass_test, label_test
+%                              GFRF_test, GFRF_test_cell, realmass_test, label_test, d_test
 %   out.file = P.outname
 
 if ~isfield(P, 'source'), P.source = "old"; end
@@ -139,6 +139,7 @@ for t = setdiff(P.test, label)
 end
 GFRF_test_cell = GFRF_cell(is_test);   GFRF_test = GFRF(1, is_test);
 realmass_test  = realmass(is_test);    label_test = label(is_test);
+d_test = d(is_test);
 GFRF_cell = GFRF_cell(~is_test);   GFRF = GFRF(1, ~is_test);   d = d(~is_test);
 realmass  = realmass(~is_test);    label = label(~is_test);
 nOP = numel(GFRF_cell);
@@ -168,6 +169,6 @@ exportgraphics(gcf, fullfile('plots', figname), 'ContentType', 'vector')
 
 %% Save
 save(outfile, 'GFRF_cell', 'GFRF', 'd', 'realmass', 'label', ...
-    'GFRF_test_cell', 'GFRF_test', 'realmass_test', 'label_test')
+    'GFRF_test_cell', 'GFRF_test', 'realmass_test', 'label_test', 'd_test')
 fprintf('a_frfID: saved %s\n', outfile);
 end
