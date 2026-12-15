@@ -314,7 +314,13 @@ fdname=fullfile('LFT-ID-and-IQC-Control/','Data/','controller/');
 % gain-corrected controllers or their G_nom on the current setup without flipping their sign.
 repo    = fullfile(fileparts(mfilename('fullpath')), '..', '..');   % LFT-ID-and-IQC-Control
 datadir = fullfile(repo, 'Data');
-if ~exist(datadir, 'dir'), datadir = fullfile('LFT-ID-and-IQC-Control', 'Data'); end   % run from a copy
+% Run from a copy outside the repo (short build path, e.g. C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LPV):
+% look for the clone next to it or in the Pierre_Controller_LTI folder.
+cand = {datadir, fullfile('LFT-ID-and-IQC-Control', 'Data'), ...
+        fullfile('..', 'LFT-ID-and-IQC-Control', 'Data'), ...
+        fullfile('..', 'Pierre_Controller_LTI', 'LFT-ID-and-IQC-Control', 'Data')};
+datadir = cand{find(cellfun(@(d) exist(d, 'dir') == 7, cand), 1)};
+fprintf('Data folder: %s\n', datadir);
 expname = 'newsim_etfe_nat';
 lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40';   % b_lftID (G_dm, G_nom)
 estname = [lftname, '_estfix0'];                                          % b_lftEst (dm_i)
