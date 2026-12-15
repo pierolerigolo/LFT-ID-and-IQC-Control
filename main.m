@@ -57,6 +57,8 @@ compare_id  = true;                          % plot the new id against the gain-
 frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output, old sweeps (Data/<frf_name>.mat)
 expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname_gc>.mat
 expname_new = 'newsim_etfe_nat';             % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
+id_test     = "3.8kg_right";                 % new id: operating points kept out of the identification, to
+                                             % test the controllers on (labels of a_frfID; strings(1,0) = none)
 
 %% Sweeps (every combination is synthesised)
 robust.orderK_list     = [16 18];
@@ -99,7 +101,7 @@ if run_a
         pipeline.a_gainCorrect(struct('inname', frf_name, 'outname', ['GFRF_iddata_', expname_gc], 'redo', redo));
     end
     if id_source == "new" || compare_id
-        pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_new], 'source', "new", 'frf_grid', frf_grid, ...
+        pipeline.a_frfID(struct('outname', ['GFRF_iddata_', expname_new], 'source', "new", 'test', id_test, 'frf_grid', frf_grid, ...
             'f_add', f_dist_list, 'redo', redo));
     end
     if compare_id
