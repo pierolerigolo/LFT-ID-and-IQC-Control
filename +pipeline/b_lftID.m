@@ -24,7 +24,9 @@ fmin_dm = 25;            % band (Hz) used to fit G_dm
 fmax_dm = 75;
 grid_type    = "hybrid";  % "log": log grid + dense 25-100 Hz grid
                           % "hybrid": log f_min..f_split_grid, linear above
-n_grid       = 300;       % number of grid points (n_grid - n_grid_log linear points above f_split_grid)
+n_grid       = 300;       % number of grid points (n_grid - n_grid_log linear points above f_split_grid);
+                          % a value other than n_grid_default is in the file name (_n<n_grid>)
+n_grid_default = 300;     % grid of the existing files (no _n tag)
 f_split_grid = 20;        % "hybrid": log below, linear above (Hz)
 n_grid_log   = 30;        % "hybrid": points f_min..f_split_grid
 f_dense_band = f_dist + [-0.5 0.5]*f_dist/80;   % extra points around f_dist (Hz), scaled with
@@ -52,6 +54,7 @@ switch grid_type
     otherwise,     error('grid_type must be "log" or "hybrid".')
 end
 if ~isempty(f_dense_band), gridtag = sprintf('%s_d%g', gridtag, f_dist); end
+if n_grid ~= n_grid_default, gridtag = sprintf('%s_n%d', gridtag, n_grid); end
 out.file = sprintf('LFT_GFRF_GdmGLTIW2%s_%s_%dhz_fmin%g%s', W2tag, expname, f_dist, f_min, gridtag);
 outfile  = fullfile('Data', [out.file, '.mat']);
 if ~P.redo && utils.isuptodate(outfile, fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname)))
