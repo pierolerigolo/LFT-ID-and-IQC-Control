@@ -24,12 +24,12 @@ clear; close all; clc; clear("yalmip");
 here = fileparts(mfilename('fullpath'));   if ~isempty(here), cd(here); end   % Data/, plots/ are relative
 
 %% Solver paths (machine specific)
-addpath(genpath("C:\Users\admin\mosek"))
-addpath(genpath("C:\Program Files\Mosek\10.1"))
-addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
-% addpath(genpath("C:\Users\pgr\mosek"))
-% addpath(genpath("C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager"))
-% addpath(genpath("C:\Program Files\Mosek\11.2"))
+% addpath(genpath("C:\Users\admin\mosek"))
+% addpath(genpath("C:\Program Files\Mosek\10.1"))
+% addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
+addpath(genpath("C:\Users\pgr\mosek"))
+addpath(genpath("C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager"))
+addpath(genpath("C:\Program Files\Mosek\11.2"))
 % addpath(genpath("/Users/pierre/mosek"))
 % addpath(genpath("/Users/pierre/Documents/MATLAB/tbxmanager"))
 
