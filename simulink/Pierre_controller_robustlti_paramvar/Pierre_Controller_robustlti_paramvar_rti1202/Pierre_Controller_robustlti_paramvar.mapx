@@ -3,7 +3,7 @@
 <NormalizedMapFile Version="1.0.0.0">
   <MetaData>
     <Files>
-      <File Type="GNU x86 Compiler" Name="C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\simulink\Pierre_controller_robustlti_paramvar\Pierre_Controller_robustlti_paramvar.map" Date="2026-12-15 3:09:31" ParsingDate="2026-12-16 11:46:59" />
+      <File Type="GNU x86 Compiler" Name="C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\simulink\Pierre_controller_robustlti_paramvar\Pierre_Controller_robustlti_paramvar.map" Date="2026-12-15 3:09:31" ParsingDate="2026-12-16 12:12:51" />
     </Files>
   </MetaData>
   <Sections>
@@ -19,209 +19,209 @@
     <Section StartAddress="0x48041310" Size="0x0000006C" Name=".rela.dyn" />
     <Section StartAddress="0x4804137C" Size="0x000003CC" Name=".rela.plt" />
     <Section StartAddress="0x48041748" Size="0x00000024" Name=".init" />
-    <Section StartAddress="0x48041770" Size="0x0000435C" Name=".text" />
-    <Section StartAddress="0x48045ACC" Size="0x00000020" Name=".fini" />
-    <Section StartAddress="0x48045AF0" Size="0x00000F30" Name=".rodata" />
-    <Section StartAddress="0x48046A20" Size="0x00000000" Name=".sdata2" />
-    <Section StartAddress="0x48046A20" Size="0x00000014" Name=".eh_frame_hdr" />
-    <Section StartAddress="0x48046A34" Size="0x0000002C" Name=".eh_frame" />
-    <Section StartAddress="0x48047000" Size="0x00000000" Name=".preinit_array" />
-    <Section StartAddress="0x48047000" Size="0x00000000" Name=".init_array" />
-    <Section StartAddress="0x48047000" Size="0x00000000" Name=".fini_array" />
-    <Section StartAddress="0x48047000" Size="0x00000008" Name=".ctors" />
-    <Section StartAddress="0x48047008" Size="0x00000008" Name=".dtors" />
-    <Section StartAddress="0x48047010" Size="0x00000004" Name=".jcr" />
-    <Section StartAddress="0x48047014" Size="0x00000100" Name=".dynamic" />
-    <Section StartAddress="0x48047118" Size="0x00144CB0" Name=".data" />
-    <Section StartAddress="0x4818BDC8" Size="0x00000000" Name=".tm_clone_table" />
-    <Section StartAddress="0x4818BDC8" Size="0x00000054" Name=".got" />
-    <Section StartAddress="0x4818BE1C" Size="0x00000000" Name=".sdata" />
-    <Section StartAddress="0x4818BE1C" Size="0x00000000" Name=".sbss" />
-    <Section StartAddress="0x4818BE1C" Size="0x00000414" Name=".plt" />
-    <Section StartAddress="0x4818C230" Size="0x00000708" Name=".bss" />
-    <Section StartAddress="0x4818C940" Size="0x00000000" Name=".iplt" />
+    <Section StartAddress="0x48041770" Size="0x000042AC" Name=".text" />
+    <Section StartAddress="0x48045A1C" Size="0x00000020" Name=".fini" />
+    <Section StartAddress="0x48045A40" Size="0x00000E10" Name=".rodata" />
+    <Section StartAddress="0x48046850" Size="0x00000000" Name=".sdata2" />
+    <Section StartAddress="0x48046850" Size="0x00000014" Name=".eh_frame_hdr" />
+    <Section StartAddress="0x48046864" Size="0x0000002C" Name=".eh_frame" />
+    <Section StartAddress="0x48047890" Size="0x00000000" Name=".preinit_array" />
+    <Section StartAddress="0x48047890" Size="0x00000000" Name=".init_array" />
+    <Section StartAddress="0x48047890" Size="0x00000000" Name=".fini_array" />
+    <Section StartAddress="0x48047890" Size="0x00000008" Name=".ctors" />
+    <Section StartAddress="0x48047898" Size="0x00000008" Name=".dtors" />
+    <Section StartAddress="0x480478A0" Size="0x00000004" Name=".jcr" />
+    <Section StartAddress="0x480478A4" Size="0x00000100" Name=".dynamic" />
+    <Section StartAddress="0x480479A8" Size="0x00144A60" Name=".data" />
+    <Section StartAddress="0x4818C408" Size="0x00000000" Name=".tm_clone_table" />
+    <Section StartAddress="0x4818C408" Size="0x00000054" Name=".got" />
+    <Section StartAddress="0x4818C45C" Size="0x00000000" Name=".sdata" />
+    <Section StartAddress="0x4818C45C" Size="0x00000000" Name=".sbss" />
+    <Section StartAddress="0x4818C45C" Size="0x00000414" Name=".plt" />
+    <Section StartAddress="0x4818C870" Size="0x000006F8" Name=".bss" />
+    <Section StartAddress="0x4818CF70" Size="0x00000000" Name=".iplt" />
     <Section StartAddress="0x00000000" Size="0x00000047" Name=".comment" />
     <Section StartAddress="0x00000000" Size="0x00000018" Name=".PPC.EMB.apuinfo" />
     <Section StartAddress="0x00000000" Size="0x00000014" Name=".gnu.attributes" />
   </Sections>
   <Symbols>
-    <Symbol Address="0x4818BF9C" Name="AdcCl1AnalogIn_apply" />
-    <Symbol Address="0x4818C0BC" Name="AdcCl1AnalogIn_create" />
-    <Symbol Address="0x4818C06C" Name="AdcCl1AnalogIn_getSingleValue" />
-    <Symbol Address="0x4818BFC4" Name="AdcCl1AnalogIn_isDataReady" />
-    <Symbol Address="0x4818BE7C" Name="AdcCl1AnalogIn_read" />
-    <Symbol Address="0x4818C05C" Name="AdcCl1AnalogIn_setConversSwTrigger" />
-    <Symbol Address="0x4818BF1C" Name="AdcCl1AnalogIn_setConversTrigger" />
-    <Symbol Address="0x4818BF7C" Name="AdcCl1AnalogIn_setConversionMode" />
-    <Symbol Address="0x4818C024" Name="AdcCl1AnalogIn_start" />
-    <Symbol Address="0x4818BFB4" Name="AdcCl1AnalogIn_write" />
-    <Symbol Address="0x4818BF6C" Name="AdcCl2AnalogIn_apply" />
-    <Symbol Address="0x4818BFEC" Name="AdcCl2AnalogIn_create" />
-    <Symbol Address="0x4818C0A4" Name="AdcCl2AnalogIn_getInputValue" />
-    <Symbol Address="0x4818BECC" Name="AdcCl2AnalogIn_read" />
-    <Symbol Address="0x4818BF54" Name="AdcCl2AnalogIn_start" />
+    <Symbol Address="0x4818C5DC" Name="AdcCl1AnalogIn_apply" />
+    <Symbol Address="0x4818C6FC" Name="AdcCl1AnalogIn_create" />
+    <Symbol Address="0x4818C6AC" Name="AdcCl1AnalogIn_getSingleValue" />
+    <Symbol Address="0x4818C604" Name="AdcCl1AnalogIn_isDataReady" />
+    <Symbol Address="0x4818C4BC" Name="AdcCl1AnalogIn_read" />
+    <Symbol Address="0x4818C69C" Name="AdcCl1AnalogIn_setConversSwTrigger" />
+    <Symbol Address="0x4818C55C" Name="AdcCl1AnalogIn_setConversTrigger" />
+    <Symbol Address="0x4818C5BC" Name="AdcCl1AnalogIn_setConversionMode" />
+    <Symbol Address="0x4818C664" Name="AdcCl1AnalogIn_start" />
+    <Symbol Address="0x4818C5F4" Name="AdcCl1AnalogIn_write" />
+    <Symbol Address="0x4818C5AC" Name="AdcCl2AnalogIn_apply" />
+    <Symbol Address="0x4818C62C" Name="AdcCl2AnalogIn_create" />
+    <Symbol Address="0x4818C6E4" Name="AdcCl2AnalogIn_getInputValue" />
+    <Symbol Address="0x4818C50C" Name="AdcCl2AnalogIn_read" />
+    <Symbol Address="0x4818C594" Name="AdcCl2AnalogIn_start" />
     <Symbol Address="0x000004B2" Name="DS_TARGET_PLATFORM" />
-    <Symbol Address="0x4818BEF4" Name="DacCl1AnalogOut_apply" />
-    <Symbol Address="0x4818BEA4" Name="DacCl1AnalogOut_create" />
-    <Symbol Address="0x4818C09C" Name="DacCl1AnalogOut_setOutputHighZ" />
-    <Symbol Address="0x4818C01C" Name="DacCl1AnalogOut_setOutputValue" />
-    <Symbol Address="0x4818BFDC" Name="DacCl1AnalogOut_start" />
-    <Symbol Address="0x4818BF94" Name="DacCl1AnalogOut_stop" />
-    <Symbol Address="0x4818BF74" Name="DacCl1AnalogOut_write" />
-    <Symbol Address="0x4818BEE4" Name="DsTimeSync_baserate" />
-    <Symbol Address="0x4818BF5C" Name="DsTimeSync_setCurrentTimePtr" />
-    <Symbol Address="0x4818BE9C" Name="DsTimeSync_simstateRun" />
-    <Symbol Address="0x4818C0CC" Name="DsTimeSync_simstateStop" />
-    <Symbol Address="0x4818C6E8" Name="Pierre_Controller_robustlti__DW" />
-    <Symbol Address="0x48046518" Name="Pierre_Controller_robustlti__M" />
-    <Symbol Address="0x4818C268" Name="Pierre_Controller_robustlti_p_B" />
-    <Symbol Address="0x4818A5E8" Name="Pierre_Controller_robustlti_p_P" />
-    <Symbol Address="0x4818C590" Name="Pierre_Controller_robustlti_p_Y" />
-    <Symbol Address="0x48043540" Name="Pierre_Controller_robustlti_paramvar_initialize" />
+    <Symbol Address="0x4818C534" Name="DacCl1AnalogOut_apply" />
+    <Symbol Address="0x4818C4E4" Name="DacCl1AnalogOut_create" />
+    <Symbol Address="0x4818C6DC" Name="DacCl1AnalogOut_setOutputHighZ" />
+    <Symbol Address="0x4818C65C" Name="DacCl1AnalogOut_setOutputValue" />
+    <Symbol Address="0x4818C61C" Name="DacCl1AnalogOut_start" />
+    <Symbol Address="0x4818C5D4" Name="DacCl1AnalogOut_stop" />
+    <Symbol Address="0x4818C5B4" Name="DacCl1AnalogOut_write" />
+    <Symbol Address="0x4818C524" Name="DsTimeSync_baserate" />
+    <Symbol Address="0x4818C59C" Name="DsTimeSync_setCurrentTimePtr" />
+    <Symbol Address="0x4818C4DC" Name="DsTimeSync_simstateRun" />
+    <Symbol Address="0x4818C70C" Name="DsTimeSync_simstateStop" />
+    <Symbol Address="0x4818CD28" Name="Pierre_Controller_robustlti__DW" />
+    <Symbol Address="0x48046348" Name="Pierre_Controller_robustlti__M" />
+    <Symbol Address="0x4818C8A8" Name="Pierre_Controller_robustlti_p_B" />
+    <Symbol Address="0x4818AE78" Name="Pierre_Controller_robustlti_p_P" />
+    <Symbol Address="0x4818CBD0" Name="Pierre_Controller_robustlti_p_Y" />
+    <Symbol Address="0x48043490" Name="Pierre_Controller_robustlti_paramvar_initialize" />
     <Symbol Address="0x48041B40" Name="Pierre_Controller_robustlti_paramvar_output" />
-    <Symbol Address="0x480437F8" Name="Pierre_Controller_robustlti_paramvar_rti_init_trc_pointers" />
-    <Symbol Address="0x480436A0" Name="Pierre_Controller_robustlti_paramvar_terminate" />
+    <Symbol Address="0x48043748" Name="Pierre_Controller_robustlti_paramvar_rti_init_trc_pointers" />
+    <Symbol Address="0x480435F0" Name="Pierre_Controller_robustlti_paramvar_terminate" />
     <Symbol Address="0x480428C0" Name="Pierre_Controller_robustlti_paramvar_update" />
-    <Symbol Address="0x4818C0AC" Name="SrtkApp_background" />
-    <Symbol Address="0x4818C044" Name="SrtkApp_init" />
-    <Symbol Address="0x4818BFBC" Name="SrtkApp_terminate" />
-    <Symbol Address="0x4818C034" Name="SrtkDaq_Background" />
-    <Symbol Address="0x4818BF44" Name="SrtkDaq_Init" />
-    <Symbol Address="0x4818C04C" Name="SrtkDaq_Service" />
-    <Symbol Address="0x4818C0D4" Name="SrtkIntBase_disableIntGlobal" />
-    <Symbol Address="0x4818BF64" Name="SrtkIntBase_enableIntGlobal" />
-    <Symbol Address="0x4818BEB4" Name="SrtkIntBase_requestTaskMode" />
-    <Symbol Address="0x4818BF2C" Name="SrtkPreload_preloadRegion" />
-    <Symbol Address="0x4818C064" Name="SrtkSim_notifyStateTransition" />
-    <Symbol Address="0x4818C0DC" Name="SrtkSim_registerState" />
+    <Symbol Address="0x4818C6EC" Name="SrtkApp_background" />
+    <Symbol Address="0x4818C684" Name="SrtkApp_init" />
+    <Symbol Address="0x4818C5FC" Name="SrtkApp_terminate" />
+    <Symbol Address="0x4818C674" Name="SrtkDaq_Background" />
+    <Symbol Address="0x4818C584" Name="SrtkDaq_Init" />
+    <Symbol Address="0x4818C68C" Name="SrtkDaq_Service" />
+    <Symbol Address="0x4818C714" Name="SrtkIntBase_disableIntGlobal" />
+    <Symbol Address="0x4818C5A4" Name="SrtkIntBase_enableIntGlobal" />
+    <Symbol Address="0x4818C4F4" Name="SrtkIntBase_requestTaskMode" />
+    <Symbol Address="0x4818C56C" Name="SrtkPreload_preloadRegion" />
+    <Symbol Address="0x4818C6A4" Name="SrtkSim_notifyStateTransition" />
+    <Symbol Address="0x4818C71C" Name="SrtkSim_registerState" />
     <Symbol Address="0x00000000" Name="_DSPACE_START" />
     <Symbol Address="0x00000000" Name="_DSPACE_START_" />
-    <Symbol Address="0x48047014" Name="_DYNAMIC" />
-    <Symbol Address="0x4818BE10" Name="_GLOBAL_OFFSET_TABLE_" />
-    <Symbol Address="0x4818BFFC" Name="_Sin" />
-    <Symbol Address="0x4804700C" Name="__DTOR_END__" />
-    <Symbol Address="0x4818BE1C" Name="__bss_start" />
-    <Symbol Address="0x4818BEC4" Name="__cxa_finalize" />
-    <Symbol Address="0x4818C0E4" Name="__deregister_frame_info" />
-    <Symbol Address="0x48047118" Name="__dso_handle" />
-    <Symbol Address="0x4818C940" Name="__end" />
-    <Symbol Address="0x48045054" Name="__ieee754_pow" />
-    <Symbol Address="0x4818BE6C" Name="__register_frame_info" />
-    <Symbol Address="0x4818C014" Name="__wrap_atexit" />
-    <Symbol Address="0x4818C00C" Name="__wrap_exit" />
+    <Symbol Address="0x480478A4" Name="_DYNAMIC" />
+    <Symbol Address="0x4818C450" Name="_GLOBAL_OFFSET_TABLE_" />
+    <Symbol Address="0x4818C63C" Name="_Sin" />
+    <Symbol Address="0x4804789C" Name="__DTOR_END__" />
+    <Symbol Address="0x4818C45C" Name="__bss_start" />
+    <Symbol Address="0x4818C504" Name="__cxa_finalize" />
+    <Symbol Address="0x4818C724" Name="__deregister_frame_info" />
+    <Symbol Address="0x480479A8" Name="__dso_handle" />
+    <Symbol Address="0x4818CF70" Name="__end" />
+    <Symbol Address="0x48044FA4" Name="__ieee754_pow" />
+    <Symbol Address="0x4818C4AC" Name="__register_frame_info" />
+    <Symbol Address="0x4818C654" Name="__wrap_atexit" />
+    <Symbol Address="0x4818C64C" Name="__wrap_exit" />
     <Symbol Address="0x48041770" Name="_btext" />
-    <Symbol Address="0x4818BE1C" Name="_edata" />
-    <Symbol Address="0x4818C940" Name="_end" />
-    <Symbol Address="0x48045ACC" Name="_fini" />
-    <Symbol Address="0x4818C02C" Name="_fini_array" />
+    <Symbol Address="0x4818C45C" Name="_edata" />
+    <Symbol Address="0x4818CF70" Name="_end" />
+    <Symbol Address="0x48045A1C" Name="_fini" />
+    <Symbol Address="0x4818C66C" Name="_fini_array" />
     <Symbol Address="0x48041748" Name="_init" />
-    <Symbol Address="0x4818BED4" Name="_init_array" />
-    <Symbol Address="0x4818BFA4" Name="_init_libc" />
-    <Symbol Address="0x4818C03C" Name="_preinit_array" />
+    <Symbol Address="0x4818C514" Name="_init_array" />
+    <Symbol Address="0x4818C5E4" Name="_init_libc" />
+    <Symbol Address="0x4818C67C" Name="_preinit_array" />
     <Symbol Address="0x48041770" Name="_start" />
-    <Symbol Address="0x4818C888" Name="currentTime" />
-    <Symbol Address="0x4818BF24" Name="dsparam_copy_data_set" />
-    <Symbol Address="0x4818BFAC" Name="dsrtt_init" />
-    <Symbol Address="0x4818BEFC" Name="dsrtt_script_service_post_computation" />
-    <Symbol Address="0x4818BFD4" Name="dsrtt_script_service_pre_computation" />
-    <Symbol Address="0x4818BE84" Name="dsrtt_set_current_time" />
-    <Symbol Address="0x4818C084" Name="dsrtt_set_step_size" />
-    <Symbol Address="0x4818C238" Name="dsts_sum_of_reseted_time" />
-    <Symbol Address="0x4818C230" Name="errno" />
-    <Symbol Address="0x4818C88C" Name="finalTime" />
-    <Symbol Address="0x48043FD0" Name="initConditions" />
-    <Symbol Address="0x48043FE0" Name="initVariables" />
-    <Symbol Address="0x4818BDB8" Name="lastSimState" />
-    <Symbol Address="0x48043FF0" Name="main" />
-    <Symbol Address="0x4818BFF4" Name="memset" />
-    <Symbol Address="0x4818C890" Name="modelStepSize" />
-    <Symbol Address="0x4818BE74" Name="msg_error_clear" />
-    <Symbol Address="0x4818BFE4" Name="msg_error_printf" />
-    <Symbol Address="0x4818BF34" Name="msg_error_set" />
-    <Symbol Address="0x4818BFCC" Name="msg_info_set" />
-    <Symbol Address="0x4818C240" Name="msg_last_error_no" />
-    <Symbol Address="0x4818BF14" Name="msg_last_error_number" />
-    <Symbol Address="0x4818C074" Name="msg_set" />
-    <Symbol Address="0x4818BF0C" Name="msg_warning_printf" />
-    <Symbol Address="0x4818C8C8" Name="pRTIAdcC1AnalogIn_Ch_10" />
-    <Symbol Address="0x4818C8CC" Name="pRTIAdcC1AnalogIn_Ch_11" />
-    <Symbol Address="0x4818C8B8" Name="pRTIAdcC1AnalogIn_Ch_13" />
-    <Symbol Address="0x4818C8BC" Name="pRTIAdcC1AnalogIn_Ch_14" />
-    <Symbol Address="0x4818C8C0" Name="pRTIAdcC1AnalogIn_Ch_15" />
-    <Symbol Address="0x4818C8B4" Name="pRTIAdcC1AnalogIn_Ch_16" />
-    <Symbol Address="0x4818C8D0" Name="pRTIAdcC1AnalogIn_Ch_17" />
-    <Symbol Address="0x4818C8D4" Name="pRTIAdcC1AnalogIn_Ch_18" />
-    <Symbol Address="0x4818C8D8" Name="pRTIAdcC1AnalogIn_Ch_19" />
-    <Symbol Address="0x4818C8C4" Name="pRTIAdcC1AnalogIn_Ch_9" />
-    <Symbol Address="0x4818C8DC" Name="pRTIAdcC2AnalogIn_Ch_1" />
-    <Symbol Address="0x4818C8E0" Name="pRTIAdcC2AnalogIn_Ch_2" />
-    <Symbol Address="0x4818C8E4" Name="pRTIAdcC2AnalogIn_Ch_3" />
-    <Symbol Address="0x4818C8E8" Name="pRTIAdcC2AnalogIn_Ch_4" />
-    <Symbol Address="0x4818C8EC" Name="pRTIAdcC2AnalogIn_Ch_5" />
-    <Symbol Address="0x4818C8F0" Name="pRTIAdcC2AnalogIn_Ch_6" />
-    <Symbol Address="0x4818C898" Name="pRTIDacC1AnalogOut_Ch_1" />
-    <Symbol Address="0x4818C89C" Name="pRTIDacC1AnalogOut_Ch_2" />
-    <Symbol Address="0x4818C8A0" Name="pRTIDacC1AnalogOut_Ch_3" />
-    <Symbol Address="0x4818C8A4" Name="pRTIDacC1AnalogOut_Ch_4" />
-    <Symbol Address="0x4818C8A8" Name="pRTIDacC1AnalogOut_Ch_5" />
-    <Symbol Address="0x4818C8AC" Name="pRTIDacC1AnalogOut_Ch_6" />
-    <Symbol Address="0x4818C8B0" Name="pRTIDacC1AnalogOut_Ch_9" />
-    <Symbol Address="0x4818C910" Name="pRti_TIMERA_OCnt" />
-    <Symbol Address="0x4818C908" Name="pRti_TIMERA_OMax" />
-    <Symbol Address="0x4818C90C" Name="pRti_TIMERA_ORpt" />
-    <Symbol Address="0x4818C904" Name="pRti_TIMERA_OType" />
-    <Symbol Address="0x4818C918" Name="pRti_TIMERA_Prio" />
-    <Symbol Address="0x4818C8F8" Name="pRti_TIMERA_STime" />
-    <Symbol Address="0x4818C914" Name="pRti_TIMERA_TCnt" />
-    <Symbol Address="0x4818C900" Name="pRti_TIMERA_TState" />
-    <Symbol Address="0x4818C8FC" Name="pRti_TIMERA_TTime" />
-    <Symbol Address="0x4818C870" Name="p_0_Pierre_Controller_robustlti_paramvar_real_T_0" />
-    <Symbol Address="0x4818C874" Name="p_1_Pierre_Controller_robustlti_paramvar_real_T_0" />
-    <Symbol Address="0x4818C87C" Name="p_2_Pierre_Controller_robustlti_paramvar_int_T_2" />
-    <Symbol Address="0x4818C878" Name="p_2_Pierre_Controller_robustlti_paramvar_real_T_0" />
-    <Symbol Address="0x4818C880" Name="p_3_Pierre_Controller_robustlti_paramvar_real_T_0" />
-    <Symbol Address="0x48046558" Name="p_dsts_sum_of_reset_time" />
-    <Symbol Address="0x4804655C" Name="p_msg_last_error_no" />
-    <Symbol Address="0x4818BDC4" Name="p_xilapi_eesport_activeerrorset_uint32_T" />
-    <Symbol Address="0x4818BDC0" Name="p_xilapi_eesport_erroractivated_uint32_T" />
-    <Symbol Address="0x4818BDBC" Name="p_xilapi_eesport_errorswitching_uint32_T" />
-    <Symbol Address="0x48045034" Name="pow" />
-    <Symbol Address="0x48044F30" Name="rt_SimGetNextSampleHit" />
-    <Symbol Address="0x48044F00" Name="rt_SimInitTimingEngine" />
-    <Symbol Address="0x48044F40" Name="rt_SimUpdateDiscreteTaskSampleHits" />
-    <Symbol Address="0x4818C91C" Name="rtiAssertionMode" />
-    <Symbol Address="0x48046554" Name="rtiDataSetStorageEnabled" />
-    <Symbol Address="0x48044F50" Name="rti_assertion_handler" />
-    <Symbol Address="0x48044FE0" Name="rti_assertion_mode_msg" />
-    <Symbol Address="0x48044EC0" Name="rti_init" />
-    <Symbol Address="0x48043F80" Name="rti_th_timertask1_trigger_source" />
-    <Symbol Address="0x4818BF8C" Name="rtk_bind_interrupt" />
-    <Symbol Address="0x4818BF04" Name="rtk_create_task" />
-    <Symbol Address="0x4818BE94" Name="rtk_current_task_absolute_time_ptr_get" />
-    <Symbol Address="0x4818C0B4" Name="rtk_default_overrun_fcn" />
-    <Symbol Address="0x4818BF3C" Name="rtk_enable_services" />
-    <Symbol Address="0x4818C08C" Name="rtk_enter_idle_mode" />
-    <Symbol Address="0x4818C07C" Name="rtk_get_subentry" />
-    <Symbol Address="0x48043F70" Name="rtk_idle_function" />
-    <Symbol Address="0x4818C094" Name="rtk_initialize" />
-    <Symbol Address="0x4818C004" Name="rtk_leave_idle_mode" />
-    <Symbol Address="0x4818BF84" Name="rtk_overrun_flag_clear" />
-    <Symbol Address="0x4818BEBC" Name="rtk_reset_tasks" />
-    <Symbol Address="0x4818BEDC" Name="rtk_set_task_type" />
-    <Symbol Address="0x4818BEAC" Name="rtk_setup_temp_overrun_handling" />
-    <Symbol Address="0x4818BEEC" Name="rtk_task_name_set" />
-    <Symbol Address="0x4818BF4C" Name="rtk_task_task_calls_get" />
-    <Symbol Address="0x4818C054" Name="rtk_task_task_name_get" />
-    <Symbol Address="0x480458B0" Name="scalbn" />
-    <Symbol Address="0x4818BDA8" Name="simState" />
-    <Symbol Address="0x4818BE8C" Name="sqrt" />
-    <Symbol Address="0x4818C8F4" Name="taskMode" />
-    <Symbol Address="0x4818BE64" Name="ts_reset" />
-    <Symbol Address="0x4818C0C4" Name="vcm_module_register" />
-    <Symbol Address="0x4818C934" Name="xilapi_eesport_activeerrorset_uint32_T" />
-    <Symbol Address="0x4818C930" Name="xilapi_eesport_erroractivated_uint32_T" />
-    <Symbol Address="0x4818C92C" Name="xilapi_eesport_errorswitching_uint32_T" />
-    <Symbol Address="0x4818C928" Name="xilapi_eesport_flags_uint32_T" />
-    <Symbol Address="0x4818C924" Name="xilapi_eesport_trigger_uint32_T" />
+    <Symbol Address="0x4818CEB8" Name="currentTime" />
+    <Symbol Address="0x4818C564" Name="dsparam_copy_data_set" />
+    <Symbol Address="0x4818C5EC" Name="dsrtt_init" />
+    <Symbol Address="0x4818C53C" Name="dsrtt_script_service_post_computation" />
+    <Symbol Address="0x4818C614" Name="dsrtt_script_service_pre_computation" />
+    <Symbol Address="0x4818C4C4" Name="dsrtt_set_current_time" />
+    <Symbol Address="0x4818C6C4" Name="dsrtt_set_step_size" />
+    <Symbol Address="0x4818C878" Name="dsts_sum_of_reseted_time" />
+    <Symbol Address="0x4818C870" Name="errno" />
+    <Symbol Address="0x4818CEBC" Name="finalTime" />
+    <Symbol Address="0x48043F20" Name="initConditions" />
+    <Symbol Address="0x48043F30" Name="initVariables" />
+    <Symbol Address="0x4818C3F8" Name="lastSimState" />
+    <Symbol Address="0x48043F40" Name="main" />
+    <Symbol Address="0x4818C634" Name="memset" />
+    <Symbol Address="0x4818CEC0" Name="modelStepSize" />
+    <Symbol Address="0x4818C4B4" Name="msg_error_clear" />
+    <Symbol Address="0x4818C624" Name="msg_error_printf" />
+    <Symbol Address="0x4818C574" Name="msg_error_set" />
+    <Symbol Address="0x4818C60C" Name="msg_info_set" />
+    <Symbol Address="0x4818C880" Name="msg_last_error_no" />
+    <Symbol Address="0x4818C554" Name="msg_last_error_number" />
+    <Symbol Address="0x4818C6B4" Name="msg_set" />
+    <Symbol Address="0x4818C54C" Name="msg_warning_printf" />
+    <Symbol Address="0x4818CEF8" Name="pRTIAdcC1AnalogIn_Ch_10" />
+    <Symbol Address="0x4818CEFC" Name="pRTIAdcC1AnalogIn_Ch_11" />
+    <Symbol Address="0x4818CEE8" Name="pRTIAdcC1AnalogIn_Ch_13" />
+    <Symbol Address="0x4818CEEC" Name="pRTIAdcC1AnalogIn_Ch_14" />
+    <Symbol Address="0x4818CEF0" Name="pRTIAdcC1AnalogIn_Ch_15" />
+    <Symbol Address="0x4818CEE4" Name="pRTIAdcC1AnalogIn_Ch_16" />
+    <Symbol Address="0x4818CF00" Name="pRTIAdcC1AnalogIn_Ch_17" />
+    <Symbol Address="0x4818CF04" Name="pRTIAdcC1AnalogIn_Ch_18" />
+    <Symbol Address="0x4818CF08" Name="pRTIAdcC1AnalogIn_Ch_19" />
+    <Symbol Address="0x4818CEF4" Name="pRTIAdcC1AnalogIn_Ch_9" />
+    <Symbol Address="0x4818CF0C" Name="pRTIAdcC2AnalogIn_Ch_1" />
+    <Symbol Address="0x4818CF10" Name="pRTIAdcC2AnalogIn_Ch_2" />
+    <Symbol Address="0x4818CF14" Name="pRTIAdcC2AnalogIn_Ch_3" />
+    <Symbol Address="0x4818CF18" Name="pRTIAdcC2AnalogIn_Ch_4" />
+    <Symbol Address="0x4818CF1C" Name="pRTIAdcC2AnalogIn_Ch_5" />
+    <Symbol Address="0x4818CF20" Name="pRTIAdcC2AnalogIn_Ch_6" />
+    <Symbol Address="0x4818CEC8" Name="pRTIDacC1AnalogOut_Ch_1" />
+    <Symbol Address="0x4818CECC" Name="pRTIDacC1AnalogOut_Ch_2" />
+    <Symbol Address="0x4818CED0" Name="pRTIDacC1AnalogOut_Ch_3" />
+    <Symbol Address="0x4818CED4" Name="pRTIDacC1AnalogOut_Ch_4" />
+    <Symbol Address="0x4818CED8" Name="pRTIDacC1AnalogOut_Ch_5" />
+    <Symbol Address="0x4818CEDC" Name="pRTIDacC1AnalogOut_Ch_6" />
+    <Symbol Address="0x4818CEE0" Name="pRTIDacC1AnalogOut_Ch_9" />
+    <Symbol Address="0x4818CF40" Name="pRti_TIMERA_OCnt" />
+    <Symbol Address="0x4818CF38" Name="pRti_TIMERA_OMax" />
+    <Symbol Address="0x4818CF3C" Name="pRti_TIMERA_ORpt" />
+    <Symbol Address="0x4818CF34" Name="pRti_TIMERA_OType" />
+    <Symbol Address="0x4818CF48" Name="pRti_TIMERA_Prio" />
+    <Symbol Address="0x4818CF28" Name="pRti_TIMERA_STime" />
+    <Symbol Address="0x4818CF44" Name="pRti_TIMERA_TCnt" />
+    <Symbol Address="0x4818CF30" Name="pRti_TIMERA_TState" />
+    <Symbol Address="0x4818CF2C" Name="pRti_TIMERA_TTime" />
+    <Symbol Address="0x4818CEA0" Name="p_0_Pierre_Controller_robustlti_paramvar_real_T_0" />
+    <Symbol Address="0x4818CEA4" Name="p_1_Pierre_Controller_robustlti_paramvar_real_T_0" />
+    <Symbol Address="0x4818CEAC" Name="p_2_Pierre_Controller_robustlti_paramvar_int_T_2" />
+    <Symbol Address="0x4818CEA8" Name="p_2_Pierre_Controller_robustlti_paramvar_real_T_0" />
+    <Symbol Address="0x4818CEB0" Name="p_3_Pierre_Controller_robustlti_paramvar_real_T_0" />
+    <Symbol Address="0x48046388" Name="p_dsts_sum_of_reset_time" />
+    <Symbol Address="0x4804638C" Name="p_msg_last_error_no" />
+    <Symbol Address="0x4818C404" Name="p_xilapi_eesport_activeerrorset_uint32_T" />
+    <Symbol Address="0x4818C400" Name="p_xilapi_eesport_erroractivated_uint32_T" />
+    <Symbol Address="0x4818C3FC" Name="p_xilapi_eesport_errorswitching_uint32_T" />
+    <Symbol Address="0x48044F84" Name="pow" />
+    <Symbol Address="0x48044E80" Name="rt_SimGetNextSampleHit" />
+    <Symbol Address="0x48044E50" Name="rt_SimInitTimingEngine" />
+    <Symbol Address="0x48044E90" Name="rt_SimUpdateDiscreteTaskSampleHits" />
+    <Symbol Address="0x4818CF4C" Name="rtiAssertionMode" />
+    <Symbol Address="0x48046384" Name="rtiDataSetStorageEnabled" />
+    <Symbol Address="0x48044EA0" Name="rti_assertion_handler" />
+    <Symbol Address="0x48044F30" Name="rti_assertion_mode_msg" />
+    <Symbol Address="0x48044E10" Name="rti_init" />
+    <Symbol Address="0x48043ED0" Name="rti_th_timertask1_trigger_source" />
+    <Symbol Address="0x4818C5CC" Name="rtk_bind_interrupt" />
+    <Symbol Address="0x4818C544" Name="rtk_create_task" />
+    <Symbol Address="0x4818C4D4" Name="rtk_current_task_absolute_time_ptr_get" />
+    <Symbol Address="0x4818C6F4" Name="rtk_default_overrun_fcn" />
+    <Symbol Address="0x4818C57C" Name="rtk_enable_services" />
+    <Symbol Address="0x4818C6CC" Name="rtk_enter_idle_mode" />
+    <Symbol Address="0x4818C6BC" Name="rtk_get_subentry" />
+    <Symbol Address="0x48043EC0" Name="rtk_idle_function" />
+    <Symbol Address="0x4818C6D4" Name="rtk_initialize" />
+    <Symbol Address="0x4818C644" Name="rtk_leave_idle_mode" />
+    <Symbol Address="0x4818C5C4" Name="rtk_overrun_flag_clear" />
+    <Symbol Address="0x4818C4FC" Name="rtk_reset_tasks" />
+    <Symbol Address="0x4818C51C" Name="rtk_set_task_type" />
+    <Symbol Address="0x4818C4EC" Name="rtk_setup_temp_overrun_handling" />
+    <Symbol Address="0x4818C52C" Name="rtk_task_name_set" />
+    <Symbol Address="0x4818C58C" Name="rtk_task_task_calls_get" />
+    <Symbol Address="0x4818C694" Name="rtk_task_task_name_get" />
+    <Symbol Address="0x48045800" Name="scalbn" />
+    <Symbol Address="0x4818C3E8" Name="simState" />
+    <Symbol Address="0x4818C4CC" Name="sqrt" />
+    <Symbol Address="0x4818CF24" Name="taskMode" />
+    <Symbol Address="0x4818C4A4" Name="ts_reset" />
+    <Symbol Address="0x4818C704" Name="vcm_module_register" />
+    <Symbol Address="0x4818CF64" Name="xilapi_eesport_activeerrorset_uint32_T" />
+    <Symbol Address="0x4818CF60" Name="xilapi_eesport_erroractivated_uint32_T" />
+    <Symbol Address="0x4818CF5C" Name="xilapi_eesport_errorswitching_uint32_T" />
+    <Symbol Address="0x4818CF58" Name="xilapi_eesport_flags_uint32_T" />
+    <Symbol Address="0x4818CF54" Name="xilapi_eesport_trigger_uint32_T" />
   </Symbols>
 </NormalizedMapFile>
