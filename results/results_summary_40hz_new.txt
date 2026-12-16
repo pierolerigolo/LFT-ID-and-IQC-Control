@@ -36,3 +36,20 @@ Results summary (pipeline.d_summary), disturbance at 40 Hz
    7.6               -34.8       0.66          3.6        0     true
    worst |S(f_d)| = -34.8 dB, spread = 11.5 dB, min |1+L| = 0.21 (peak |S| 13.7 dB), notch (< -20 dB, all OPs) = 0.46 Hz
 
+== Test points (not in the identification): 5.9kg left; EST compensated with dmhat = 1.09
+
+-- TEST Robust (order 18)
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   5.9               -29.7       0.13         17.9       -2    false
+   worst |S(f_d)| = -29.7 dB, spread = 0.0 dB, min |1+L| = 0.13 (peak |S| 17.9 dB), notch (< -20 dB, all OPs) = 0.23 Hz
+
+-- TEST Param.-dependent (order 16), compensated
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   5.9               -47.0       0.00         51.4       -4    false
+   worst |S(f_d)| = -47.0 dB, spread = 0.0 dB, min |1+L| = 0.00 (peak |S| 51.4 dB), notch (< -20 dB, all OPs) = 1.84 Hz
+
+-- TEST Param.-dependent, compensation OFF
+   mass (kg)   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
+   5.9               -37.1       0.20         14.0       -2    false
+   worst |S(f_d)| = -37.1 dB, spread = 0.0 dB, min |1+L| = 0.20 (peak |S| 14.0 dB), notch (< -20 dB, all OPs) = 0.60 Hz
+
