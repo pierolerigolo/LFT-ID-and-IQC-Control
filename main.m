@@ -60,9 +60,9 @@ compare_id  = true;                          % plot the new id against the gain-
 frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output, old sweeps (Data/<frf_name>.mat)
 expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname_gc>.mat
 expname_new = 'newsim38l_etfe_nat';          % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
-id_labels   = ["0kg" "2.1kg" "3.8kg_left" "3.8kg_right" "5.9kg_left" "5.9kg_left_screwlesstight" "7.6kg"];   % new id: sweeps loaded
+id_labels   = ["0kg" "2.1kg" "3.8kg_left" "3.8kg_right" "5.9kg_left" "5.9kg_left_test2" "7.6kg"];   % new id: sweeps loaded
                                              % (Data/MIVIDA 151226/gfrf_<label>_xssweep_id.mat), id + test
-id_test     = ["5.9kg_left" "5.9kg_left_screwlesstight" "3.8kg_right"];   % new id: operating points kept out of the identification, to
+id_test     = ["5.9kg_left" "5.9kg_left_test2" "3.8kg_right"];   % new id: operating points kept out of the identification, to
                                              % test the controllers on (labels of a_frfID; strings(1,0) = none)
                                              % 'newsim_etfe_nat' + "3.8kg_right": id 0/2.1/5.9/7.6 kg (5.9 kg changes
                                              % above 100 Hz at each remount; robust eta0 1 failed in stage 1)
@@ -77,6 +77,9 @@ id_test     = ["5.9kg_left" "5.9kg_left_screwlesstight" "3.8kg_right"];   % new 
                                              % +22 dB at ~280 Hz); EST -47.2 dB at eta 0.45
                                              % 'newsim38l_etfe_nat': id 0/2.1/3.8 (left)/7.6 kg; tests 5.9 kg
                                              % left (tight and less tight) and 3.8 kg right
+                                             % "5.9kg_left_test2": 5.9 kg as mounted for the test-2 sine tests
+                                             % (copy of Experiments/16122026_test2_*/5.9+kg_sswp_newid.mat),
+                                             % replaces "5.9kg_left_screwlesstight" as test point
 compare_sweep = true;                        % new id (1 Hz sweep, fade-in) vs the morning one (10 Hz sweep)
 old_id      = 'old_sswp10hz/GFRF_iddata_newsim_etfe_nat';   % archived morning id (Data/<old_id>.mat); its raw
                                              % sweeps: Data/MIVIDA 151226/gfrf_<label>_oldsswp10hz_id.mat

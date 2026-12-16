@@ -58,7 +58,7 @@ switch P.source
         % 5.9 kg: the centred one (gfrf_5.9kg_xssweep_id.mat) changed above 100 Hz at each remount,
         % replaced by the off-centre one on the left. 5.9kg_left_screwlesstight: same mass, mounting
         % screw less tight (test point only: two 5.9 kg points must not both be in the identification)
-        label    = ["0kg" "2.1kg" "3.8kg_right" "3.8kg_left" "5.9kg_left" "5.9kg_left_screwlesstight" "7.6kg"];
+        label    = ["0kg" "2.1kg" "3.8kg_right" "3.8kg_left" "5.9kg_left" "5.9kg_left_screwlesstight" "5.9kg_left_test2" "7.6kg"];
         if isfield(P, 'labels'), label = string(P.labels); end
         realmass = str2double(regexp(label, '^[\d.]+', 'match', 'once'));   % "5.9kg_left" -> 5.9
         files    = cellstr(fullfile('Data', P.dir, arrayfun(@(l) replace(string(P.pattern), "<label>", l), label)));
