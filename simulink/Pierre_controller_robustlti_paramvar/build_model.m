@@ -341,6 +341,21 @@ pvsave = load(fullfile(iddir, 'controller', [fn_pv, '.mat']));
 Kname = ["Krob", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
 Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.eta) + ")", ...
          "EST (order " + pvsave.orderK + ", eta " + compose("%.2f", pvsave.eta) + ")"];
+% High-pass in front of the controllers (implementation, not in the synthesis): the plant has no
+% DC gain (accelerometer), so a slow controller mode (Kparvar: almost an integrator) integrates the
+% sensor offset and pins the PMA at V_sat (test 16.12, 3.8 kg). hp_fc = 0: off. ~1 Hz: +1.4 deg
+% of phase at 40 Hz, +3 deg at 18 Hz, gain unchanged; the |S| checks below include it
+hp_fc = 0;              % Hz (0 = off), first-order high-pass s/(s + 2*pi*hp_fc)
+hp_on = [true true];    % applied to [Krob, Kparvar]
+if hp_fc > 0
+    HP = c2d(tf([1 0], [1 2*pi*hp_fc]), Ts, 'tustin');
+    for c = find(hp_on), Klist{c} = Klist{c}*HP; end
+end
+for c = 1:2   % slow modes (|z| close to 1 at low frequency) and DC gain
+    pc = pole(Klist{c});   slow = pc(abs(pc) > 0.999 & abs(angle(pc))/(2*pi*Ts) < 5);
+    fprintf('%s: DC gain %.3g, slow poles (|z| > 0.999, < 5 Hz): %s\n', Kname(c), ...
+        abs(dcgain(Klist{c})), mat2str(slow.', 7));
+end
 for c = 1:2
     if Klist{c}.Ts ~= Ts, error('build_model: %s has Ts = %g, the model runs at %g', Kname(c), Klist{c}.Ts, Ts); end
     if isstable(Klist{c}), st = 'OL stable'; else, st = 'OL UNSTABLE'; end
