@@ -189,7 +189,8 @@ for f_dist = f_dist_list
             end
         end
         if ~isempty(file_rob) && ~isempty(file_pd)
-            pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist, 'tag', rtag));
+            pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist, 'tag', rtag, ...
+                'idname', ['GFRF_iddata_', expname]));
         end
         results.(fk) = struct('lft', B.file, 'lft_est', BE.file, 'robust', file_rob, 'est', file_pd, ...
             'T_robust', T_rob, 'T_est', T_est);
