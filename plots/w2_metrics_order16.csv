@@ -1,2 +1,2 @@
 Row,S80_worst_dB,S80_spread_dB,W1S_worst,W1S_worst_OP,W1S_worst_Hz,Speak_dB,min_1pL,notch_width_Hz,KS80_max_dB,KSpeak_dB,N_enc_total
-W2 robust (eta 1.06),-34.872,13.008,2.766,1,331.085,14.854,0.181,0.615,14.804,17.577,0
+W2 robust (eta 1.2),-29.189,11.633,13.061,1,39.085,7.569,0.418,0.21,6.024,19.447,0
