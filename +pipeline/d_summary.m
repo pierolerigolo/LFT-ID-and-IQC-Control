@@ -18,7 +18,8 @@ function d_summary(P)
 %               label_test), optional. Each test point is evaluated with both controllers (EST:
 %               compensated with dmhat interpolated at its mass, as on the board) and drawn dashed
 %   Outputs: results/results_summary_<f_dist>hz<tag>.txt, results/results_tables_<f_dist>hz<tag>.tex,
-%            plots/sensitivity_<f_dist>hz<tag>.pdf
+%            plots/sensitivity_<f_dist>hz<tag>.pdf; with test points also plots/cl_test_<f_dist>hz<tag>.pdf
+%            (|S|, |T|) and plots/nyquist_test_{robust,est}_<f_dist>hz<tag>.pdf (+ .csv)
 
 if ~isfield(P, 'tag'), P.tag = ''; end
 tag = P.tag;
@@ -132,6 +133,42 @@ for t = 1:2
 end
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
 exportgraphics(gcf, fullfile('plots', sprintf('sensitivity_%dhz%s.pdf', P.f_dist, tag)), 'ContentType', 'vector')
+
+%% Task 2b: test points, closed loop on the measured FRFs (|S|, |T|) and Nyquist of L = G K
+% identification masses (colour) and test points (black dashed) on the common FRF grid;
+% robust: raw FRFs, EST: compensated (test points with dmhat at their mass)
+if nT > 0
+    wc = GFRF_raw.Frequency;   wc = wc(wc >= min(GT_raw.Frequency) & wc <= max(GT_raw.Frequency));
+    GA = {[interp(GFRF_raw, wc), interp(GT_raw, wc)], [interp(GFRF, wc), interp(GT, wc)]};
+    labA = [compose("%g kg", realmass(:)); "test " + labT(:)];
+    KA = {ROB.K_final, PD.K_final};   nameA = ["robust", "est"];   clname = ["|S| = |1/(1+L)|", "|T| = |L/(1+L)|"];
+    ttl = ["Robust (order " + ROB.orderK + ", eta " + compose("%.2f", ROB.eta) + ")", ...
+           "EST (order " + PD.orderK + ", eta " + compose("%.2f", PD.eta) + "), compensated"];
+    for t = 1:2   % Nyquist of L: N_enc and closest point to -1 for every curve
+        utils.nyquistcheck(KA{t}, GA{t}, 'labels', labA, 'name', ttl(t) + ": L = G K", 'verbose', false, ...
+            'file', fullfile('plots', sprintf('nyquist_test_%s_%dhz%s', nameA(t), P.f_dist, tag)));
+    end
+    figure('Name', 'Closed loop on the measured FRFs, test points dashed', 'Position', [100 100 1000 600]);
+    tl = tiledlayout(2, 2, 'TileSpacing', 'compact');
+    for t = 1:2
+        for c = 1:2
+            nexttile(tl, (t - 1)*2 + c);   hold on;   grid on
+            for i = 1:size(GA{t}, 2)
+                L  = KA{t}*GA{t}(i);
+                CL = inv(1 + L);   if c == 2, CL = L*CL; end
+                if i <= nOP
+                    utils.magplot(CL, 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', labA(i));
+                else
+                    utils.magplot(CL, 'Color', 'k', 'LineStyle', '--', 'LineWidth', 1.2, 'DisplayName', labA(i));
+                end
+            end
+            xline(P.f_dist, ':', 'HandleVisibility', 'off');   xlim([10 500])
+            title(ttl(t) + ": " + clname(c))
+        end
+    end
+    legend(nexttile(tl, 1), 'Location', 'southwest');
+    exportgraphics(gcf, fullfile('plots', sprintf('cl_test_%dhz%s.pdf', P.f_dist, tag)), 'ContentType', 'vector')
+end
 
 %% Task 4: LaTeX table A (synthesis); table B needs the experiment recordings (Task 3)
 fid = fopen(fullfile('results', sprintf('results_tables_%dhz%s.tex', P.f_dist, tag)), 'w');
