@@ -331,7 +331,7 @@ fn      = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0
 f_design = 40;          % Hz, disturbance frequency of the controller (TMS_freq1 below)
 
 opensave = load(fullfile(iddir, 'controller', [fn, '.mat']));
-K = opensave.K_final;   % order 16, W1 -50 dB: worst |S(40 Hz)| -46.1 dB, spread 1.2 dB, eta 0.27
+Kpasrvar = opensave.K_final;   % order 16, W1 -50 dB: worst |S(40 Hz)| -46.1 dB, spread 1.2 dB, eta 0.27
 
 % Nominal second order model (block "Nominal 2nd Order Model")
 modelsave = load(fullfile(iddir, [lftname, '.mat']), 'Gdmnom');
