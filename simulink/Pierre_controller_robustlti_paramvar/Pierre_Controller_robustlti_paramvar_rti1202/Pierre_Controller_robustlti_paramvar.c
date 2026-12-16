@@ -5,7 +5,7 @@
  *
  * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Wed Dec 16 11:38:54 2026
+ * C source code generated on : Wed Dec 16 11:46:52 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -245,15 +245,15 @@ void Pierre_Controller_robustlti_paramvar_output(void)
   /* DiscreteStateSpace: '<S2>/Controller K param var' */
   {
     {
-      static const int_T colCidxRow0[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colCidxRow0[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pCidx = &colCidxRow0[0];
       const real_T *pC0 = Pierre_Controller_robustlti_p_P.ControllerKparamvar_C;
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *y0 = &Pierre_Controller_robustlti_p_B.ControllerKparamvar[0];
-      int_T numNonZero = 15;
+      int_T numNonZero = 16;
       *y0 = (*pC0++) * xd[*pCidx++];
       while (numNonZero--) {
         *y0 += (*pC0++) * xd[*pCidx++];
@@ -296,15 +296,15 @@ void Pierre_Controller_robustlti_paramvar_output(void)
   /* DiscreteStateSpace: '<S2>/Controller K robust' */
   {
     {
-      static const int_T colCidxRow0[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colCidxRow0[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pCidx = &colCidxRow0[0];
       const real_T *pC0 = Pierre_Controller_robustlti_p_P.ControllerKrobust_C;
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *y0 = &Pierre_Controller_robustlti_p_B.ControllerKrobust[0];
-      int_T numNonZero = 17;
+      int_T numNonZero = 18;
       *y0 = (*pC0++) * xd[*pCidx++];
       while (numNonZero--) {
         *y0 += (*pC0++) * xd[*pCidx++];
@@ -1113,18 +1113,18 @@ void Pierre_Controller_robustlti_paramvar_update(void)
 {
   /* Update for DiscreteStateSpace: '<S2>/Controller K param var' */
   {
-    real_T xnew[16];
+    real_T xnew[17];
 
     {
-      static const int_T colAidxRow0[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow0[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow0[0];
       const real_T *pA0 = Pierre_Controller_robustlti_p_P.ControllerKparamvar_A;
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew0 = &xnew[0];
-      int_T numNonZero = 15;
+      int_T numNonZero = 16;
       *pxnew0 = (*pA0++) * xd[*pAidx++];
       while (numNonZero--) {
         *pxnew0 += (*pA0++) * xd[*pAidx++];
@@ -1135,19 +1135,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow1[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow1[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow1[0];
-      const real_T *pA16 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[16];
+      const real_T *pA17 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[17];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew1 = &xnew[1];
-      int_T numNonZero = 15;
-      *pxnew1 = (*pA16++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew1 = (*pA17++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew1 += (*pA16++) * xd[*pAidx++];
+        *pxnew1 += (*pA17++) * xd[*pAidx++];
       }
     }
 
@@ -1155,19 +1155,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow2[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow2[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow2[0];
-      const real_T *pA32 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[32];
+      const real_T *pA34 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[34];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew2 = &xnew[2];
-      int_T numNonZero = 15;
-      *pxnew2 = (*pA32++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew2 = (*pA34++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew2 += (*pA32++) * xd[*pAidx++];
+        *pxnew2 += (*pA34++) * xd[*pAidx++];
       }
     }
 
@@ -1175,19 +1175,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow3[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow3[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow3[0];
-      const real_T *pA48 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[48];
+      const real_T *pA51 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[51];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew3 = &xnew[3];
-      int_T numNonZero = 15;
-      *pxnew3 = (*pA48++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew3 = (*pA51++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew3 += (*pA48++) * xd[*pAidx++];
+        *pxnew3 += (*pA51++) * xd[*pAidx++];
       }
     }
 
@@ -1195,19 +1195,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow4[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow4[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow4[0];
-      const real_T *pA64 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[64];
+      const real_T *pA68 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[68];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew4 = &xnew[4];
-      int_T numNonZero = 15;
-      *pxnew4 = (*pA64++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew4 = (*pA68++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew4 += (*pA64++) * xd[*pAidx++];
+        *pxnew4 += (*pA68++) * xd[*pAidx++];
       }
     }
 
@@ -1215,19 +1215,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow5[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow5[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow5[0];
-      const real_T *pA80 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[80];
+      const real_T *pA85 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[85];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew5 = &xnew[5];
-      int_T numNonZero = 15;
-      *pxnew5 = (*pA80++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew5 = (*pA85++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew5 += (*pA80++) * xd[*pAidx++];
+        *pxnew5 += (*pA85++) * xd[*pAidx++];
       }
     }
 
@@ -1235,19 +1235,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow6[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow6[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow6[0];
-      const real_T *pA96 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[96];
+      const real_T *pA102 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[102];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew6 = &xnew[6];
-      int_T numNonZero = 15;
-      *pxnew6 = (*pA96++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew6 = (*pA102++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew6 += (*pA96++) * xd[*pAidx++];
+        *pxnew6 += (*pA102++) * xd[*pAidx++];
       }
     }
 
@@ -1255,19 +1255,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow7[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow7[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow7[0];
-      const real_T *pA112 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[112];
+      const real_T *pA119 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[119];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew7 = &xnew[7];
-      int_T numNonZero = 15;
-      *pxnew7 = (*pA112++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew7 = (*pA119++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew7 += (*pA112++) * xd[*pAidx++];
+        *pxnew7 += (*pA119++) * xd[*pAidx++];
       }
     }
 
@@ -1275,19 +1275,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow8[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow8[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow8[0];
-      const real_T *pA128 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[128];
+      const real_T *pA136 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[136];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew8 = &xnew[8];
-      int_T numNonZero = 15;
-      *pxnew8 = (*pA128++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew8 = (*pA136++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew8 += (*pA128++) * xd[*pAidx++];
+        *pxnew8 += (*pA136++) * xd[*pAidx++];
       }
     }
 
@@ -1295,19 +1295,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow9[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow9[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow9[0];
-      const real_T *pA144 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[144];
+      const real_T *pA153 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[153];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew9 = &xnew[9];
-      int_T numNonZero = 15;
-      *pxnew9 = (*pA144++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew9 = (*pA153++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew9 += (*pA144++) * xd[*pAidx++];
+        *pxnew9 += (*pA153++) * xd[*pAidx++];
       }
     }
 
@@ -1315,19 +1315,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow10[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow10[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow10[0];
-      const real_T *pA160 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[160];
+      const real_T *pA170 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[170];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew10 = &xnew[10];
-      int_T numNonZero = 15;
-      *pxnew10 = (*pA160++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew10 = (*pA170++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew10 += (*pA160++) * xd[*pAidx++];
+        *pxnew10 += (*pA170++) * xd[*pAidx++];
       }
     }
 
@@ -1335,19 +1335,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow11[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow11[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow11[0];
-      const real_T *pA176 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[176];
+      const real_T *pA187 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[187];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew11 = &xnew[11];
-      int_T numNonZero = 15;
-      *pxnew11 = (*pA176++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew11 = (*pA187++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew11 += (*pA176++) * xd[*pAidx++];
+        *pxnew11 += (*pA187++) * xd[*pAidx++];
       }
     }
 
@@ -1355,19 +1355,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow12[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow12[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow12[0];
-      const real_T *pA192 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[192];
+      const real_T *pA204 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[204];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew12 = &xnew[12];
-      int_T numNonZero = 15;
-      *pxnew12 = (*pA192++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew12 = (*pA204++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew12 += (*pA192++) * xd[*pAidx++];
+        *pxnew12 += (*pA204++) * xd[*pAidx++];
       }
     }
 
@@ -1375,19 +1375,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow13[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow13[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow13[0];
-      const real_T *pA208 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[208];
+      const real_T *pA221 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[221];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew13 = &xnew[13];
-      int_T numNonZero = 15;
-      *pxnew13 = (*pA208++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew13 = (*pA221++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew13 += (*pA208++) * xd[*pAidx++];
+        *pxnew13 += (*pA221++) * xd[*pAidx++];
       }
     }
 
@@ -1395,19 +1395,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow14[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow14[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow14[0];
-      const real_T *pA224 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[224];
+      const real_T *pA238 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[238];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew14 = &xnew[14];
-      int_T numNonZero = 15;
-      *pxnew14 = (*pA224++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew14 = (*pA238++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew14 += (*pA224++) * xd[*pAidx++];
+        *pxnew14 += (*pA238++) * xd[*pAidx++];
       }
     }
 
@@ -1415,27 +1415,31 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow15[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15 };
+      static const int_T colAidxRow15[17] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16 };
 
       const int_T *pAidx = &colAidxRow15[0];
-      const real_T *pA240 =
-        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[240];
+      const real_T *pA255 =
+        &Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[255];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
       real_T *pxnew15 = &xnew[15];
-      int_T numNonZero = 15;
-      *pxnew15 = (*pA240++) * xd[*pAidx++];
+      int_T numNonZero = 16;
+      *pxnew15 = (*pA255++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew15 += (*pA240++) * xd[*pAidx++];
+        *pxnew15 += (*pA255++) * xd[*pAidx++];
       }
     }
 
     xnew[15] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[15])*
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
+    xnew[16] = (Pierre_Controller_robustlti_p_P.ControllerKparamvar_A[272])*
+      Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[16];
+    xnew[16] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[16])*
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     (void) memcpy(&Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0],
                   xnew,
-                  sizeof(real_T)*16);
+                  sizeof(real_T)*17);
   }
 
   /* Update for DiscreteTransferFcn: '<S2>/Nominal 2nd Order Model' */
@@ -1454,18 +1458,18 @@ void Pierre_Controller_robustlti_paramvar_update(void)
 
   /* Update for DiscreteStateSpace: '<S2>/Controller K robust' */
   {
-    real_T xnew[18];
+    real_T xnew[19];
 
     {
-      static const int_T colAidxRow0[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow0[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow0[0];
       const real_T *pA0 = Pierre_Controller_robustlti_p_P.ControllerKrobust_A;
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew0 = &xnew[0];
-      int_T numNonZero = 17;
+      int_T numNonZero = 18;
       *pxnew0 = (*pA0++) * xd[*pAidx++];
       while (numNonZero--) {
         *pxnew0 += (*pA0++) * xd[*pAidx++];
@@ -1476,19 +1480,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow1[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow1[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow1[0];
-      const real_T *pA18 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
-        [18];
+      const real_T *pA19 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
+        [19];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew1 = &xnew[1];
-      int_T numNonZero = 17;
-      *pxnew1 = (*pA18++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew1 = (*pA19++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew1 += (*pA18++) * xd[*pAidx++];
+        *pxnew1 += (*pA19++) * xd[*pAidx++];
       }
     }
 
@@ -1496,19 +1500,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow2[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow2[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow2[0];
-      const real_T *pA36 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
-        [36];
+      const real_T *pA38 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
+        [38];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew2 = &xnew[2];
-      int_T numNonZero = 17;
-      *pxnew2 = (*pA36++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew2 = (*pA38++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew2 += (*pA36++) * xd[*pAidx++];
+        *pxnew2 += (*pA38++) * xd[*pAidx++];
       }
     }
 
@@ -1516,19 +1520,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow3[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow3[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow3[0];
-      const real_T *pA54 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
-        [54];
+      const real_T *pA57 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
+        [57];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew3 = &xnew[3];
-      int_T numNonZero = 17;
-      *pxnew3 = (*pA54++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew3 = (*pA57++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew3 += (*pA54++) * xd[*pAidx++];
+        *pxnew3 += (*pA57++) * xd[*pAidx++];
       }
     }
 
@@ -1536,19 +1540,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow4[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow4[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow4[0];
-      const real_T *pA72 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
-        [72];
+      const real_T *pA76 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
+        [76];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew4 = &xnew[4];
-      int_T numNonZero = 17;
-      *pxnew4 = (*pA72++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew4 = (*pA76++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew4 += (*pA72++) * xd[*pAidx++];
+        *pxnew4 += (*pA76++) * xd[*pAidx++];
       }
     }
 
@@ -1556,19 +1560,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow5[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow5[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow5[0];
-      const real_T *pA90 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
-        [90];
+      const real_T *pA95 = &Pierre_Controller_robustlti_p_P.ControllerKrobust_A
+        [95];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew5 = &xnew[5];
-      int_T numNonZero = 17;
-      *pxnew5 = (*pA90++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew5 = (*pA95++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew5 += (*pA90++) * xd[*pAidx++];
+        *pxnew5 += (*pA95++) * xd[*pAidx++];
       }
     }
 
@@ -1576,19 +1580,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow6[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow6[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow6[0];
-      const real_T *pA108 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[108];
+      const real_T *pA114 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[114];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew6 = &xnew[6];
-      int_T numNonZero = 17;
-      *pxnew6 = (*pA108++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew6 = (*pA114++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew6 += (*pA108++) * xd[*pAidx++];
+        *pxnew6 += (*pA114++) * xd[*pAidx++];
       }
     }
 
@@ -1596,19 +1600,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow7[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow7[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow7[0];
-      const real_T *pA126 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[126];
+      const real_T *pA133 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[133];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew7 = &xnew[7];
-      int_T numNonZero = 17;
-      *pxnew7 = (*pA126++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew7 = (*pA133++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew7 += (*pA126++) * xd[*pAidx++];
+        *pxnew7 += (*pA133++) * xd[*pAidx++];
       }
     }
 
@@ -1616,19 +1620,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow8[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow8[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow8[0];
-      const real_T *pA144 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[144];
+      const real_T *pA152 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[152];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew8 = &xnew[8];
-      int_T numNonZero = 17;
-      *pxnew8 = (*pA144++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew8 = (*pA152++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew8 += (*pA144++) * xd[*pAidx++];
+        *pxnew8 += (*pA152++) * xd[*pAidx++];
       }
     }
 
@@ -1636,19 +1640,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow9[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow9[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow9[0];
-      const real_T *pA162 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[162];
+      const real_T *pA171 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[171];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew9 = &xnew[9];
-      int_T numNonZero = 17;
-      *pxnew9 = (*pA162++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew9 = (*pA171++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew9 += (*pA162++) * xd[*pAidx++];
+        *pxnew9 += (*pA171++) * xd[*pAidx++];
       }
     }
 
@@ -1656,19 +1660,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow10[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow10[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow10[0];
-      const real_T *pA180 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[180];
+      const real_T *pA190 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[190];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew10 = &xnew[10];
-      int_T numNonZero = 17;
-      *pxnew10 = (*pA180++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew10 = (*pA190++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew10 += (*pA180++) * xd[*pAidx++];
+        *pxnew10 += (*pA190++) * xd[*pAidx++];
       }
     }
 
@@ -1676,19 +1680,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow11[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow11[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow11[0];
-      const real_T *pA198 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[198];
+      const real_T *pA209 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[209];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew11 = &xnew[11];
-      int_T numNonZero = 17;
-      *pxnew11 = (*pA198++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew11 = (*pA209++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew11 += (*pA198++) * xd[*pAidx++];
+        *pxnew11 += (*pA209++) * xd[*pAidx++];
       }
     }
 
@@ -1696,19 +1700,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow12[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow12[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow12[0];
-      const real_T *pA216 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[216];
+      const real_T *pA228 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[228];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew12 = &xnew[12];
-      int_T numNonZero = 17;
-      *pxnew12 = (*pA216++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew12 = (*pA228++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew12 += (*pA216++) * xd[*pAidx++];
+        *pxnew12 += (*pA228++) * xd[*pAidx++];
       }
     }
 
@@ -1716,19 +1720,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow13[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow13[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow13[0];
-      const real_T *pA234 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[234];
+      const real_T *pA247 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[247];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew13 = &xnew[13];
-      int_T numNonZero = 17;
-      *pxnew13 = (*pA234++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew13 = (*pA247++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew13 += (*pA234++) * xd[*pAidx++];
+        *pxnew13 += (*pA247++) * xd[*pAidx++];
       }
     }
 
@@ -1736,19 +1740,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow14[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow14[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow14[0];
-      const real_T *pA252 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[252];
+      const real_T *pA266 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[266];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew14 = &xnew[14];
-      int_T numNonZero = 17;
-      *pxnew14 = (*pA252++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew14 = (*pA266++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew14 += (*pA252++) * xd[*pAidx++];
+        *pxnew14 += (*pA266++) * xd[*pAidx++];
       }
     }
 
@@ -1756,19 +1760,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow15[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow15[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow15[0];
-      const real_T *pA270 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[270];
+      const real_T *pA285 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[285];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew15 = &xnew[15];
-      int_T numNonZero = 17;
-      *pxnew15 = (*pA270++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew15 = (*pA285++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew15 += (*pA270++) * xd[*pAidx++];
+        *pxnew15 += (*pA285++) * xd[*pAidx++];
       }
     }
 
@@ -1776,19 +1780,19 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow16[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow16[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow16[0];
-      const real_T *pA288 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[288];
+      const real_T *pA304 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[304];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew16 = &xnew[16];
-      int_T numNonZero = 17;
-      *pxnew16 = (*pA288++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew16 = (*pA304++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew16 += (*pA288++) * xd[*pAidx++];
+        *pxnew16 += (*pA304++) * xd[*pAidx++];
       }
     }
 
@@ -1796,27 +1800,31 @@ void Pierre_Controller_robustlti_paramvar_update(void)
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
-      static const int_T colAidxRow17[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        11, 12, 13, 14, 15, 16, 17 };
+      static const int_T colAidxRow17[19] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18 };
 
       const int_T *pAidx = &colAidxRow17[0];
-      const real_T *pA306 =
-        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[306];
+      const real_T *pA323 =
+        &Pierre_Controller_robustlti_p_P.ControllerKrobust_A[323];
       const real_T *xd =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
       real_T *pxnew17 = &xnew[17];
-      int_T numNonZero = 17;
-      *pxnew17 = (*pA306++) * xd[*pAidx++];
+      int_T numNonZero = 18;
+      *pxnew17 = (*pA323++) * xd[*pAidx++];
       while (numNonZero--) {
-        *pxnew17 += (*pA306++) * xd[*pAidx++];
+        *pxnew17 += (*pA323++) * xd[*pAidx++];
       }
     }
 
     xnew[17] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[17])*
       Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
+    xnew[18] = (Pierre_Controller_robustlti_p_P.ControllerKrobust_A[342])*
+      Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[18];
+    xnew[18] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[18])*
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     (void) memcpy(&Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0],
                   xnew,
-                  sizeof(real_T)*18);
+                  sizeof(real_T)*19);
   }
 
   /* Update absolute time for base rate */
@@ -31007,7 +31015,7 @@ void Pierre_Controller_robustlti_paramvar_initialize(void)
       int_T i1;
       real_T *dw_DSTATE =
         &Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0];
-      for (i1=0; i1 < 16; i1++) {
+      for (i1=0; i1 < 17; i1++) {
         dw_DSTATE[i1] =
           Pierre_Controller_robustlti_p_P.ControllerKparamvar_InitialCond;
       }
@@ -31026,7 +31034,7 @@ void Pierre_Controller_robustlti_paramvar_initialize(void)
       int_T i1;
       real_T *dw_DSTATE =
         &Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0];
-      for (i1=0; i1 < 18; i1++) {
+      for (i1=0; i1 < 19; i1++) {
         dw_DSTATE[i1] =
           Pierre_Controller_robustlti_p_P.ControllerKrobust_InitialCondit;
       }

@@ -5,7 +5,7 @@
    Declaration of function that initializes the global TRC pointers
 
    RTI1202 25.2 (02-Nov-2025)
-   Wed Dec 16 11:38:54 2026
+   Wed Dec 16 11:46:52 2026
 
    Copyright 2026, dSPACE GmbH. All rights reserved.
 

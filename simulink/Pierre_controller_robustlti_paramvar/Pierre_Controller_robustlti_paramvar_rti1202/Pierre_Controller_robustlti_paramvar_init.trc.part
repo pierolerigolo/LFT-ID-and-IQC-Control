@@ -5,10 +5,10 @@
 
 -- Type definitions for arrays
 typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_3 flt(64,IEEE)[3]
-typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_256 flt(64,IEEE)[256]
-typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_16 flt(64,IEEE)[16]
-typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_324 flt(64,IEEE)[324]
-typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_18 flt(64,IEEE)[18]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_273 flt(64,IEEE)[273]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_17 flt(64,IEEE)[17]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_343 flt(64,IEEE)[343]
+typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_19 flt(64,IEEE)[19]
 typedef Pierre_Controller_robustlti_paramvar_ArrayDT0_6 flt(64,IEEE)[6]
 
 

@@ -345,7 +345,7 @@ Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.et
 % DC gain (accelerometer), so a slow controller mode (Kparvar: almost an integrator) integrates the
 % sensor offset and pins the PMA at V_sat (test 16.12, 3.8 kg). hp_fc = 0: off. ~1 Hz: +1.4 deg
 % of phase at 40 Hz, +3 deg at 18 Hz, gain unchanged; the |S| checks below include it
-hp_fc = 0;              % Hz (0 = off), first-order high-pass s/(s + 2*pi*hp_fc)
+hp_fc = 1;              % Hz (0 = off), first-order high-pass s/(s + 2*pi*hp_fc)
 hp_on = [true true];    % applied to [Krob, Kparvar]
 if hp_fc > 0
     HP = c2d(tf([1 0], [1 2*pi*hp_fc]), Ts, 'tustin');
