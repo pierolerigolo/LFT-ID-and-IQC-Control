@@ -326,18 +326,21 @@ iddir   = datadir;
 expname = 'newsim38l_etfe_nat';
 lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40';   % b_lftID (G_dm, G_nom)
 estname = [lftname, '_estfix0'];                                            % b_lftEst (dm_i)
-fn_ro   = [lftname, '_controller_order18_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.02_multi_freq'];
-fn_pv   = ['EST_', estname, '_controller_order16_40hz_-54db_nperfoptiIQC_notconv_etai0.10_etaf0.48_multi_freq'];
+fn_ro   = [lftname, '_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq'];
+fn_pv   = ['EST_', estname, '_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq'];
+% Experiments: name the folder after the controllers on the board, e.g.
+% Data/Experiments/<date>_test<n>_<expname>_Krob-o16-44dB_Kparvar-o16-50dB-eta0.05_hp1Hz
+% previous (test 1, 16.12.2026): Krob order 18 -40 dB (etaf1.02), Kparvar order 16 -54 dB eta0 0.10 (etaf0.48)
 % previous EST controller on the setup (morning id, Data/old_sswp10hz):
 % EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq
 f_design = 40;          % Hz, disturbance frequency of the controllers (TMS_freq1 below)
 
 rosave = load(fullfile(iddir, 'controller', [fn_ro, '.mat']));
 pvsave = load(fullfile(iddir, 'controller', [fn_pv, '.mat']));
-% robust : order 18, W1 -40 dB, eta 1.02: worst |S(40 Hz)| -27.5 dB, spread 11.7 dB, min|1+L| 0.43
-% EST    : order 16, W1 -54 dB, eta 0.48: worst |S(40 Hz)| -48.5 dB, spread 1.9 dB,  min|1+L| 0.26
-% test points (not in the id), on the measured FRFs: 3.8 kg right: robust UNSTABLE, EST stable but
-% |1+L| 0.003 at 448 Hz; 5.9 kg left (tight screws): both UNSTABLE; 5.9 kg left less tight: both stable
+% robust : order 16, W1 -44 dB, eta 1.20: worst |S(40 Hz)| -29.2 dB, min|1+L| 0.42
+% EST    : order 16, W1 -50 dB, eta0 0.05, eta 0.41: worst |S(40 Hz)| -48.1 dB, min|1+L| 0.40
+% test points (not in the id), on the measured FRFs (d_sweep): 3.8 kg right: robust |1+L| 0.30,
+% EST 0.47; 5.9 kg left less tight: robust 0.50, EST 0.23; 5.9 kg left (tight screws): both UNSTABLE
 Kname = ["Krob", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
 Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.eta) + ")", ...
          "EST (order " + pvsave.orderK + ", eta " + compose("%.2f", pvsave.eta) + ")"];
