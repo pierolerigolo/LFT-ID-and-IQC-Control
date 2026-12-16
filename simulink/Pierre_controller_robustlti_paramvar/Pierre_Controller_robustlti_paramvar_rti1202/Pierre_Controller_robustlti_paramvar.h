@@ -3,9 +3,9 @@
  *
  * Code generation for model "Pierre_Controller_robustlti_paramvar".
  *
- * Model version              : 7.2
+ * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Tue Dec 15 15:09:21 2026
+ * C source code generated on : Wed Dec 16 11:46:52 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -151,9 +151,9 @@ typedef struct {
 
 /* Block states (default storage) for system '<Root>' */
 typedef struct {
-  real_T ControllerKparamvar_DSTATE[16];/* '<S2>/Controller K param var' */
+  real_T ControllerKparamvar_DSTATE[17];/* '<S2>/Controller K param var' */
   real_T Nominal2ndOrderModel_states[6];/* '<S2>/Nominal 2nd Order Model' */
-  real_T ControllerKrobust_DSTATE[16]; /* '<S2>/Controller K robust' */
+  real_T ControllerKrobust_DSTATE[19]; /* '<S2>/Controller K robust' */
   real_T Nominal2ndOrderModel_tmp[3];  /* '<S2>/Nominal 2nd Order Model' */
   struct {
     void *TimePtr;
@@ -285,13 +285,13 @@ struct P_Pierre_Controller_robustlti_T_ {
   real_T g2ms2_Wilcoxon_Gain_i;        /* Expression: 9.80655
                                         * Referenced by: '<S50>/g2ms^2_Wilcoxon'
                                         */
-  real_T ControllerKparamvar_A[256];/* Computed Parameter: ControllerKparamvar_A
+  real_T ControllerKparamvar_A[273];/* Computed Parameter: ControllerKparamvar_A
                                      * Referenced by: '<S2>/Controller K param var'
                                      */
-  real_T ControllerKparamvar_B[16]; /* Computed Parameter: ControllerKparamvar_B
+  real_T ControllerKparamvar_B[17]; /* Computed Parameter: ControllerKparamvar_B
                                      * Referenced by: '<S2>/Controller K param var'
                                      */
-  real_T ControllerKparamvar_C[16]; /* Computed Parameter: ControllerKparamvar_C
+  real_T ControllerKparamvar_C[17]; /* Computed Parameter: ControllerKparamvar_C
                                      * Referenced by: '<S2>/Controller K param var'
                                      */
   real_T ControllerKparamvar_D;     /* Computed Parameter: ControllerKparamvar_D
@@ -303,13 +303,13 @@ struct P_Pierre_Controller_robustlti_T_ {
   real_T Nominal2ndOrderModel_InitialSta;/* Expression: 0
                                           * Referenced by: '<S2>/Nominal 2nd Order Model'
                                           */
-  real_T ControllerKrobust_A[256];    /* Computed Parameter: ControllerKrobust_A
+  real_T ControllerKrobust_A[343];    /* Computed Parameter: ControllerKrobust_A
                                        * Referenced by: '<S2>/Controller K robust'
                                        */
-  real_T ControllerKrobust_B[16];     /* Computed Parameter: ControllerKrobust_B
+  real_T ControllerKrobust_B[19];     /* Computed Parameter: ControllerKrobust_B
                                        * Referenced by: '<S2>/Controller K robust'
                                        */
-  real_T ControllerKrobust_C[16];     /* Computed Parameter: ControllerKrobust_C
+  real_T ControllerKrobust_C[19];     /* Computed Parameter: ControllerKrobust_C
                                        * Referenced by: '<S2>/Controller K robust'
                                        */
   real_T ControllerKrobust_D;         /* Computed Parameter: ControllerKrobust_D

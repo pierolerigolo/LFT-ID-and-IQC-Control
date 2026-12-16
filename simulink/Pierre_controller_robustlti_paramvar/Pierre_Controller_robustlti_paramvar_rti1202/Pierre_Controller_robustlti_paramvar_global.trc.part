@@ -7,14 +7,14 @@ group "Tunable Parameters"
 	{
 	 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 	 alias:   "Gnomden"
-	 value:   [1.0, -1.9178183463683045, 0.97482386586606362]
+	 value:   [1.0, -1.9172310756891129, 0.97692799860681157]
 	 flags:   PARAM
 	}
 	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[3]
 	{
 	 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 	 alias:   "Gnomnum"
-	 value:   [0.22960985845591469, -0.45921971691182939, 0.22960985845591469]
+	 value:   [0.23772067215846931, -0.47544134431693863, 0.23772067215846931]
 	 flags:   PARAM
 	}
 	p_1_Pierre_Controller_robustlti_paramvar_real_T_0[6]
@@ -140,7 +140,7 @@ group "Tunable Parameters"
 	{
 	 type:    flt(64,IEEE)*
 	 alias:   "dmhat"
-	 value:   1.8702585370911251
+	 value:   1.761616250159852
 	 flags:   PARAM
 	}
 
