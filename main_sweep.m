@@ -63,7 +63,9 @@ pipeline.c_synthesis(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 
 fprintf('\nEST sweep done after %.0f min\n', toc(t_start)/60);
 
 %% d: sweep tables (every controller of this id on disk, best first)
-T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, 'tag', rtag));
+T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, 'tag', rtag, ...
+    'testname', ['GFRF_iddata_', expname]));
 ref = '';   if height(T_rob) > 0, ref = char(T_rob.file(1)); end
-T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', ref, 'tag', rtag));
+T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', ref, 'tag', rtag, ...
+    'testname', ['GFRF_iddata_', expname]));
 fprintf('\nmain_sweep finished in %.0f min\n', toc(t_start)/60);

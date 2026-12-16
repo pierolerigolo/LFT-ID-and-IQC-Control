@@ -14,6 +14,10 @@ function T = d_sweep(P)
 %   P.mode      "robust" | "est"
 %   P.f_dist    disturbance frequency (Hz)
 %   P.ref_file  optional reference controller ('' = none)
+%   P.testname  optional a_frfID file with test points (Data/<testname>.mat: GFRF_test, realmass_test,
+%               label_test): every controller is also evaluated on them (est: compensated with dmhat
+%               interpolated at their mass), columns test_S80_worst_dB, test_min_1pL, test_N_enc,
+%               test_ok (N_enc 0 and min|1+L| >= min1pL_min). Not used in the ranking
 %   T.file      controller file names (Data/controller, no .mat), best first
 %   Output: plots/d_sweep_<mode>_<f_dist>hz_table.csv and _top_* plots.
 
@@ -30,6 +34,21 @@ L = load(fullfile('Data', [P.idname, '.mat']));
 GFRF = utils.addfreq(L.GFRF, omega_d);   realmass = L.realmass;
 if isfield(L, 'GFRF_raw'), GFRF_raw = utils.addfreq(L.GFRF_raw, omega_d); else, GFRF_raw = GFRF; end
 nOP  = size(GFRF, 2);
+nT   = 0;   % test points (not in the identification)
+if isfield(P, 'testname') && ~isempty(P.testname)
+    I = load(fullfile('Data', [P.testname, '.mat']));
+    if isfield(I, 'GFRF_test') && ~isempty(I.GFRF_test)
+        GT = utils.addfreq(I.GFRF_test, omega_d);   nT = size(GT, 2);
+        if P.mode == "est"   % compensated with dmhat at the test masses, as on the setup
+            Ln = load(fullfile('Data', [regexprep(P.idname, '_estfix[^_]*$', ''), '.mat']), 'Gdmnom');
+            dmT = interp1(realmass, L.dm_i, I.realmass_test, 'linear', 'extrap');
+            GnT = squeeze(freqresp(Ln.Gdmnom, GT.Frequency));
+            for jt = 1:nT
+                GT.ResponseData(1, jt, :) = squeeze(GT.ResponseData(1, jt, :)).*(1 + dmT(jt)*GnT);
+            end
+        end
+    end
+end
 cdir = fullfile('Data', 'controller');
 ftag = sprintf('d_sweep_%s_%dhz%s', P.mode, P.f_dist, P.tag);
 
@@ -38,7 +57,7 @@ files = dir(fullfile(cdir, [prefix, P.idname, '_controller_*.mat']));
 n = numel(files);
 if n == 0, warning('d:none', 'no controller %s%s_controller_*.mat', prefix, P.idname); T = table(); return, end
 key = strings(n, 1);  order = nan(n, 1);  peak_dB = order;  zeta_d = order;  eta0 = order;  eta = order;
-olstable = false(n, 1);  M = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
+olstable = false(n, 1);  M = cell(n, 1);  MT = cell(n, 1);  NT = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
 for j = 1:n
     s = load(fullfile(cdir, files(j).name), 'K_final', 'W1_frd', 'eta', 'eta0', 'orderK');
     file(j) = erase(files(j).name, '.mat');
@@ -50,9 +69,24 @@ for j = 1:n
     eta0(j) = s.eta0;   eta(j) = s.eta;   Ks{j} = s.K_final;
     olstable(j) = isstable(s.K_final);
     M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d, 'verbose', false);
+    if nT > 0
+        MT{j} = utils.ctrlmetrics({s.K_final}, key(j), GT, s.W1_frd, omega_d, 'verbose', false);
+        NT{j} = utils.nyquistcheck(s.K_final, GT, 'verbose', false);   close(gcf)   % per test point
+    end
 end
 M = vertcat(M{:});
 T = [table(key, order, peak_dB, zeta_d, eta0, eta, olstable), M, table(file)];
+if nT > 0
+    MT = vertcat(MT{:});
+    T.test_S80_worst_dB = MT.S80_worst_dB;   T.test_min_1pL = MT.min_1pL;   T.test_N_enc = MT.N_enc_total;
+    T.test_ok = olstable & MT.N_enc_total == 0 & MT.min_1pL >= min1pL_min;
+    labT = matlab.lang.makeValidName(string(I.label_test));   % per test point: N_enc, min |1+L|, its frequency
+    for jt = 1:nT
+        T.("N_" + labT(jt))   = cellfun(@(x) x.N_enc(jt), NT);
+        T.("m_" + labT(jt))   = cellfun(@(x) x.min_1pL(jt), NT);
+        T.("fHz_" + labT(jt)) = cellfun(@(x) x.f_Hz(jt), NT);
+    end
+end
 T.Properties.RowNames = {};
 T.idx = (1:n).';
 T.ok = T.olstable & T.N_enc_total == 0 & T.min_1pL >= min1pL_min ...
