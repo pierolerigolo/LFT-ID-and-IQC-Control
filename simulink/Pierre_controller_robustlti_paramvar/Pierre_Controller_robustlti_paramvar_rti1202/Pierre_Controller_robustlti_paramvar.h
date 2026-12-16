@@ -3,9 +3,9 @@
  *
  * Code generation for model "Pierre_Controller_robustlti_paramvar".
  *
- * Model version              : 7.4
+ * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Wed Dec 16 11:32:15 2026
+ * C source code generated on : Wed Dec 16 11:38:54 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -78,10 +78,11 @@ typedef struct {
   real_T GainADC_Ch16;                 /* '<S14>/GainADC_Ch16' */
   real_T g2ms2_Wilcoxon_o;             /* '<S50>/g2ms^2_Wilcoxon' */
   real_T Sum2;                         /* '<Root>/Sum2' */
+  real_T MultiportSwitch2[3];          /* '<S2>/Multiport Switch2' */
   real_T ControllerKparamvar[3];       /* '<S2>/Controller K param var' */
   real_T Nominal2ndOrderModel[3];      /* '<S2>/Nominal 2nd Order Model' */
   real_T ControllerKrobust[3];         /* '<S2>/Controller K robust' */
-  real_T MultiportSwitch2[3];          /* '<S2>/Multiport Switch2' */
+  real_T MultiportSwitch1[3];          /* '<S2>/Multiport Switch1' */
   real_T dSpaceConversion[3];          /* '<S2>/dSpace Conversion' */
   real_T StabilityGain[3];             /* '<S2>/Stability Gain' */
   real_T Gain4;                        /* '<S2>/Gain4' */
@@ -144,7 +145,6 @@ typedef struct {
   real_T signal;                       /* '<S18>/MATLAB Function' */
   real_T u_exc_cmd;                    /* '<Root>/MATLAB Function' */
   real_T u_exc_dist;                   /* '<Root>/MATLAB Function' */
-  real_T MultiportSwitch1[3];          /* '<S2>/Multiport Switch1' */
   real_T Multiply[3];                  /* '<S2>/Multiply' */
   real_T Sum_f[3];                     /* '<S2>/Sum' */
 } B_Pierre_Controller_robustlti_T;
@@ -246,14 +246,14 @@ struct P_Pierre_Controller_robustlti_T_ {
   real_T dmhat;                        /* Variable: dmhat
                                         * Referenced by: '<S2>/Multiply'
                                         */
-  real_T Switch_Controller_Type_Value; /* Expression: 2
-                                        * Referenced by: '<S2>/Switch_Controller_Type'
-                                        */
   real_T Zero_command_Value;           /* Expression: 0
                                         * Referenced by: '<S2>/Zero_command'
                                         */
   real_T GainADC_Ch1_Gain;             /* Expression: 50
                                         * Referenced by: '<S4>/GainADC_Ch1'
+                                        */
+  real_T Switch_Controller_Type_Value; /* Expression: 2
+                                        * Referenced by: '<S2>/Switch_Controller_Type'
                                         */
   real_T Switch_Controller_Value;      /* Expression: 2
                                         * Referenced by: '<S2>/Switch_Controller'

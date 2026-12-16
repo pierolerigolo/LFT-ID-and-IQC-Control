@@ -3,9 +3,9 @@
  *
  * Code generation for model "Pierre_Controller_robustlti_paramvar".
  *
- * Model version              : 7.4
+ * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Wed Dec 16 11:32:15 2026
+ * C source code generated on : Wed Dec 16 11:38:54 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -121,11 +121,6 @@ P_Pierre_Controller_robustlti_T Pierre_Controller_robustlti_p_P = {
    */
   1.761616250159852,
 
-  /* Expression: 2
-   * Referenced by: '<S2>/Switch_Controller_Type'
-   */
-  2.0,
-
   /* Expression: 0
    * Referenced by: '<S2>/Zero_command'
    */
@@ -135,6 +130,11 @@ P_Pierre_Controller_robustlti_T Pierre_Controller_robustlti_p_P = {
    * Referenced by: '<S4>/GainADC_Ch1'
    */
   50.0,
+
+  /* Expression: 2
+   * Referenced by: '<S2>/Switch_Controller_Type'
+   */
+  2.0,
 
   /* Expression: 2
    * Referenced by: '<S2>/Switch_Controller'

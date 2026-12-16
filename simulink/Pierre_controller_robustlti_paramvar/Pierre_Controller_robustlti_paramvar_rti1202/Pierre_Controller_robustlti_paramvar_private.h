@@ -3,9 +3,9 @@
  *
  * Code generation for model "Pierre_Controller_robustlti_paramvar".
  *
- * Model version              : 7.4
+ * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Wed Dec 16 11:32:15 2026
+ * C source code generated on : Wed Dec 16 11:38:54 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping

@@ -3,9 +3,9 @@
  *
  * Code generation for model "Pierre_Controller_robustlti_paramvar".
  *
- * Model version              : 7.4
+ * Model version              : 7.5
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Wed Dec 16 11:32:15 2026
+ * C source code generated on : Wed Dec 16 11:38:54 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -217,6 +217,31 @@ void Pierre_Controller_robustlti_paramvar_output(void)
     Pierre_Controller_robustlti_p_P.Reference_z_Value -
     Pierre_Controller_robustlti_p_B.g2ms2_Wilcoxon_o;
 
+  /* MultiPortSwitch: '<S2>/Multiport Switch2' incorporates:
+   *  Constant: '<S2>/Switch_Controller'
+   */
+  if ((int32_T)Pierre_Controller_robustlti_p_P.Switch_Controller_Value == 1) {
+    /* MultiPortSwitch: '<S2>/Multiport Switch2' */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[0] =
+      Pierre_Controller_robustlti_p_B.Sum;
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[1] =
+      Pierre_Controller_robustlti_p_B.Sum1;
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[2] =
+      Pierre_Controller_robustlti_p_B.Sum2;
+  } else {
+    /* MultiPortSwitch: '<S2>/Multiport Switch2' incorporates:
+     *  Constant: '<S2>/Zero_command'
+     */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[0] =
+      Pierre_Controller_robustlti_p_P.Zero_command_Value;
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[1] =
+      Pierre_Controller_robustlti_p_P.Zero_command_Value;
+    Pierre_Controller_robustlti_p_B.MultiportSwitch2[2] =
+      Pierre_Controller_robustlti_p_P.Zero_command_Value;
+  }
+
+  /* End of MultiPortSwitch: '<S2>/Multiport Switch2' */
+
   /* DiscreteStateSpace: '<S2>/Controller K param var' */
   {
     {
@@ -237,7 +262,7 @@ void Pierre_Controller_robustlti_paramvar_output(void)
 
     Pierre_Controller_robustlti_p_B.ControllerKparamvar[0] +=
       Pierre_Controller_robustlti_p_P.ControllerKparamvar_D*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     Pierre_Controller_robustlti_p_B.ControllerKparamvar[1] = 0.0;
     Pierre_Controller_robustlti_p_B.ControllerKparamvar[2] = 0.0;
   }
@@ -288,91 +313,66 @@ void Pierre_Controller_robustlti_paramvar_output(void)
 
     Pierre_Controller_robustlti_p_B.ControllerKrobust[0] +=
       Pierre_Controller_robustlti_p_P.ControllerKrobust_D*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     Pierre_Controller_robustlti_p_B.ControllerKrobust[1] = 0.0;
     Pierre_Controller_robustlti_p_B.ControllerKrobust[2] = 0.0;
   }
 
-  /* MultiPortSwitch: '<S2>/Multiport Switch2' incorporates:
-   *  Constant: '<S2>/Switch_Controller'
+  /* MultiPortSwitch: '<S2>/Multiport Switch1' incorporates:
+   *  Constant: '<S2>/Switch_Controller_Type'
    */
-  if ((int32_T)Pierre_Controller_robustlti_p_P.Switch_Controller_Value == 1) {
-    /* MultiPortSwitch: '<S2>/Multiport Switch1' incorporates:
-     *  Constant: '<S2>/Switch_Controller_Type'
-     */
-    if ((int32_T)Pierre_Controller_robustlti_p_P.Switch_Controller_Type_Value ==
-        1) {
-      /* Gain: '<S2>/Multiply' */
-      denAccum = Pierre_Controller_robustlti_p_P.dmhat *
-        Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[0];
-      Pierre_Controller_robustlti_p_B.Multiply[0] = denAccum;
+  if ((int32_T)Pierre_Controller_robustlti_p_P.Switch_Controller_Type_Value == 1)
+  {
+    /* Gain: '<S2>/Multiply' */
+    denAccum = Pierre_Controller_robustlti_p_P.dmhat *
+      Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[0];
+    Pierre_Controller_robustlti_p_B.Multiply[0] = denAccum;
 
-      /* Sum: '<S2>/Sum' */
-      denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[0];
-      Pierre_Controller_robustlti_p_B.Sum_f[0] = denAccum;
+    /* Sum: '<S2>/Sum' */
+    denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[0];
+    Pierre_Controller_robustlti_p_B.Sum_f[0] = denAccum;
 
-      /* MultiPortSwitch: '<S2>/Multiport Switch1' */
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[0] = denAccum;
+    /* MultiPortSwitch: '<S2>/Multiport Switch1' */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[0] = denAccum;
 
-      /* Gain: '<S2>/Multiply' */
-      denAccum = Pierre_Controller_robustlti_p_P.dmhat *
-        Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[1];
-      Pierre_Controller_robustlti_p_B.Multiply[1] = denAccum;
+    /* Gain: '<S2>/Multiply' */
+    denAccum = Pierre_Controller_robustlti_p_P.dmhat *
+      Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[1];
+    Pierre_Controller_robustlti_p_B.Multiply[1] = denAccum;
 
-      /* Sum: '<S2>/Sum' */
-      denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[1];
-      Pierre_Controller_robustlti_p_B.Sum_f[1] = denAccum;
+    /* Sum: '<S2>/Sum' */
+    denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[1];
+    Pierre_Controller_robustlti_p_B.Sum_f[1] = denAccum;
 
-      /* MultiPortSwitch: '<S2>/Multiport Switch1' */
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[1] = denAccum;
+    /* MultiPortSwitch: '<S2>/Multiport Switch1' */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[1] = denAccum;
 
-      /* Gain: '<S2>/Multiply' */
-      denAccum = Pierre_Controller_robustlti_p_P.dmhat *
-        Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[2];
-      Pierre_Controller_robustlti_p_B.Multiply[2] = denAccum;
+    /* Gain: '<S2>/Multiply' */
+    denAccum = Pierre_Controller_robustlti_p_P.dmhat *
+      Pierre_Controller_robustlti_p_B.Nominal2ndOrderModel[2];
+    Pierre_Controller_robustlti_p_B.Multiply[2] = denAccum;
 
-      /* Sum: '<S2>/Sum' */
-      denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[2];
-      Pierre_Controller_robustlti_p_B.Sum_f[2] = denAccum;
+    /* Sum: '<S2>/Sum' */
+    denAccum += Pierre_Controller_robustlti_p_B.ControllerKparamvar[2];
+    Pierre_Controller_robustlti_p_B.Sum_f[2] = denAccum;
 
-      /* MultiPortSwitch: '<S2>/Multiport Switch1' */
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[2] = denAccum;
-    } else {
-      /* MultiPortSwitch: '<S2>/Multiport Switch1' */
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[0] =
-        Pierre_Controller_robustlti_p_B.ControllerKrobust[0];
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[1] =
-        Pierre_Controller_robustlti_p_B.ControllerKrobust[1];
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[2] =
-        Pierre_Controller_robustlti_p_B.ControllerKrobust[2];
-    }
-
-    /* End of MultiPortSwitch: '<S2>/Multiport Switch1' */
-
-    /* MultiPortSwitch: '<S2>/Multiport Switch2' */
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[0] =
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[0];
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[1] =
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[1];
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[2] =
-      Pierre_Controller_robustlti_p_B.MultiportSwitch1[2];
+    /* MultiPortSwitch: '<S2>/Multiport Switch1' */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[2] = denAccum;
   } else {
-    /* MultiPortSwitch: '<S2>/Multiport Switch2' incorporates:
-     *  Constant: '<S2>/Zero_command'
-     */
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[0] =
-      Pierre_Controller_robustlti_p_P.Zero_command_Value;
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[1] =
-      Pierre_Controller_robustlti_p_P.Zero_command_Value;
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[2] =
-      Pierre_Controller_robustlti_p_P.Zero_command_Value;
+    /* MultiPortSwitch: '<S2>/Multiport Switch1' */
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[0] =
+      Pierre_Controller_robustlti_p_B.ControllerKrobust[0];
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[1] =
+      Pierre_Controller_robustlti_p_B.ControllerKrobust[1];
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[2] =
+      Pierre_Controller_robustlti_p_B.ControllerKrobust[2];
   }
 
-  /* End of MultiPortSwitch: '<S2>/Multiport Switch2' */
+  /* End of MultiPortSwitch: '<S2>/Multiport Switch1' */
 
   /* Gain: '<S2>/dSpace Conversion' */
   denAccum = Pierre_Controller_robustlti_p_P.dSpaceConversion_Gain *
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[0];
   Pierre_Controller_robustlti_p_B.dSpaceConversion[0] = denAccum;
 
   /* Gain: '<S2>/Stability Gain' */
@@ -381,7 +381,7 @@ void Pierre_Controller_robustlti_paramvar_output(void)
 
   /* Gain: '<S2>/dSpace Conversion' */
   denAccum = Pierre_Controller_robustlti_p_P.dSpaceConversion_Gain *
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[1];
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[1];
   Pierre_Controller_robustlti_p_B.dSpaceConversion[1] = denAccum;
 
   /* Gain: '<S2>/Stability Gain' */
@@ -390,7 +390,7 @@ void Pierre_Controller_robustlti_paramvar_output(void)
 
   /* Gain: '<S2>/dSpace Conversion' */
   denAccum = Pierre_Controller_robustlti_p_P.dSpaceConversion_Gain *
-    Pierre_Controller_robustlti_p_B.MultiportSwitch2[2];
+    Pierre_Controller_robustlti_p_B.MultiportSwitch1[2];
   Pierre_Controller_robustlti_p_B.dSpaceConversion[2] = denAccum;
 
   /* Gain: '<S2>/Stability Gain' */
@@ -1132,7 +1132,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[0] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[0])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow1[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1152,7 +1152,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[1] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[1])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow2[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1172,7 +1172,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[2] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[2])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow3[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1192,7 +1192,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[3] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[3])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow4[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1212,7 +1212,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[4] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[4])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow5[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1232,7 +1232,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[5] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[5])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow6[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1252,7 +1252,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[6] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[6])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow7[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1272,7 +1272,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[7] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[7])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow8[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1292,7 +1292,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[8] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[8])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow9[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1312,7 +1312,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[9] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[9])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow10[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1332,7 +1332,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[10] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[10])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow11[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1352,7 +1352,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[11] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[11])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow12[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1372,7 +1372,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[12] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[12])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow13[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1392,7 +1392,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[13] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[13])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow14[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1412,7 +1412,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[14] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[14])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow15[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1432,7 +1432,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[15] += (Pierre_Controller_robustlti_p_P.ControllerKparamvar_B[15])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     (void) memcpy(&Pierre_Controller_robustlti__DW.ControllerKparamvar_DSTATE[0],
                   xnew,
                   sizeof(real_T)*16);
@@ -1473,7 +1473,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[0] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[0])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow1[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1493,7 +1493,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[1] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[1])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow2[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1513,7 +1513,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[2] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[2])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow3[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1533,7 +1533,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[3] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[3])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow4[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1553,7 +1553,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[4] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[4])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow5[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1573,7 +1573,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[5] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[5])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow6[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1593,7 +1593,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[6] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[6])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow7[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1613,7 +1613,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[7] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[7])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow8[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1633,7 +1633,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[8] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[8])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow9[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1653,7 +1653,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[9] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[9])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow10[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1673,7 +1673,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[10] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[10])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow11[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1693,7 +1693,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[11] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[11])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow12[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1713,7 +1713,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[12] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[12])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow13[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1733,7 +1733,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[13] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[13])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow14[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1753,7 +1753,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[14] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[14])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow15[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1773,7 +1773,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[15] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[15])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow16[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1793,7 +1793,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[16] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[16])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
 
     {
       static const int_T colAidxRow17[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -1813,7 +1813,7 @@ void Pierre_Controller_robustlti_paramvar_update(void)
     }
 
     xnew[17] += (Pierre_Controller_robustlti_p_P.ControllerKrobust_B[17])*
-      Pierre_Controller_robustlti_p_B.Sum;
+      Pierre_Controller_robustlti_p_B.MultiportSwitch2[0];
     (void) memcpy(&Pierre_Controller_robustlti__DW.ControllerKrobust_DSTATE[0],
                   xnew,
                   sizeof(real_T)*18);
