@@ -5,7 +5,7 @@
  *
  * Model version              : 7.2
  * Simulink Coder version : 25.2 (R2025b) 28-Jul-2025
- * C source code generated on : Tue Dec 15 15:09:21 2026
+ * C source code generated on : Wed Dec 16 11:00:55 2026
  *
  * Target selection: rti1202.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
