@@ -100,6 +100,14 @@ tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
 wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
 pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
+% nominal plants of the syntheses (dm = 0, Delta = 0), on the synthesis grid (from f_min):
+% robust: LFT of b_lftID, EST: LFT of b_lftEst (compensated)
+LR = load(fullfile('Data', [regexprep(P.estname, '_estfix[^_]*$', ''), '.mat']), 'GLFT', 'Delta');
+LE = load(fullfile('Data', [P.estname, '.mat']), 'GLFT', 'Delta');
+Gnom = cell(2, 1);
+[nq, np] = size(LR.Delta);   Gnom{1} = LR.GLFT(np+1:end, nq+1:end);
+[nq, np] = size(LE.Delta);   Gnom{2} = LE.GLFT(np+1:end, nq+1:end);
+W1p  = {ROB.W1_frd, PD.W1_frd};   % performance weights: |S| <= 1/|W1| on the nominal plant
 if nT > 0, panT = {GT_raw; GT}; end
 tsty = repmat(["--" ":" "-."], 1, nT);   % line style per test point
 % test labels for the LaTeX legend: "5.9kg_left" -> "$5.9$ kg left", "screwlesstight" -> "less tight"
@@ -112,6 +120,8 @@ lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a 
 ax = gobjects(2, 1);
 for t = 1:2
     ax(t) = nexttile; hold on
+    utils.magplot(inv(W1p{t}), 'Color', [0.75 0.75 0.75], 'LineStyle', '--', 'LineWidth', 0.75, ...
+        'DisplayName', '$1/W_1$');   % background: performance bound
     for i = 1:nOP
         Gi = interp(pan{t, 2}(i), wplot);
         utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', lab(i));
@@ -121,8 +131,7 @@ for t = 1:2
         utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
             'DisplayName', "test " + labTx(j));
     end
-    hx = xline(P.f_dist, '--', 'Color', [0.7 0.7 0.7], 'LineWidth', 0.75, 'HandleVisibility', 'off');
-    uistack(hx, 'bottom');   % f_dist marker drawn below the curves
+    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', 'k', 'LineWidth', 1.5, 'DisplayName', 'nominal');
     xlim([10 500]); ylabel('Magnitude (dB)'); grid on
     legend off
 end

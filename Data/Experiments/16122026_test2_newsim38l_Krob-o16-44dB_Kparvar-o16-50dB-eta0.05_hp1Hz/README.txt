@@ -1,0 +1,18 @@
+Experiments 16.12.2026, test 2 (setup: simulink/Pierre_controller_robustlti_paramvar, build of commit
+47aa47a, id newsim38l: 0 / 2.1 / 3.8 left / 7.6 kg, high-pass 1 Hz in front of both controllers).
+Folder first pushed as "161226 test final normally". Controllers on the board (Data/controller):
+
+  Krob    LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq
+          robust, order 16, W1 -44 dB, eta 1.20 (design: worst |S(40 Hz)| -29.2 dB)
+  Kparvar EST_LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq
+          parameter-dependent (EST), order 16, W1 -50 dB, eta0 0.05, eta 0.41 (design: worst -48.1 dB)
+
+dmhat: 0.2040 (3.8 kg), 1.0648 (5.9 kg, interpolated). 5.9 kg: left, screws less tight (test point, not
+in the identification).
+
+Results, 40 Hz acceleration closed / open loop (sine), see the session analysis:
+  3.8kg_sine_rob        -40.8 dB      3.8kg_sine_paramvar   -48.5 dB
+  5.9kg_sine_rob        -28.6 dB      5.9kg_sine_paramvar   -44.2 dB
+  no drift (x_command mean about -0.06, constant), no saturation in steady state
+3.8kg_sswep_rob_paramvar.mat: sweep as disturbance (Command), open loop 4-54 s, Krob 64-114 s,
+  Kparvar 124-174 s; |S| = closed/open: S_measured_3.8kg_sweep.png
