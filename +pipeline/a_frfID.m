@@ -19,6 +19,9 @@ function out = a_frfID(P)
 %   P.dir       source "new": folder of the sweeps under Data (default 'MIVIDA 151226')
 %   P.pattern   source "new": file name, <label> replaced by the operating point
 %               (default "gfrf_<label>_xssweep_id.mat")
+%   P.labels    source "new": operating points to load (labels of the files, mass = leading number
+%               of the label, e.g. "5.9kg_left_screwlesstight" -> 5.9 kg). Default: 0kg, 2.1kg,
+%               3.8kg_right, 5.9kg_left, 5.9kg_left_screwlesstight, 7.6kg
 %   P.test      labels of operating points kept OUT of the identification (source "new"), e.g.
 %               "3.8kg_right": saved apart as GFRF_test / realmass_test / label_test to test the
 %               controllers on a point the LFT has not seen. Default: none
@@ -56,7 +59,8 @@ switch P.source
         % replaced by the off-centre one on the left. 5.9kg_left_screwlesstight: same mass, mounting
         % screw less tight (test point only: two 5.9 kg points must not both be in the identification)
         label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg_left" "5.9kg_left_screwlesstight" "7.6kg"];
-        realmass = [0     2.1     3.8           5.9          5.9                         7.6];
+        if isfield(P, 'labels'), label = string(P.labels); end
+        realmass = str2double(regexp(label, '^[\d.]+', 'match', 'once'));   % "5.9kg_left" -> 5.9
         files    = cellstr(fullfile('Data', P.dir, arrayfun(@(l) replace(string(P.pattern), "<label>", l), label)));
         itmax    = repmat({[]}, 1, numel(files));
         ysign    = ones(1, numel(files));    % sign of Payload_acc1 per file (sensor mounting)
