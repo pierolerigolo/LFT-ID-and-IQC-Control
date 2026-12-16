@@ -60,11 +60,12 @@ compare_id  = true;                          % plot the new id against the gain-
 frf_name    = 'GFRF_iddata_1110_etfe_nat';   % a_frfID output, old sweeps (Data/<frf_name>.mat)
 expname_gc  = '1110gc_etfe_nat';             % gain-corrected FRFs: Data/GFRF_iddata_<expname_gc>.mat
 expname_new = 'newsim38_etfe_nat';           % new-Simulink FRFs:   Data/GFRF_iddata_<expname_new>.mat
-id_test     = "5.9kg";                       % new id: operating points kept out of the identification, to
+id_test     = "5.9kg_left";                  % new id: operating points kept out of the identification, to
                                              % test the controllers on (labels of a_frfID; strings(1,0) = none)
                                              % 'newsim_etfe_nat' + "3.8kg_right": id 0/2.1/5.9/7.6 kg (5.9 kg changes
                                              % above 100 Hz at each remount; robust eta0 1 failed in stage 1)
-                                             % 'newsim38_etfe_nat' + "5.9kg": id 0/2.1/3.8/7.6 kg
+                                             % 'newsim38_etfe_nat' + "5.9kg_left": id 0/2.1/3.8/7.6 kg
+                                             % (centred 5.9 kg discarded: a_frfID uses 5.9kg_left)
 compare_sweep = true;                        % new id (1 Hz sweep, fade-in) vs the morning one (10 Hz sweep)
 old_id      = 'old_sswp10hz/GFRF_iddata_newsim_etfe_nat';   % archived morning id (Data/<old_id>.mat); its raw
                                              % sweeps: Data/MIVIDA 151226/gfrf_<label>_oldsswp10hz_id.mat

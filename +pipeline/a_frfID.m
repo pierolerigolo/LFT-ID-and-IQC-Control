@@ -52,8 +52,10 @@ switch P.source
         % sweeps and of the 261118 0 kg sweep (180 deg in a_compareID); kept as measured, the id
         % is the plant the controller sees on this setup. Do not mix with 261118 (other sign)
         % file Data/MIVIDA 151226/gfrf_<label>_xssweep_id.mat; "_right"/"_left": mass off-centre
-        label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg" "7.6kg"];
-        realmass = [0     2.1     3.8           5.9     7.6];
+        % 5.9 kg: the centred one (gfrf_5.9kg_xssweep_id.mat) changed above 100 Hz at each remount,
+        % replaced by the off-centre one on the left
+        label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg_left" "7.6kg"];
+        realmass = [0     2.1     3.8           5.9          7.6];
         files    = cellstr(fullfile('Data', P.dir, arrayfun(@(l) replace(string(P.pattern), "<label>", l), label)));
         itmax    = repmat({[]}, 1, numel(files));
         ysign    = ones(1, numel(files));    % sign of Payload_acc1 per file (sensor mounting)

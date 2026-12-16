@@ -59,8 +59,14 @@ out.file = sprintf('LFT_GFRF_GdmGLTIW2%s_%s_%dhz_fmin%g%s', W2tag, expname, f_di
 outfile  = fullfile('Data', [out.file, '.mat']);
 % P.use_existing = true: an existing file is used whatever the file dates (after a git pull
 % the dates are those of the checkout)
-if ~P.redo && ((isfield(P, 'use_existing') && P.use_existing && exist(outfile, 'file')) || utils.isuptodate(outfile, fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname))))
+infile = fullfile('Data', sprintf('GFRF_iddata_%s.mat', expname));
+if ~P.redo && ((isfield(P, 'use_existing') && P.use_existing && exist(outfile, 'file')) || utils.isuptodate(outfile, infile))
     fprintf('b_lftID: %s up to date, skipped\n', outfile);   return
+end
+% a_frfID rewrote its file but the identification FRFs are the same (only the test points
+% changed): the LFT is kept, so its lft_id and controllers stay valid
+if ~P.redo && exist(outfile, 'file') && sameid(outfile, infile)
+    fprintf('b_lftID: %s: same identification FRFs in %s (test points only changed), kept\n', outfile, infile);   return
 end
 
 if ~exist('plots', 'dir'), mkdir('plots'); end
@@ -217,4 +223,12 @@ function T = param_table(sys_est, names)
     assert(numel(names) == numel(val), 'Expected %d names, got %d.', numel(val), numel(names));
     T = table(names, val, sd, 100*sd./abs(val), ...
         'VariableNames', {'Parameter', 'Value', 'StdDev', 'RelStd_pct'});
+end
+
+function same = sameid(outfile, infile)
+%SAMEID  True when the LFT was fitted on exactly the FRFs (and masses) of the a_frfID file
+    A = load(outfile, 'GFRF_cell', 'realmass');   B = load(infile, 'GFRF_cell', 'realmass');
+    same = isequal(A.realmass, B.realmass) && numel(A.GFRF_cell) == numel(B.GFRF_cell) && ...
+        all(cellfun(@(a, b) isequal(a.Frequency, b.Frequency) && isequal(a.ResponseData, b.ResponseData), ...
+        A.GFRF_cell, B.GFRF_cell));
 end
