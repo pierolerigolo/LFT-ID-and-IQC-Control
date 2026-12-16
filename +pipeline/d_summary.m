@@ -67,7 +67,7 @@ tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
 wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
 pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
-lab = ["$m_a = 0$ kg", "$2.1$ kg", "$5.9$ kg", "$7.6$ kg"];
+lab = "$" + compose("%g", realmass(:).) + "$ kg";   lab(realmass == 0) = "$m_a = 0$ kg";   % masses of the id
 ax = gobjects(2, 1);
 for t = 1:2
     ax(t) = nexttile; hold on
