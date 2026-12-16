@@ -36,26 +36,26 @@ Results summary (pipeline.d_summary), disturbance at 40 Hz
    7.6                               -34.7       0.67          3.4        0     true
    worst |S(f_d)| = -34.7 dB, spread = 11.7 dB, min |1+L| = 0.26 (peak |S| 11.7 dB), notch (< -20 dB, all OPs) = 0.46 Hz
 
-== Test points (not in the identification): 3.8kg right, 5.9kg left, 5.9kg left screwlesstight; EST compensated with dmhat = [0.204 1.06 1.06]
+== Test points (not in the identification): 3.8kg right, 5.9kg left, 5.9kg left test2; EST compensated with dmhat = [0.204 1.06 1.06]
 
 -- TEST Robust (order 16)
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
    3.8kg right                       -40.7       0.30         10.5        0     true
    5.9kg left                        -31.5       0.38          8.4       -2    false
-   5.9kg left screwlesstight         -31.2       0.50          6.0        0     true
-   worst |S(f_d)| = -31.2 dB, spread = 9.5 dB, min |1+L| = 0.30 (peak |S| 10.5 dB), notch (< -20 dB, all OPs) = 0.28 Hz
+   5.9kg left test2                  -31.2       0.14         17.0        0     true
+   worst |S(f_d)| = -31.2 dB, spread = 9.5 dB, min |1+L| = 0.14 (peak |S| 17.0 dB), notch (< -20 dB, all OPs) = 0.28 Hz
 
 -- TEST Param.-dependent (order 16), compensated
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
    3.8kg right                       -48.3       0.47          6.6        0     true
    5.9kg left                        -46.7       0.67          3.4       -2    false
-   5.9kg left screwlesstight         -46.4       0.23         12.7        0     true
-   worst |S(f_d)| = -46.4 dB, spread = 1.9 dB, min |1+L| = 0.23 (peak |S| 12.7 dB), notch (< -20 dB, all OPs) = 1.77 Hz
+   5.9kg left test2                  -46.4       0.18         14.8        0     true
+   worst |S(f_d)| = -46.4 dB, spread = 1.9 dB, min |1+L| = 0.18 (peak |S| 14.8 dB), notch (< -20 dB, all OPs) = 1.77 Hz
 
 -- TEST Param.-dependent, compensation OFF
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
    3.8kg right                       -46.2       0.49          6.1        0     true
    5.9kg left                        -36.9       0.44          7.2       -2    false
-   5.9kg left screwlesstight         -36.7       0.41          7.7        0     true
-   worst |S(f_d)| = -36.7 dB, spread = 9.5 dB, min |1+L| = 0.41 (peak |S| 7.7 dB), notch (< -20 dB, all OPs) = 0.58 Hz
+   5.9kg left test2                  -36.7       0.32         10.0        0     true
+   worst |S(f_d)| = -36.7 dB, spread = 9.5 dB, min |1+L| = 0.32 (peak |S| 10.0 dB), notch (< -20 dB, all OPs) = 0.59 Hz
 
