@@ -10,11 +10,12 @@ Folder first pushed as "161226 test final normally". Controllers on the board (D
 dmhat: 0.2040 (3.8 kg), 1.0648 (5.9 kg, interpolated). 5.9 kg: left, screws less tight (test point, not
 in the identification).
 
-dmhat at 0 kg: -1.7616, 7.6 kg: 1.7616.
+dmhat at 0 kg: -1.7616, 2.1 kg: -0.6181, 7.6 kg: 1.7616.
 
 Results, 40 Hz acceleration closed / open loop (sine) vs predicted on the measured FRF (d_summary):
                      Krob measured (pred.)     Kparvar measured (pred.)
   0 kg               -32.5 dB (-32.4)          -50.0 dB (-50.0)
+  2.1 kg             -40.6 dB (-40.3)          -49.5 dB (-49.0)
   3.8 kg left        -40.8 dB (-40.8)          -48.5 dB (-48.4)
   5.9 kg left (test) -28.6 dB (-31.2)          -44.2 dB (-46.4)   remount: ~2.5 dB below prediction
   7.6 kg             -29.2 dB (-29.2)          -48.2 dB (-48.1)
