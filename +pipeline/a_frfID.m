@@ -53,9 +53,10 @@ switch P.source
         % is the plant the controller sees on this setup. Do not mix with 261118 (other sign)
         % file Data/MIVIDA 151226/gfrf_<label>_xssweep_id.mat; "_right"/"_left": mass off-centre
         % 5.9 kg: the centred one (gfrf_5.9kg_xssweep_id.mat) changed above 100 Hz at each remount,
-        % replaced by the off-centre one on the left
-        label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg_left" "7.6kg"];
-        realmass = [0     2.1     3.8           5.9          7.6];
+        % replaced by the off-centre one on the left. 5.9kg_left_screwlesstight: same mass, mounting
+        % screw less tight (test point only: two 5.9 kg points must not both be in the identification)
+        label    = ["0kg" "2.1kg" "3.8kg_right" "5.9kg_left" "5.9kg_left_screwlesstight" "7.6kg"];
+        realmass = [0     2.1     3.8           5.9          5.9                         7.6];
         files    = cellstr(fullfile('Data', P.dir, arrayfun(@(l) replace(string(P.pattern), "<label>", l), label)));
         itmax    = repmat({[]}, 1, numel(files));
         ysign    = ones(1, numel(files));    % sign of Payload_acc1 per file (sensor mounting)
@@ -142,6 +143,10 @@ end
 GFRF_test_cell = GFRF_cell(is_test);   GFRF_test = GFRF(1, is_test);
 realmass_test  = realmass(is_test);    label_test = label(is_test);
 d_test = d(is_test);
+if numel(unique(realmass(~is_test))) < nnz(~is_test)
+    error('a_frfID: two identification points with the same mass (%s), put one in P.test', ...
+        strjoin(label(~is_test), ', '));
+end
 GFRF_cell = GFRF_cell(~is_test);   GFRF = GFRF(1, ~is_test);   d = d(~is_test);
 realmass  = realmass(~is_test);    label = label(~is_test);
 nOP = numel(GFRF_cell);
@@ -155,8 +160,9 @@ fill([25 25 75 75], [-30 30 30 -30], 'k', 'FaceAlpha', 0.1, 'EdgeColor', 'none',
 for i = 1:nOP
     utils.magplot(GFRF_cell{i}, 'DisplayName', sprintf('$G_%d(j\\omega)$', i)); grid on;
 end
+tsty = ["--" ":" "-."];   % line style per test point
 for i = 1:numel(GFRF_test_cell)
-    utils.magplot(GFRF_test_cell{i}, 'Color', 'k', 'LineStyle', '--', ...
+    utils.magplot(GFRF_test_cell{i}, 'Color', 'k', 'LineStyle', tsty(mod(i - 1, numel(tsty)) + 1), ...
         'DisplayName', char("test " + strrep(label_test(i), "_", " ")));
 end
 xlim([10 500])

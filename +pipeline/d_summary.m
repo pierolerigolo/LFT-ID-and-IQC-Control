@@ -76,7 +76,7 @@ for k = 1:2
     pr(fid, '   K open-loop stable: %s\n\n', string(isstable(C.K_final)));
 end
 for c = 1:size(cases, 1)
-    printcase(fid, R{c}, realmass);
+    printcase(fid, R{c}, compose("%.1f", realmass(:).'));
 end
 RT = {};
 if nT > 0
@@ -88,7 +88,7 @@ if nT > 0
     RT = cell(size(casesT, 1), 1);
     for c = 1:size(casesT, 1)
         RT{c} = cleval(casesT{c, 1}, casesT{c, 2}, casesT{c, 3}, omega_d, mT, casesT{c, 4}, S_notch_dB);
-        printcase(fid, RT{c}, mT);
+        printcase(fid, RT{c}, labT);
     end
 end
 fclose(fid);
@@ -101,6 +101,13 @@ wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer aro
 wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
 pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
 if nT > 0, panT = {GT_raw; GT}; end
+tsty = repmat(["--" ":" "-."], 1, nT);   % line style per test point
+% test labels for the LaTeX legend: "5.9kg_left" -> "$5.9$ kg left", "screwlesstight" -> "less tight"
+labTx = strings(1, nT);
+for j = 1:nT
+    labTx(j) = strtrim("$" + compose("%g", mT(j)) + "$ kg " + ...
+        strrep(regexprep(labT(j), "^[\d.]+kg\s*", ""), "screwlesstight", "less tight"));
+end
 lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a = 0$ kg";   % masses of the id
 ax = gobjects(2, 1);
 for t = 1:2
@@ -109,10 +116,10 @@ for t = 1:2
         Gi = interp(pan{t, 2}(i), wplot);
         utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', lab(i));
     end
-    for j = 1:nT   % test points: black dashed
+    for j = 1:nT   % test points: black, one line style each
         Gj = interp(panT{t}(j), wplot(wplot >= min(panT{t}.Frequency) & wplot <= max(panT{t}.Frequency)));
-        utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', '--', 'LineWidth', 1, ...
-            'DisplayName', "test $" + compose("%g", mT(j)) + "$ kg");
+        utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
+            'DisplayName', "test " + labTx(j));
     end
     hx = xline(P.f_dist, '--', 'Color', [0.7 0.7 0.7], 'LineWidth', 0.75, 'HandleVisibility', 'off');
     uistack(hx, 'bottom');   % f_dist marker drawn below the curves
@@ -159,7 +166,7 @@ if nT > 0
                 if i <= nOP
                     utils.magplot(CL, 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', labA(i));
                 else
-                    utils.magplot(CL, 'Color', 'k', 'LineStyle', '--', 'LineWidth', 1.2, 'DisplayName', labA(i));
+                    utils.magplot(CL, 'Color', 'k', 'LineStyle', tsty(i - nOP), 'LineWidth', 1.2, 'DisplayName', labA(i));
                 end
             end
             xline(P.f_dist, ':', 'HandleVisibility', 'off');   xlim([10 500])
@@ -207,11 +214,11 @@ function R = cleval(K, G, W1, omega_d, realmass, name, S_notch_dB)
     R.notch = M.notch_width_Hz;
 end
 
-function printcase(fid, R, realmass)
+function printcase(fid, R, rowname)
     pr(fid, '-- %s\n', R.name);
-    pr(fid, '   %-10s %12s %10s %12s %8s %8s\n', 'mass (kg)', '|S(f_d)| dB', 'min|1+L|', 'peak|S| dB', 'N_enc', 'stable');
+    pr(fid, '   %-26s %12s %10s %12s %8s %8s\n', 'mass (kg)', '|S(f_d)| dB', 'min|1+L|', 'peak|S| dB', 'N_enc', 'stable');
     for i = 1:numel(R.S80)
-        pr(fid, '   %-10.1f %12.1f %10.2f %12.1f %8d %8s\n', realmass(i), R.S80(i), R.min1pL(i), R.peakS(i), ...
+        pr(fid, '   %-26s %12.1f %10.2f %12.1f %8d %8s\n', rowname(i), R.S80(i), R.min1pL(i), R.peakS(i), ...
             R.N_enc(i), string(R.stable(i)));
     end
     pr(fid, '   worst |S(f_d)| = %.1f dB, spread = %.1f dB, min |1+L| = %.2f (peak |S| %.1f dB), notch (< -20 dB, all OPs) = %.2f Hz\n\n', ...
