@@ -1,0 +1,496 @@
+
+===== Controller order 16, peak_extra 2000, zeta_d 0.001, eta0 0.1 =====
+lft_id = 20261216T100359.182
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.15 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.19 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.338619 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.16 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.912508 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.02 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.884301 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.82 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.860842 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.34 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.850331 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.50 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.854065 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.31 s
+
+Iter   9 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.849125 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.92 s
+
+Iter  10 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.851534 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.41 s
+
+Iter  11 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.846650 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.47 s
+
+Iter  12 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.850884 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.17 s
+
+Iter  13 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.844544 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.41 s
+
+Iter  14 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.848303 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.26 s
+
+Iter  15 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.840861 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.48 s
+
+Iter  16 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.846122 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.74 s
+
+Iter  17 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.826099 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.45 s
+
+Iter  18 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.844182 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.34 s
+
+Iter  19 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.823415 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.41 s
+
+Iter  20 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.836147 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.58 s
+
+Iter  21 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.820730 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.22 s
+
+Iter  22 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.826315 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.51 s
+
+  --> Stage 2: 20 iterations reached (max_iter_stage2)
+  --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 21, obj = 0.820730; last iter 22, obj = 0.826315)
+  --> Saved K_stage{2}
+  --> Advancing to Stage 3
+Iter  23 | Stage 3
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.768
+    E = 2.041e-16+3.499e-08i
+D warm-start:
+    1.7681
+
+E warm-start:
+   2.0407e-16 + 3.4990e-08i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.574
+    E = -1.086e-13+1.463e-06i
+D warm-start:
+    2.5745
+
+E warm-start:
+  -1.0862e-13 + 1.4627e-06i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.517
+    E = -1.293e-13+1.32e-06i
+D warm-start:
+    2.5167
+
+E warm-start:
+  -1.2929e-13 + 1.3197e-06i
+
+  [expand] eta = 0.4 -> false (slack = 0)
+D warm-start:
+    2.5167
+
+E warm-start:
+  -1.2929e-13 + 1.3197e-06i
+
+  [bisect  1] eta = 0.3 -> true (slack = 0)
+    D = 2.692
+    E = -2.897e-16+3.395e-06i
+D warm-start:
+    2.6924
+
+E warm-start:
+  -2.8965e-16 + 3.3948e-06i
+
+  [bisect  2] eta = 0.35 -> false (slack = 0)
+D warm-start:
+    2.6924
+
+E warm-start:
+  -2.8965e-16 + 3.3948e-06i
+
+  [bisect  3] eta = 0.325 -> true (slack = 0)
+    D = 2.443
+    E = 9.803e-14+1.293e-06i
+D warm-start:
+    2.4431
+
+E warm-start:
+   9.8030e-14 + 1.2928e-06i
+
+  [bisect  4] eta = 0.3375 -> false (slack = 0)
+D warm-start:
+    2.4431
+
+E warm-start:
+   9.8030e-14 + 1.2928e-06i
+
+  [bisect  5] eta = 0.33125 -> true (slack = 0)
+    D = 2.337
+    E = 1.44e-14+3.565e-06i
+D warm-start:
+    2.3365
+
+E warm-start:
+   1.4405e-14 + 3.5654e-06i
+
+  [bisect  6] eta = 0.334375 -> true (slack = 0)
+    D = 2.221
+    E = -2.912e-15+5.516e-06i
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.334375
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -3.4278
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 3: back to the last solved one
+D warm-start:
+    2.2209
+
+E warm-start:
+  -2.9124e-15 + 5.5163e-06i
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 2.672
+    E = -2.033e-14+3.584e-06i
+D warm-start:
+    2.6724
+
+E warm-start:
+  -2.0330e-14 + 3.5843e-06i
+
+  [expand] eta = 0.3344 -> true (slack = 0)
+    D = 2.534
+    E = -2.242e-16+2.8e-06i
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [expand] eta = 0.6688 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  1] eta = 0.501563 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  2] eta = 0.417969 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  3] eta = 0.376172 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  4] eta = 0.355273 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  5] eta = 0.344824 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  6] eta = 0.3396 -> false (slack = 0)
+D warm-start:
+    2.5342
+
+E warm-start:
+  -2.2420e-16 + 2.7995e-06i
+
+  [bisect  7] eta = 0.336987 -> false (slack = 0)
+IQC_reduced_combinedPI_eta_bisection: converged, eta = 0.334375
+Order 16: ||W1 S||_inf = 0.906, certified eta = 0.3344 (normalised: 1 = whole mass range, dm = eta*1.762 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 16, peak_extra 2000, eta0 0.1, eta 0.334 -----
+K poles: max |z| = 1.00000
