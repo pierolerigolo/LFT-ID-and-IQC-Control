@@ -177,10 +177,12 @@ for f_dist = f_dist_list
     %% d: tables, chosen controllers, summary
     if run_d
         file_rob = pick.(fk).robust;
-        T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, 'tag', rtag));
+        T_rob = pipeline.d_sweep(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, 'tag', rtag, ...
+            'testname', ['GFRF_iddata_', expname]));
         if isempty(file_rob) && height(T_rob) > 0, file_rob = char(T_rob.file(1)); end
         file_pd = pick.(fk).est;
-        T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob, 'tag', rtag));
+        T_est = pipeline.d_sweep(struct('idname', BE.file, 'mode', "est", 'f_dist', f_dist, 'ref_file', file_rob, 'tag', rtag, ...
+            'testname', ['GFRF_iddata_', expname]));
         if isempty(file_pd) && height(T_est) > 0, file_pd = char(T_est.file(1)); end
         fprintf('\nchosen at %g Hz:\n  robust: %s\n  est   : %s\n', f_dist, file_rob, file_pd);
 
