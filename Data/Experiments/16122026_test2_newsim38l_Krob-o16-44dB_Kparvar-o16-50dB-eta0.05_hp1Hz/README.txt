@@ -17,7 +17,8 @@ Results, 40 Hz acceleration closed / open loop (sine) vs predicted on the measur
   0 kg               -32.5 dB (-32.4)          -50.0 dB (-50.0)
   2.1 kg             -40.6 dB (-40.3)          -49.5 dB (-49.0)
   3.8 kg left        -40.8 dB (-40.8)          -48.5 dB (-48.4)
-  5.9 kg left (test) -28.6 dB (-31.2)          -44.2 dB (-46.4)   remount: ~2.5 dB below prediction
+  5.9 kg left (test) -31.2 dB (-31.2)          -46.4 dB (-46.4)   remounted, less tight (commit 99e077d);
+                                                                  first mounting: -28.6 / -44.2 dB (git 5a0cf56)
   7.6 kg             -29.2 dB (-29.2)          -48.2 dB (-48.1)
   no drift (x_command mean about -0.06, constant), no saturation in steady state
 3.8kg_sswep_rob_paramvar.mat: sweep as disturbance (Command), open loop 4-54 s, Krob 64-114 s,
