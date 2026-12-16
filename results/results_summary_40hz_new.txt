@@ -1,58 +1,61 @@
 Results summary (pipeline.d_summary), disturbance at 40 Hz
 
 == Robust controller (order 18)
-   LFT_GFRF_GdmGLTIW2opt_newsim38_etfe_nat_40hz_fmin18_hyb_d40_controller_order18_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.02_multi_freq
-   certified eta = 1.023  (eta >= 1: true, the whole identified mass range is covered)
-   gamma = ||W1 S0||_inf on the nominal model = 1.081  (with its own W1: peak -40 dB)
+   LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_controller_order18_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.02_multi_freq
+   certified eta = 1.018  (eta >= 1: true, the whole identified mass range is covered)
+   gamma = ||W1 S0||_inf on the nominal model = 0.966  (with its own W1: peak -40 dB)
    K open-loop stable: true
 
 == Param.-dependent controller (order 16)
-   EST_LFT_GFRF_GdmGLTIW2opt_newsim38_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-54db_nperfoptiIQC_notconv_etai0.15_etaf0.73_multi_freq
-   certified eta = 0.727  (estimation error |dm - dmhat| as a fraction of the mass half-range)
-   gamma = ||W1 S0||_inf on the nominal model = 1.770  (with its own W1: peak -54 dB)
+   EST_LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-54db_nperfoptiIQC_notconv_etai0.10_etaf0.48_multi_freq
+   certified eta = 0.478  (estimation error |dm - dmhat| as a fraction of the mass half-range)
+   gamma = ||W1 S0||_inf on the nominal model = 1.726  (with its own W1: peak -54 dB)
    K open-loop stable: true
 
 -- Robust (order 18)
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   0.0                               -30.6       0.39          8.2        0     true
-   2.1                               -38.5       0.51          5.9        0     true
-   3.8                               -38.9       0.52          5.6        0     true
-   7.6                               -27.4       0.59          4.6        0     true
-   worst |S(f_d)| = -27.4 dB, spread = 11.5 dB, min |1+L| = 0.39 (peak |S| 8.2 dB), notch (< -20 dB, all OPs) = 0.17 Hz
+   0.0                               -30.8       0.43          7.2        0     true
+   2.1                               -38.7       0.54          5.3        0     true
+   3.8                               -39.2       0.56          5.0        0     true
+   7.6                               -27.5       0.61          4.3        0     true
+   worst |S(f_d)| = -27.5 dB, spread = 11.7 dB, min |1+L| = 0.43 (peak |S| 7.2 dB), notch (< -20 dB, all OPs) = 0.14 Hz
 
 -- Param.-dependent (order 16), compensated
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   0.0                               -50.4       0.32          9.9        0     true
-   2.1                               -49.3       0.44          7.1        0     true
-   3.8                               -48.4       0.36          8.9        0     true
-   7.6                               -48.5       0.52          5.7        0     true
-   worst |S(f_d)| = -48.4 dB, spread = 2.1 dB, min |1+L| = 0.32 (peak |S| 9.9 dB), notch (< -20 dB, all OPs) = 2.12 Hz
+   0.0                               -50.4       0.32         10.0        0     true
+   2.1                               -49.4       0.26         11.7        0     true
+   3.8                               -48.9       0.37          8.7        0     true
+   7.6                               -48.5       0.49          6.2        0     true
+   worst |S(f_d)| = -48.5 dB, spread = 1.9 dB, min |1+L| = 0.26 (peak |S| 11.7 dB), notch (< -20 dB, all OPs) = 2.14 Hz
 
 -- Param.-dependent, compensation OFF
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   0.0                               -38.2       0.21         13.7        0     true
-   2.1                               -46.0       0.34          9.3        0     true
-   3.8                               -46.3       0.39          8.3        0     true
-   7.6                               -34.8       0.66          3.6        0     true
-   worst |S(f_d)| = -34.8 dB, spread = 11.5 dB, min |1+L| = 0.21 (peak |S| 13.7 dB), notch (< -20 dB, all OPs) = 0.46 Hz
+   0.0                               -38.5       0.02         35.2        0     true
+   2.1                               -46.3       0.14         17.0        0     true
+   3.8                               -46.8       0.40          8.0        0     true
+   7.6                               -35.1       0.59          4.6        0     true
+   worst |S(f_d)| = -35.1 dB, spread = 11.7 dB, min |1+L| = 0.02 (peak |S| 35.2 dB), notch (< -20 dB, all OPs) = 0.45 Hz
 
-== Test points (not in the identification): 5.9kg left, 5.9kg left screwlesstight; EST compensated with dmhat = [1.09 1.09]
+== Test points (not in the identification): 3.8kg right, 5.9kg left, 5.9kg left screwlesstight; EST compensated with dmhat = [0.204 1.06 1.06]
 
 -- TEST Robust (order 18)
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   5.9kg left                        -29.7       0.13         17.9       -2    false
-   5.9kg left screwlesstight         -29.4       0.07         22.7       -2    false
-   worst |S(f_d)| = -29.4 dB, spread = 0.3 dB, min |1+L| = 0.07 (peak |S| 22.7 dB), notch (< -20 dB, all OPs) = 0.22 Hz
+   3.8kg right                       -39.0       0.01         36.8       -2    false
+   5.9kg left                        -29.8       0.64          3.9       -2    false
+   5.9kg left screwlesstight         -29.5       0.45          6.9        0     true
+   worst |S(f_d)| = -29.5 dB, spread = 9.5 dB, min |1+L| = 0.01 (peak |S| 36.8 dB), notch (< -20 dB, all OPs) = 0.18 Hz
 
 -- TEST Param.-dependent (order 16), compensated
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   5.9kg left                        -47.0       0.00         51.4       -4    false
-   5.9kg left screwlesstight         -46.7       0.18         15.1        0     true
-   worst |S(f_d)| = -46.7 dB, spread = 0.3 dB, min |1+L| = 0.00 (peak |S| 51.4 dB), notch (< -20 dB, all OPs) = 1.78 Hz
+   3.8kg right                       -48.7       0.00         51.1        0     true
+   5.9kg left                        -47.1       0.31         10.3       -2    false
+   5.9kg left screwlesstight         -46.8       0.33          9.5        0     true
+   worst |S(f_d)| = -46.8 dB, spread = 1.9 dB, min |1+L| = 0.00 (peak |S| 51.1 dB), notch (< -20 dB, all OPs) = 1.74 Hz
 
 -- TEST Param.-dependent, compensation OFF
    mass (kg)                   |S(f_d)| dB   min|1+L|   peak|S| dB    N_enc   stable
-   5.9kg left                        -37.1       0.20         14.0       -2    false
-   5.9kg left screwlesstight         -36.8       0.35          9.1        0     true
-   worst |S(f_d)| = -36.8 dB, spread = 0.3 dB, min |1+L| = 0.20 (peak |S| 14.0 dB), notch (< -20 dB, all OPs) = 0.58 Hz
+   3.8kg right                       -46.6       0.05         26.8        0     true
+   5.9kg left                        -37.4       0.35          9.2       -2    false
+   5.9kg left screwlesstight         -37.1       0.49          6.2        0     true
+   worst |S(f_d)| = -37.1 dB, spread = 9.5 dB, min |1+L| = 0.05 (peak |S| 26.8 dB), notch (< -20 dB, all OPs) = 0.57 Hz
 
