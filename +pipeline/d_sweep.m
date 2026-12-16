@@ -57,7 +57,7 @@ files = dir(fullfile(cdir, [prefix, P.idname, '_controller_*.mat']));
 n = numel(files);
 if n == 0, warning('d:none', 'no controller %s%s_controller_*.mat', prefix, P.idname); T = table(); return, end
 key = strings(n, 1);  order = nan(n, 1);  peak_dB = order;  zeta_d = order;  eta0 = order;  eta = order;
-olstable = false(n, 1);  M = cell(n, 1);  MT = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
+olstable = false(n, 1);  M = cell(n, 1);  MT = cell(n, 1);  NT = cell(n, 1);  Ks = cell(n, 1);  file = strings(n, 1);
 for j = 1:n
     s = load(fullfile(cdir, files(j).name), 'K_final', 'W1_frd', 'eta', 'eta0', 'orderK');
     file(j) = erase(files(j).name, '.mat');
@@ -69,7 +69,10 @@ for j = 1:n
     eta0(j) = s.eta0;   eta(j) = s.eta;   Ks{j} = s.K_final;
     olstable(j) = isstable(s.K_final);
     M{j} = utils.ctrlmetrics({s.K_final}, key(j), GFRF, s.W1_frd, omega_d, 'verbose', false);
-    if nT > 0, MT{j} = utils.ctrlmetrics({s.K_final}, key(j), GT, s.W1_frd, omega_d, 'verbose', false); end
+    if nT > 0
+        MT{j} = utils.ctrlmetrics({s.K_final}, key(j), GT, s.W1_frd, omega_d, 'verbose', false);
+        NT{j} = utils.nyquistcheck(s.K_final, GT, 'verbose', false);   close(gcf)   % per test point
+    end
 end
 M = vertcat(M{:});
 T = [table(key, order, peak_dB, zeta_d, eta0, eta, olstable), M, table(file)];
@@ -77,6 +80,12 @@ if nT > 0
     MT = vertcat(MT{:});
     T.test_S80_worst_dB = MT.S80_worst_dB;   T.test_min_1pL = MT.min_1pL;   T.test_N_enc = MT.N_enc_total;
     T.test_ok = olstable & MT.N_enc_total == 0 & MT.min_1pL >= min1pL_min;
+    labT = matlab.lang.makeValidName(string(I.label_test));   % per test point: N_enc, min |1+L|, its frequency
+    for jt = 1:nT
+        T.("N_" + labT(jt))   = cellfun(@(x) x.N_enc(jt), NT);
+        T.("m_" + labT(jt))   = cellfun(@(x) x.min_1pL(jt), NT);
+        T.("fHz_" + labT(jt)) = cellfun(@(x) x.f_Hz(jt), NT);
+    end
 end
 T.Properties.RowNames = {};
 T.idx = (1:n).';
