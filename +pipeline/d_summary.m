@@ -14,6 +14,9 @@ function d_summary(P)
 %   P.file_pd   EST controller
 %   P.f_dist    disturbance frequency (Hz)
 %   P.tag       suffix of the output names ('' default, e.g. '_new' for the new-Simulink id)
+%   P.idname    a_frfID file with the test points (Data/<idname>.mat: GFRF_test, realmass_test,
+%               label_test), optional. Each test point is evaluated with both controllers (EST:
+%               compensated with dmhat interpolated at its mass, as on the board) and drawn dashed
 %   Outputs: results/results_summary_<f_dist>hz<tag>.txt, results/results_tables_<f_dist>hz<tag>.tex,
 %            plots/sensitivity_<f_dist>hz<tag>.pdf
 
@@ -26,6 +29,22 @@ file_rob = P.file_rob;   file_pd = P.file_pd;
 L = load(fullfile('Data', [P.estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass');
 GFRF = utils.addfreq(L.GFRF, omega_d);   GFRF_raw = utils.addfreq(L.GFRF_raw, omega_d);   realmass = L.realmass;
 nOP = size(GFRF, 2);
+% test points (not in the identification): raw FRF, and compensated with dmhat at their mass
+nT = 0;
+if isfield(P, 'idname') && ~isempty(P.idname)
+    I = load(fullfile('Data', [P.idname, '.mat']));
+    if isfield(I, 'GFRF_test') && ~isempty(I.GFRF_test)
+        E  = load(fullfile('Data', [P.estname, '.mat']), 'dm_i');
+        Ln = load(fullfile('Data', [regexprep(P.estname, '_estfix[^_]*$', ''), '.mat']), 'Gdmnom');
+        GT_raw = utils.addfreq(I.GFRF_test, omega_d);   GT = GT_raw;   nT = size(GT_raw, 2);
+        mT = I.realmass_test;   labT = strrep(string(I.label_test), "_", " ");
+        dmhatT = interp1(realmass, E.dm_i, mT, 'linear', 'extrap');
+        GnT = squeeze(freqresp(Ln.Gdmnom, GT_raw.Frequency));
+        for j = 1:nT
+            GT.ResponseData(1, j, :) = squeeze(GT_raw.ResponseData(1, j, :)).*(1 + dmhatT(j)*GnT);
+        end
+    end
+end
 ROB = load(fullfile('Data', 'controller', [file_rob, '.mat']), 'K_final', 'eta', 'norminf_W1S', 'W1_frd', 'orderK');
 PD  = load(fullfile('Data', 'controller', [file_pd,  '.mat']), 'K_final', 'eta', 'norminf_W1S', 'W1_frd', 'orderK');
 if ~exist('results', 'dir'), mkdir('results'); end
@@ -58,6 +77,19 @@ end
 for c = 1:size(cases, 1)
     printcase(fid, R{c}, realmass);
 end
+RT = {};
+if nT > 0
+    pr(fid, '== Test points (not in the identification): %s; EST compensated with dmhat = %s\n\n', ...
+        strjoin(labT, ', '), mat2str(dmhatT, 3));
+    casesT = {ROB.K_final, GT_raw, ROB.W1_frd, "TEST Robust (order " + ROB.orderK + ")"
+              PD.K_final,  GT,     PD.W1_frd,  "TEST Param.-dependent (order " + PD.orderK + "), compensated"
+              PD.K_final,  GT_raw, PD.W1_frd,  "TEST Param.-dependent, compensation OFF"};
+    RT = cell(size(casesT, 1), 1);
+    for c = 1:size(casesT, 1)
+        RT{c} = cleval(casesT{c, 1}, casesT{c, 2}, casesT{c, 3}, omega_d, mT, casesT{c, 4}, S_notch_dB);
+        printcase(fid, RT{c}, mT);
+    end
+end
 fclose(fid);
 
 %% Task 2: sensitivity figure
@@ -67,6 +99,7 @@ tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
 wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
 pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
+if nT > 0, panT = {GT_raw; GT}; end
 lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a = 0$ kg";   % masses of the id
 ax = gobjects(2, 1);
 for t = 1:2
@@ -74,6 +107,11 @@ for t = 1:2
     for i = 1:nOP
         Gi = interp(pan{t, 2}(i), wplot);
         utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(i, :), 'LineWidth', 1, 'DisplayName', lab(i));
+    end
+    for j = 1:nT   % test points: black dashed
+        Gj = interp(panT{t}(j), wplot(wplot >= min(panT{t}.Frequency) & wplot <= max(panT{t}.Frequency)));
+        utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', '--', 'LineWidth', 1, ...
+            'DisplayName', "test $" + compose("%g", mT(j)) + "$ kg");
     end
     hx = xline(P.f_dist, '--', 'Color', [0.7 0.7 0.7], 'LineWidth', 0.75, 'HandleVisibility', 'off');
     uistack(hx, 'bottom');   % f_dist marker drawn below the curves
@@ -103,6 +141,10 @@ fprintf(fid, 'Certified $\\eta$ & %.2f & %.2f \\\\\n', ROB.eta, PD.eta);
 fprintf(fid, 'Worst $|S(%g\\,\\mathrm{Hz})|$ (dB) & %.1f & %.1f \\\\\n', P.f_dist, R{1}.worst, R{2}.worst);
 fprintf(fid, 'Spread at %g Hz (dB) & %.1f & %.1f \\\\\n', P.f_dist, R{1}.spread, R{2}.spread);
 fprintf(fid, '$\\min |1+L|$ & %.1f & %.1f \\\\\n', min(R{1}.min1pL), min(R{2}.min1pL));
+for j = 1:nT
+    fprintf(fid, 'Test %s: $|S(%g\\,\\mathrm{Hz})|$ (dB) & %.1f & %.1f \\\\\n', labT(j), P.f_dist, RT{1}.S80(j), RT{2}.S80(j));
+    fprintf(fid, 'Test %s: closed-loop stable & %s & %s \\\\\n', labT(j), yn(RT{1}.stable(j)), yn(RT{2}.stable(j)));
+end
 fprintf(fid, '\\hline\n\\end{tabular}\n');
 fclose(fid);
 type(fullfile('results', sprintf('results_tables_%dhz%s.tex', P.f_dist, tag)))
@@ -137,6 +179,10 @@ function printcase(fid, R, realmass)
     end
     pr(fid, '   worst |S(f_d)| = %.1f dB, spread = %.1f dB, min |1+L| = %.2f (peak |S| %.1f dB), notch (< -20 dB, all OPs) = %.2f Hz\n\n', ...
         R.worst, R.spread, min(R.min1pL), max(R.peakS), R.notch);
+end
+
+function s = yn(b)
+    if b, s = 'yes'; else, s = 'no'; end
 end
 
 function pr(fid, varargin)
