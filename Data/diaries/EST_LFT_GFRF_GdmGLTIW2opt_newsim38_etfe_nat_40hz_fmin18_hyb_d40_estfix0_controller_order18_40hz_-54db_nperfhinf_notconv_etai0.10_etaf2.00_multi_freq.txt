@@ -1,0 +1,222 @@
+
+===== Controller order 18, peak_extra 5000, zeta_d 0.001, eta0 0.1 =====
+lft_id = 20261216T083927.039
+Initial controller: ||K0||_inf = 0, max |pole| = 0.978
+Iter   1 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.73 s
+
+Iter   2 | Stage 1
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 0.000000 | eta = 0.1 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.99 s
+
+  --> Saved K_stage{1}
+  --> Advancing to Stage 2
+Iter   3 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 2.832904 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.005 1.005] at [3.11 3.11] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.38 s
+
+Iter   4 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 2.170717 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.008 1.03] at [0 0] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.29 s
+
+Iter   5 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 2.140392 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.025 1.025] at [4.69 4.69] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.28 s
+
+Iter   6 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 2.434370 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.018 1.018] at [4.18 4.18] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.53 s
+
+Iter   7 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.974832 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.018 1.018] at [2.85 2.85] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.55 s
+
+Iter   8 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.854893 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.023 1.023] at [5.36 5.36] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.46 s
+
+Iter   9 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  obj = 1.802165 | eta = 0.1 | K OL unstable (2 pole(s) |z| = [1.034 1.034] at [9.5 9.5] Hz) | N_enc [0  0  0  0] -> REJECTED | time = 4.31 s
+
+Iter  10 | Stage 2
+Pi scaler: 1.000e+00 used
+range of Pi plus
+min:     0
+
+max:     1
+
+range of Pi minus
+min:   -1.5000
+
+max:     0
+
+  !! Solver failed (code 4: Numerical problems (<a href="yalmip.github.io/inside/debuggingnumerics">learn to debug</a>) (MOSEK-SDP))
+  --> no accepted controller (OL stable, no encirclement) in stage 2: back to the stage-1 controller
+  --> no accepted stage-2 controller: stopping (lower peak_extra or raise mosek_near_rel)
+No accepted stage-2 controller: back to the stage-1 controller
+D warm-start:
+     1
+
+E warm-start:
+     0
+
+  [etaLower] eta = 0.01 -> true (slack = 0)
+    D = 1.389
+    E = -2.048e-14-3.153e-08i
+D warm-start:
+    1.3894
+
+E warm-start:
+  -2.0476e-14 - 3.1533e-08i
+
+  [expand] eta = 0.1 -> true (slack = 0)
+    D = 2.056
+    E = -3.187e-13-2.866e-06i
+D warm-start:
+    2.0561
+
+E warm-start:
+  -3.1866e-13 - 2.8659e-06i
+
+  [expand] eta = 0.2 -> true (slack = 0)
+    D = 2.152
+    E = 3.247e-13-9.189e-06i
+D warm-start:
+    2.1520
+
+E warm-start:
+   3.2475e-13 - 9.1887e-06i
+
+  [expand] eta = 0.4 -> true (slack = 0)
+    D = 2.122
+    E = 3.604e-13-1.558e-05i
+D warm-start:
+    2.1221
+
+E warm-start:
+   3.6041e-13 - 1.5582e-05i
+
+  [expand] eta = 0.8 -> true (slack = 0)
+    D = 1.684
+    E = -1.555e-14+0.0001403i
+D warm-start:
+    1.6840
+
+E warm-start:
+  -1.5547e-14 + 1.4031e-04i
+
+  [expand] eta = 1.6 -> true (slack = 0)
+    D = 0.6616
+    E = 7.537e-14+0.002535i
+D warm-start:
+    0.6616
+
+E warm-start:
+   0.0000 + 0.0025i
+
+  [expand] eta = 2 -> true (slack = 0)
+    D = 0.3715
+    E = -5.62e-15+0.003634i
+IQC_reduced_combinedPI_eta_bisection: hit etaHardCap = 2 while still feasible; stopping expansion.
+[Warning: Still feasible at eta = 2 (etaHardCap/maxExpansions reached): returned eta is a
+lower bound on the true maximum.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m', 191)" style="font-weight:bold">datadriven.Objective.IQC_reduced_combinedPI_par_fix_eta_bisection</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced_combinedPI_par_fix_eta_bisection.m',191,0)">line 191</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis>multiplier_bisection', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 490)" style="font-weight:bold">pipeline.c_synthesis>multiplier_bisection</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',490,0)">line 490</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 412)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',412,0)">line 412</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m', 160)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m',160,0)">line 160</a>)] 
+Order 18: ||W1 S||_inf = 414.277, certified eta = 2 (normalised: 1 = whole mass range, dm = eta*1.807 kg), K OL stable: 1, N_enc [0  0  0  0]
+
+----- Closed-loop analysis, order 18, peak_extra 5000, eta0 0.1, eta 2 -----
+K poles: max |z| = 0.95885
