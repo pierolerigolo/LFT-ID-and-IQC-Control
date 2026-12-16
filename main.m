@@ -109,6 +109,24 @@ pick.f80.robust = 'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_d80_control
 pick.f80.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb_estfix0_controller_order16_80hz_-44db_nperfoptiIQC_notconv_etai0.10_etaf0.46_multi_freq';
                    % previous grid, order 16, -44 dB, eta0 0.10, eta 0.46: the EST controller of the 80 Hz results
 
+% new id (newsim38l): controllers on the board since test 2 (picked on the test points of d_sweep;
+% the best of the sweep table, robust order 16 -46 dB / EST -54 dB eta0 0.05, fail 3.8 kg right)
+if id_source == "new"
+    pick.f40.robust = 'LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq';
+                       % order 16, W1 -44 dB: -29.2 dB worst, eta 1.20, min|1+L| 0.42 (test points 0.30)
+    pick.f40.est    = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq';
+                       % order 16, W1 -50 dB, eta0 0.05: -48.1 dB worst, eta 0.41, min|1+L| 0.40 (test points 0.23)
+end
+
+%% Experiment vs prediction (d_expcompare, new id): sweep recording open / robust / EST at one mass
+expcomp.run       = true;
+expcomp.dir       = fullfile('Data', 'Experiments', '16122026_test2_newsim38l_Krob-o16-44dB_Kparvar-o16-50dB-eta0.05_hp1Hz');
+expcomp.sweepfile = '3.8kg_sswep_rob_paramvar.mat';   % sweeps: open loop, Krob, Kparvar
+expcomp.sine_rob  = '3.8kg_sine_rob.mat';
+expcomp.sine_est  = '3.8kg_sine_paramvar.mat';
+expcomp.mass      = 3.8;                              % kg (identified operating point, left)
+expcomp.hp_fc     = 1;                                % high-pass of build_model on the board (Hz)
+
 %% Controllers compared side by side (sensitivity on the measured FRFs + zoom at f_dist)
 % Field f<f_dist>.robust / .est: cell of file names ({} = no comparison plot)
 % compare.f40.robust = {'LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_nat_40hz_fmin10_hyb_d40_controller_order16_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.29_multi_freq'
@@ -204,6 +222,12 @@ for f_dist = f_dist_list
         if ~isempty(file_rob) && ~isempty(file_pd)
             pipeline.d_summary(struct('estname', BE.file, 'file_rob', file_rob, 'file_pd', file_pd, 'f_dist', f_dist, 'tag', rtag, ...
                 'idname', ['GFRF_iddata_', expname]));
+        end
+        if id_source == "new" && expcomp.run && f_dist == 40 && ~isempty(file_rob) && ~isempty(file_pd)
+            pipeline.d_expcompare(struct('sweepfile', fullfile(expcomp.dir, expcomp.sweepfile), ...
+                'sinefiles', struct('robust', fullfile(expcomp.dir, expcomp.sine_rob), 'est', fullfile(expcomp.dir, expcomp.sine_est)), ...
+                'file_rob', file_rob, 'file_pd', file_pd, 'estname', BE.file, 'mass', expcomp.mass, ...
+                'f_dist', f_dist, 'hp_fc', expcomp.hp_fc, 'name', sprintf('%gkg_test2', expcomp.mass)));
         end
         results.(fk) = struct('lft', B.file, 'lft_est', BE.file, 'robust', file_rob, 'est', file_pd, ...
             'T_robust', T_rob, 'T_est', T_est);
