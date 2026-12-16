@@ -246,9 +246,9 @@ options.PhaseMatchingFreq = 1;
 % load(fullfile('controller_data/','controller_sus_7nm_order18_82hz_-30db_nperfhinfnperfoptiIQC_eta5.106693e-01.mat'))
 % K=K_itr{20}; %20 focntio yay eta = 0.495194
 
-load(fullfile('controller_data/','controller_sus_7nm_order18_82hz_-34db_nperfhinfnperfoptiIQC_eta9.139390e-01.mat'))
+% load(fullfile('controller_data/','controller_sus_7nm_order18_82hz_-34db_nperfhinfnperfoptiIQC_eta9.139390e-01.mat'))
 % K=K_stage{3}; % eta initial de dm_max
-K=K_itr{26}; %work till end at 3.8kg work till 26 with 0kg
+% K=K_itr{26}; %work till end at 3.8kg work till 26 with 0kg
 
 % load(fullfile('controller_data/','controller_sus_7nm_order18_82hz_-40db_nperfhinfnperfoptiIQC_eta6.511209e-01.mat'))
 % K=K_itr{end}; %works with 3.8kg a gauche
@@ -306,10 +306,11 @@ fdname=fullfile('LFT-ID-and-IQC-Control/','Data/','controller/');
 % fn='LFT_GFRF_GdmGLTIW2opt_1110_etfe_80hz_fmin10_hyb_controller_order18_80hz_-34db_nperfoptiIQC_notconv_etai0.35_etaf0.36_multi_freq'
 % modelsave=load('../../data/LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb.mat');
 
-%% EST controller of the new-Simulink id (40 Hz) + its nominal 2nd-order model
-% Controller subsystem: u = (1 + dmhat*G_nom)*u_K, u_K = K*(Reference_x - Payload acc1),
-% x_command = (1/10)*u: the loop is S = 1/(1 + K*G*(1 + dmhat*G_nom)) with G = 0.1*(x_command ->
-% Payload_acc1), the convention of the identification and of the synthesis.
+%% Controllers of the new-Simulink id newsim38l (0 / 2.1 / 3.8 left / 7.6 kg, 40 Hz)
+% Kro    : robust controller (W2 only), u_K = Kro*(Reference_x - Payload acc1), NO mass compensation
+% Kparvar: EST (parameter-dependent) controller, u = (1 + dmhat*G_nom)*u_K, u_K = Kparvar*e
+% x_command = (1/10)*u: the loops are S = 1/(1 + Kro*G) and S = 1/(1 + Kparvar*G*(1 + dmhat*G_nom)),
+% G = 0.1*(x_command -> Payload_acc1), the convention of the identification and of the synthesis.
 % The new id has the opposite sign of the gain-corrected one (sensor): do NOT use the
 % gain-corrected controllers or their G_nom on the current setup without flipping their sign.
 repo    = fullfile(fileparts(mfilename('fullpath')), '..', '..');   % LFT-ID-and-IQC-Control
@@ -321,87 +322,81 @@ cand = {datadir, fullfile('LFT-ID-and-IQC-Control', 'Data'), ...
         fullfile('..', 'Pierre_Controller_LTI', 'LFT-ID-and-IQC-Control', 'Data')};
 datadir = cand{find(cellfun(@(d) exist(d, 'dir') == 7, cand), 1)};
 fprintf('Data folder: %s\n', datadir);
-% Controller on the setup: designed on the morning id (10 Hz sweep), archived in Data/old_sswp10hz
-% (the files under Data/ with the same names are the new 1 Hz sweep id).
-iddir   = fullfile(datadir, 'old_sswp10hz');
-expname = 'newsim_etfe_nat';
-lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40';   % b_lftID (G_dm, G_nom)
-estname = [lftname, '_estfix0'];                                          % b_lftEst (dm_i)
-fn      = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq';
-f_design = 40;          % Hz, disturbance frequency of the controller (TMS_freq1 below)
+iddir   = datadir;
+expname = 'newsim38l_etfe_nat';
+lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40';   % b_lftID (G_dm, G_nom)
+estname = [lftname, '_estfix0'];                                            % b_lftEst (dm_i)
+fn_ro   = [lftname, '_controller_order18_40hz_-40db_nperfoptiIQC_notconv_etai1.00_etaf1.02_multi_freq'];
+fn_pv   = ['EST_', estname, '_controller_order16_40hz_-54db_nperfoptiIQC_notconv_etai0.10_etaf0.48_multi_freq'];
+% previous EST controller on the setup (morning id, Data/old_sswp10hz):
+% EST_LFT_GFRF_GdmGLTIW2opt_newsim_etfe_nat_40hz_fmin10_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.10_etaf0.27_multi_freq
+f_design = 40;          % Hz, disturbance frequency of the controllers (TMS_freq1 below)
 
-opensave = load(fullfile(iddir, 'controller', [fn, '.mat']));
-Kpasrvar = opensave.K_final;   % order 16, W1 -50 dB: worst |S(40 Hz)| -46.1 dB, spread 1.2 dB, eta 0.27
+rosave = load(fullfile(iddir, 'controller', [fn_ro, '.mat']));
+pvsave = load(fullfile(iddir, 'controller', [fn_pv, '.mat']));
+% robust : order 18, W1 -40 dB, eta 1.02: worst |S(40 Hz)| -27.5 dB, spread 11.7 dB, min|1+L| 0.43
+% EST    : order 16, W1 -54 dB, eta 0.48: worst |S(40 Hz)| -48.5 dB, spread 1.9 dB,  min|1+L| 0.26
+% test points (not in the id), on the measured FRFs: 3.8 kg right: robust UNSTABLE, EST stable but
+% |1+L| 0.003 at 448 Hz; 5.9 kg left (tight screws): both UNSTABLE; 5.9 kg left less tight: both stable
+Kname = ["Kro", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
+Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.eta) + ")", ...
+         "EST (order " + pvsave.orderK + ", eta " + compose("%.2f", pvsave.eta) + ")"];
+for c = 1:2
+    if Klist{c}.Ts ~= Ts, error('build_model: %s has Ts = %g, the model runs at %g', Kname(c), Klist{c}.Ts, Ts); end
+    if isstable(Klist{c}), st = 'OL stable'; else, st = 'OL UNSTABLE'; end
+    fprintf('%s: %s, %s\n', Kname(c), Kttl(c), st);
+end
 
-% Nominal second order model (block "Nominal 2nd Order Model")
+% Nominal second order model (block "Nominal 2nd Order Model", EST path only)
 modelsave = load(fullfile(iddir, [lftname, '.mat']), 'Gdmnom');
 [Gnomnum, Gnomden] = tfdata(modelsave.Gdmnom, 'v');
 
-% Mass estimate (block "dmhat"), in the mass-offset units of the LFT: from the identified
-% operating points, linear in the added mass. eta = 0.27 allows |dm - dmhat| <= eta*dm_bound
+% Mass estimate (block "dmhat", EST path only), in the mass-offset units of the LFT: from the
+% identified operating points, linear in the added mass. Allowed |dm - dmhat| <= eta*dm_bound
 mass_kg  = 7.6;           % added mass on the platform (kg) -> dmhat
-estsave  = load(fullfile(iddir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF');
+estsave  = load(fullfile(iddir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF', 'GFRF_raw');
 dmhat    = interp1(estsave.realmass, estsave.dm_i, mass_kg, 'linear', 'extrap');
 kg_per_dm = (max(estsave.realmass) - min(estsave.realmass))/(max(estsave.dm_i) - min(estsave.dm_i));
 fprintf('dmhat = %.4f for %.2f kg (mass-estimate error allowed: +/- %.2f kg, eta %.2f)\n', ...
-    dmhat, mass_kg, opensave.eta*estsave.dm_bound*kg_per_dm, opensave.eta);
+    dmhat, mass_kg, pvsave.eta*estsave.dm_bound*kg_per_dm, pvsave.eta);
 disp(table(estsave.realmass(:), estsave.dm_i(:), 'VariableNames', {'mass_kg', 'dmhat'}))
 
-
-% opensave=load(fullfile('LFT-ID-and-IQC-Control/Data/finalrepportcont/', ...
-%    'controller_ellips_sus_7nm_order20_82hz_-30db_nomperf.mat' ));
-% K=opensave.K_itr{end};
-
-
-
-% figure; hold on;
-% for i =25:5:50
-%     bode(K_itr{i})
-% end
-W1_frd_current=opensave.W1_frd;
 figure
-% bode(K,K_working,options)
-pzplot(K)
+pzplot(Klist{:}); legend(Kttl)
 figure
-bode(K,options)
-legend
-% legend('Robust K', 'Classic K')
+bode(Klist{:}, options); legend(Kttl)
 
-if isstable(K)
-    disp('Controller is OL stable')
-else
-    disp('Controller is OL unstable')
-end
-K(2,2)=c2d(tf(0),Ts);
-K(3,3)=c2d(tf(0),Ts);
-% figure
-% bodemag(K, options)
-
-% checking S at f_design on the measured FRFs of the new id, each compensated with its own
-% dmhat (as in the synthesis), and on the test point(s) kept out of the id with the dmhat of
-% their mass. W1-weighted norm on the synthesis grid
-% (old check: sus_data_2907_lft_full.mat, pdm-pierre-gretillat)
+% checking S at f_design on the measured FRFs of the id (robust: raw, EST: compensated with
+% each operating point's dmhat, as in the synthesis) and on the test points kept out of the id
+% (EST: dmhat of their mass). W1-weighted norm on the synthesis grid
 w_d  = 2*pi*f_design;
-K11  = K(1,1);
-Kd   = squeeze(freqresp(K11, w_d));
 Gn_d = squeeze(freqresp(modelsave.Gdmnom, w_d));
-for i = 1:size(estsave.GFRF, 2)
-    Gi = squeeze(interp(estsave.GFRF(i), w_d).ResponseData);          % already compensated
-    fprintf('|S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, estsave.realmass(i), mag2db(abs(1/(1 + Kd*Gi))));
-end
 idsave = load(fullfile(iddir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
-for j = 1:numel(idsave.realmass_test)
-    dm_j = interp1(estsave.realmass, estsave.dm_i, idsave.realmass_test(j), 'linear', 'extrap');
-    Gj   = squeeze(interp(idsave.GFRF_test(j), w_d).ResponseData)*(1 + dm_j*Gn_d);
-    fprintf('|S(%g Hz)| test %s (dmhat %.3f): %6.1f dB\n', f_design, idsave.label_test(j), dm_j, ...
-        mag2db(abs(1/(1 + Kd*Gj))));
+GFRFc  = {estsave.GFRF_raw, estsave.GFRF};   comp = [false true];
+Wsave  = {rosave.W1_frd, pvsave.W1_frd};
+for c = 1:2
+    Kd = squeeze(freqresp(Klist{c}, w_d));
+    fprintf('-- %s\n', Kttl(c));
+    for i = 1:size(GFRFc{c}, 2)
+        Gi = squeeze(interp(GFRFc{c}(i), w_d).ResponseData);
+        fprintf('   |S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, estsave.realmass(i), mag2db(abs(1/(1 + Kd*Gi))));
+    end
+    for j = 1:numel(idsave.realmass_test)
+        dm_j = comp(c)*interp1(estsave.realmass, estsave.dm_i, idsave.realmass_test(j), 'linear', 'extrap');
+        Gj   = squeeze(interp(idsave.GFRF_test(j), w_d).ResponseData)*(1 + dm_j*Gn_d);
+        fprintf('   |S(%g Hz)| test %s: %6.1f dB\n', f_design, idsave.label_test(j), mag2db(abs(1/(1 + Kd*Gj))));
+    end
+    W_g = Wsave{c}.Frequency;      % W1 grid, within the measured range
+    W_g = W_g(W_g >= min(GFRFc{c}.Frequency) & W_g <= max(GFRFc{c}.Frequency));
+    G_g = squeeze(interp(GFRFc{c}, W_g).ResponseData).';               % N x nOP
+    fprintf('   ||W1 S||inf (worst operating point) = %.3g\n', max(abs(squeeze(interp(Wsave{c}, W_g).ResponseData)) ./ ...
+        min(abs(1 + squeeze(freqresp(Klist{c}, W_g)).*G_g), [], 2)));
 end
-W_g = W1_frd_current.Frequency;      % W1 grid, within the measured range
-W_g = W_g(W_g >= min(estsave.GFRF.Frequency) & W_g <= max(estsave.GFRF.Frequency));
-G_g = squeeze(interp(estsave.GFRF, W_g).ResponseData).';               % N x nOP
-norminf_W1S = max(abs(squeeze(interp(W1_frd_current, W_g).ResponseData)) ./ ...
-    min(abs(1 + squeeze(freqresp(K11, W_g)).*G_g), [], 2))              % worst operating point
-% %%
+
+% 3 x 3 controllers of the model (x axis only)
+Kro     = Klist{1};   Kro(2,2)     = c2d(tf(0), Ts);   Kro(3,3)     = c2d(tf(0), Ts);
+Kparvar = Klist{2};   Kparvar(2,2) = c2d(tf(0), Ts);   Kparvar(3,3) = c2d(tf(0), Ts);
+
 % % figure;hold on;bode(inv(W1_frd_current),options)
 % for i =1:length(GFRF_dm)
 %     GFRF = GFRF_dm{i}.FRF;
@@ -448,6 +443,18 @@ currentswitch=2;
 
 Switch_excit=4;
 
+
+%% Check: controller variables used by the model's state-space blocks
+mdl = 'Pierre_Controller_robustlti_paramvar';
+load_system(mdl);
+ssb = find_system(mdl, 'LookUnderMasks', 'all', 'FollowLinks', 'on', 'RegExp', 'on', 'BlockType', 'StateSpace|DiscreteStateSpace');
+for b = 1:numel(ssb)
+    Apar = get_param(ssb{b}, 'A');   vname = regexp(Apar, '^\s*(\w+)\.A\s*$', 'tokens', 'once');
+    fprintf('state-space block %s: A = %s\n', ssb{b}, Apar);
+    if ~isempty(vname) && (~exist(vname{1}, 'var') || ismember(vname{1}, {'K', 'Krob'}))
+        error('build_model: %s uses %s, not one of the controllers set here (Kro, Kparvar)', ssb{b}, vname{1});
+    end
+end
 
 %% Build 
 rti_build2('Pierre_Controller_robustlti_paramvar')
