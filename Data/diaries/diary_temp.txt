@@ -1,6 +1,6 @@
 
-===== Controller order 16, peak_extra 3000, zeta_d 0.001, eta0 0.1 =====
-lft_id = 20261215T164248.995
+===== Controller order 18, peak_extra 1000, zeta_d 0.001, eta0 1 =====
+lft_id = 20261215T170939.175
 Initial controller: ||K0||_inf = 0, max |pole| = 0.978
 Iter   1 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -14,3 +14,23 @@ min:   -1.5000
 
 max:     0
 
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('sdpvar/horzcat', 'C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\horzcat.m', 20)" style="font-weight:bold">sdpvar/horzcat</a> (<a href="matlab: opentoline('C:\Users\pgr\OneDrive - CSEM S.A\Documents\MATLAB\tbxmanager\toolboxes\yalmip\R20230609\all\YALMIP-master\@sdpvar\horzcat.m',20,0)">line 20</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('datadriven.Objective.IQC_reduced', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced.m', 140)" style="font-weight:bold">datadriven.Objective.IQC_reduced</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+datadriven\+Objective\IQC_reduced.m',140,0)">line 140</a>)
+                G11 * Phi + G12 * X , G11 * Psi ;
+                ^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pipeline.c_synthesis', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m', 213)" style="font-weight:bold">pipeline.c_synthesis</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\+pipeline\c_synthesis.m',213,0)">line 213</a>)
+                        [LMIs, OBJ] = datadriven.Objective.IQC_reduced( ...
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', 'C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m', 152)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('C:\Projects\OSIP-VIB\Simulink\Pierre_Controller_LTI\LFT-ID-and-IQC-Control\main.m',152,0)">line 152</a>)
+        pipeline.c_synthesis(struct('idname', B.file, 'mode', "robust", 'f_dist', f_dist, ...
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlab.ui.internal.dialog.DialogHelper.dispatchWhenViewIsReady', 'C:\Program Files\MATLAB\R2025b\toolbox\matlab\uitools\uicomponents\components\+matlab\+ui\+internal\+dialog\DialogHelper.m', 245)" style="font-weight:bold">matlab.ui.internal.dialog.DialogHelper.dispatchWhenViewIsReady</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2025b\toolbox\matlab\uitools\uicomponents\components\+matlab\+ui\+internal\+dialog\DialogHelper.m',245,0)">line 245</a>)
+
+
+In matlab.graphics.internal.codegenwidget.controls.FigureCodeGenController
+
+In matlab.graphics.internal.toolstrip.FigureToolstripManager.updategcf
+} 
