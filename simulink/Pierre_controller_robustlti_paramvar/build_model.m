@@ -109,7 +109,7 @@ T_end = 20+PRBS.t(end);
 % xlabel('Frequency (Hz)')
 % ylabel('Force (N)')
 
-Krob=ss(tf(0));
+% Krob=ss(tf(0));   % robust controller: set below (Krob)
 % Generate sinusoidal frequency sweep
 f1 = 1;            % as in the Multivariable_Identification_OSIP_Vib build_model (no fade-in)
 f2 = 500;
@@ -307,9 +307,9 @@ fdname=fullfile('LFT-ID-and-IQC-Control/','Data/','controller/');
 % modelsave=load('../../data/LFT_GFRF_GdmGLTIW2opt_1110gc_etfe_80hz_fmin10_hyb.mat');
 
 %% Controllers of the new-Simulink id newsim38l (0 / 2.1 / 3.8 left / 7.6 kg, 40 Hz)
-% Kro    : robust controller (W2 only), u_K = Kro*(Reference_x - Payload acc1), NO mass compensation
+% Krob    : robust controller (W2 only), u_K = Krob*(Reference_x - Payload acc1), NO mass compensation
 % Kparvar: EST (parameter-dependent) controller, u = (1 + dmhat*G_nom)*u_K, u_K = Kparvar*e
-% x_command = (1/10)*u: the loops are S = 1/(1 + Kro*G) and S = 1/(1 + Kparvar*G*(1 + dmhat*G_nom)),
+% x_command = (1/10)*u: the loops are S = 1/(1 + Krob*G) and S = 1/(1 + Kparvar*G*(1 + dmhat*G_nom)),
 % G = 0.1*(x_command -> Payload_acc1), the convention of the identification and of the synthesis.
 % The new id has the opposite sign of the gain-corrected one (sensor): do NOT use the
 % gain-corrected controllers or their G_nom on the current setup without flipping their sign.
@@ -338,7 +338,7 @@ pvsave = load(fullfile(iddir, 'controller', [fn_pv, '.mat']));
 % EST    : order 16, W1 -54 dB, eta 0.48: worst |S(40 Hz)| -48.5 dB, spread 1.9 dB,  min|1+L| 0.26
 % test points (not in the id), on the measured FRFs: 3.8 kg right: robust UNSTABLE, EST stable but
 % |1+L| 0.003 at 448 Hz; 5.9 kg left (tight screws): both UNSTABLE; 5.9 kg left less tight: both stable
-Kname = ["Kro", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
+Kname = ["Krob", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
 Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.eta) + ")", ...
          "EST (order " + pvsave.orderK + ", eta " + compose("%.2f", pvsave.eta) + ")"];
 for c = 1:2
@@ -394,7 +394,7 @@ for c = 1:2
 end
 
 % 3 x 3 controllers of the model (x axis only)
-Kro     = Klist{1};   Kro(2,2)     = c2d(tf(0), Ts);   Kro(3,3)     = c2d(tf(0), Ts);
+Krob    = Klist{1};   Krob(2,2)    = c2d(tf(0), Ts);   Krob(3,3)    = c2d(tf(0), Ts);
 Kparvar = Klist{2};   Kparvar(2,2) = c2d(tf(0), Ts);   Kparvar(3,3) = c2d(tf(0), Ts);
 
 % % figure;hold on;bode(inv(W1_frd_current),options)
@@ -451,8 +451,8 @@ ssb = find_system(mdl, 'LookUnderMasks', 'all', 'FollowLinks', 'on', 'RegExp', '
 for b = 1:numel(ssb)
     Apar = get_param(ssb{b}, 'A');   vname = regexp(Apar, '^\s*(\w+)\.A\s*$', 'tokens', 'once');
     fprintf('state-space block %s: A = %s\n', ssb{b}, Apar);
-    if ~isempty(vname) && (~exist(vname{1}, 'var') || ismember(vname{1}, {'K', 'Krob'}))
-        error('build_model: %s uses %s, not one of the controllers set here (Kro, Kparvar)', ssb{b}, vname{1});
+    if ~isempty(vname) && (~exist(vname{1}, 'var') || ismember(vname{1}, {'K'}))
+        error('build_model: %s uses %s, not one of the controllers set here (Krob, Kparvar)', ssb{b}, vname{1});
     end
 end
 
