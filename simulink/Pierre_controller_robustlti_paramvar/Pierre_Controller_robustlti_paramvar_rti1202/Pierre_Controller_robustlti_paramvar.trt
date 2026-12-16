@@ -3,7 +3,7 @@
 --  Trace file: Pierre_Controller_robustlti_paramvar.trc
 --
 --  RTI1202 25.2 (02-Nov-2025)
---  Wed Dec 16 11:00:55 2026
+--  Wed Dec 16 11:32:15 2026
 --
 --  Copyright 2026, dSPACE GmbH. All rights reserved.
 --
@@ -26,7 +26,7 @@
 
 _genname     "RTI"
 _genversion  "25.2"
-_gendate     "12/16/2026 11:00:59"
+_gendate     "12/16/2026 11:32:18"
 _description ""
 _author      "RTI1202 25.2 (02-Nov-2025)"
 _model       "Pierre_Controller_robustlti_paramvar"
@@ -309,7 +309,7 @@ group "Model Root"
 	{
 	 block: "FromWorkspace"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[40]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[37]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -323,7 +323,7 @@ group "Model Root"
 	{
 	 block: "MultiPortSwitch"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[41]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[38]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -337,7 +337,7 @@ group "Model Root"
 	{
 	 block: "Saturate"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[47]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[44]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -366,7 +366,7 @@ group "Model Root"
 	{
 	 block: "Saturate"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[36]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[33]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -395,7 +395,7 @@ group "Model Root"
 	{
 	 block: "Saturate"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[49]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[46]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -424,7 +424,7 @@ group "Model Root"
 	{
 	 block: "Saturate"
 	}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[42]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[39]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Out1"
@@ -524,19 +524,19 @@ group "Model Root"
   
 	group "Controller" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[46]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "x_command"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[35]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[32]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "y_command"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[48]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[45]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "z_command"
@@ -565,7 +565,7 @@ group "Model Root"
 		 block: "Constant"
 		}
 			-- Skipping output Out1
-			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[26]
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[24]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Value"
@@ -581,7 +581,7 @@ group "Model Root"
 		 block: "Constant"
 		}
 			-- Skipping output Out1
-			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[24]
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[25]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Value"
@@ -596,7 +596,7 @@ group "Model Root"
 		{
 		 block: "DiscreteStateSpace"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[17]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[14]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -645,7 +645,7 @@ group "Model Root"
 		{
 		 block: "DiscreteStateSpace"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[23]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[20]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -694,7 +694,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[50]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[47]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -715,7 +715,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[51]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[48]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -736,7 +736,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[52]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[49]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -757,7 +757,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[45]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[42]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -784,7 +784,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[35]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[32]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -811,7 +811,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[48]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[45]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -838,7 +838,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[44]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[41]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -886,7 +886,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[32]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[29]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -907,7 +907,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[29]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[26]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -928,7 +928,7 @@ group "Model Root"
 		{
 		 block: "MultiPortSwitch"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[26]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[92]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -942,7 +942,7 @@ group "Model Root"
 		{
 		 block: "MultiPortSwitch"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[14]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[23]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -956,7 +956,7 @@ group "Model Root"
 		{
 		 block: "Sum"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[46]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -984,7 +984,7 @@ group "Model Root"
 		{
 		 block: "DiscreteTransferFcn"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[20]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[17]
 			{
 			 type:    Pierre_Controller_robustlti_paramvar_ArrayDT0_3*
 			 alias:   "Out1"
@@ -1034,37 +1034,37 @@ group "Model Root"
   
 	group "Current monitoring" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[52]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA1_current"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA2_current"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA3_current"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA4_current"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA5_current"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "PMA6_current"
@@ -1076,7 +1076,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[54]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[51]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1097,7 +1097,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[57]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[54]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1118,7 +1118,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[60]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[57]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1139,7 +1139,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[63]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[60]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1160,7 +1160,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[66]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[63]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1181,7 +1181,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[69]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[66]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1202,7 +1202,7 @@ group "Model Root"
   
 		group "PMA1_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[53]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[50]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1214,7 +1214,7 @@ group "Model Root"
   
 		group "PMA2_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[56]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[53]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1226,7 +1226,7 @@ group "Model Root"
   
 		group "PMA3_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[59]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[56]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1238,7 +1238,7 @@ group "Model Root"
   
 		group "PMA4_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[62]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[59]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1250,7 +1250,7 @@ group "Model Root"
   
 		group "PMA5_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[65]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[62]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1262,7 +1262,7 @@ group "Model Root"
   
 		group "PMA6_monitoring" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[68]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[65]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1274,7 +1274,7 @@ group "Model Root"
   
 		group "Subsystem" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[52]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA1_monitoring (A)"
@@ -1286,7 +1286,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[52]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1310,7 +1310,7 @@ group "Model Root"
   
 		group "Subsystem1" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA2_monitoring (A)"
@@ -1322,7 +1322,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[55]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1346,7 +1346,7 @@ group "Model Root"
   
 		group "Subsystem2" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA3_monitoring (A)"
@@ -1358,7 +1358,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[58]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1382,7 +1382,7 @@ group "Model Root"
   
 		group "Subsystem3" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA4_monitoring (A)"
@@ -1394,7 +1394,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[61]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1418,7 +1418,7 @@ group "Model Root"
   
 		group "Subsystem4" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA5_monitoring (A)"
@@ -1430,7 +1430,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[64]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1454,7 +1454,7 @@ group "Model Root"
   
 		group "Subsystem5" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "PMA6_monitoring (A)"
@@ -1466,7 +1466,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[67]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1511,7 +1511,7 @@ group "Model Root"
 			 alias:   "Out1"
 			 flags:   OUTPUT|READONLY
 			}
-			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[25]
+			p_1_Pierre_Controller_robustlti_paramvar_real_T_0[26]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Gain"
@@ -1529,37 +1529,37 @@ group "Model Root"
   
 	group "IMU" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[71]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Acc_X (m/s^2)"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[75]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Acc_Y (m/s^2)"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[79]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Acc_Z (m/s^2)"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Gyro_X (rad/s)"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Gyro_Y (rad/s)"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Gyro_Z (rad/s)"
@@ -1571,7 +1571,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[72]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[69]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1592,7 +1592,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[76]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[73]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1613,7 +1613,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[80]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[77]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1634,7 +1634,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[84]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[81]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1655,7 +1655,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[87]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[84]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1676,7 +1676,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[90]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[87]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1697,7 +1697,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[73]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[70]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1718,7 +1718,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[77]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1739,7 +1739,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[81]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1760,7 +1760,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1781,7 +1781,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1802,7 +1802,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -1823,7 +1823,7 @@ group "Model Root"
   
 		group "ACCE_X" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[71]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[68]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1835,7 +1835,7 @@ group "Model Root"
   
 		group "ACCE_Y" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[75]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[72]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1847,7 +1847,7 @@ group "Model Root"
   
 		group "ACCE_Z" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[79]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[76]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1859,7 +1859,7 @@ group "Model Root"
   
 		group "GIRO_X" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[83]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[80]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1871,7 +1871,7 @@ group "Model Root"
   
 		group "GIRO_Y" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[86]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[83]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1883,7 +1883,7 @@ group "Model Root"
   
 		group "GIRO_Z" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[89]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[86]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "ADC"
@@ -1895,7 +1895,7 @@ group "Model Root"
   
 		group "Subsystem1" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Gyro_X (rad/s)"
@@ -1910,7 +1910,7 @@ group "Model Root"
   
 		group "Subsystem12" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[71]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Acc_X (m/s^2)"
@@ -1922,7 +1922,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[74]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[71]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1946,7 +1946,7 @@ group "Model Root"
   
 		group "Subsystem13" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[75]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Acc_Y (m/s^2)"
@@ -1958,7 +1958,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[78]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[75]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -1982,7 +1982,7 @@ group "Model Root"
   
 		group "Subsystem14" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[79]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Acc_Z (m/s^2)"
@@ -1994,7 +1994,7 @@ group "Model Root"
 			{
 			 block: "Gain"
 			}
-				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[82]
+				p_0_Pierre_Controller_robustlti_paramvar_real_T_0[79]
 				{
 				 type:    flt(64,IEEE)*
 				 alias:   "Out1"
@@ -2018,7 +2018,7 @@ group "Model Root"
   
 		group "Subsystem2" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[85]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Gyro_Y (rad/s)"
@@ -2033,7 +2033,7 @@ group "Model Root"
   
 		group "Subsystem3" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[88]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Gyro_Z (rad/s)"
@@ -2363,7 +2363,7 @@ group "Model Root"
   
 	group "SineSweep_TMS" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[39]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[36]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Signal"
@@ -2397,7 +2397,7 @@ group "Model Root"
 		{
 		 block: "FromWorkspace"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[38]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[35]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -2411,7 +2411,7 @@ group "Model Root"
 		{
 		 block: "Product"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[39]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[36]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -2428,7 +2428,7 @@ group "Model Root"
   
 	group "Sinus_TMS" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[92]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[89]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Signal"
@@ -2440,7 +2440,7 @@ group "Model Root"
 		{
 		 block: "Clock"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[37]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[34]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -2542,7 +2542,7 @@ group "Model Root"
   
 		group "MATLAB Function" -- subsystem-group
 
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[92]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[89]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "signal"
@@ -2560,7 +2560,7 @@ group "Model Root"
   
 	group "TMS_Command" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[40]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "Command (V)"
@@ -2572,7 +2572,7 @@ group "Model Root"
 		{
 		 block: "Gain"
 		}
-			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[43]
+			p_0_Pierre_Controller_robustlti_paramvar_real_T_0[40]
 			{
 			 type:    flt(64,IEEE)*
 			 alias:   "Out1"
@@ -2596,13 +2596,13 @@ group "Model Root"
   
 	group "MATLAB Function" -- subsystem-group
 
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[93]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[90]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "u_exc_cmd"
 		 flags:   OUTPUT|READONLY
 		}
-		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[94]
+		p_0_Pierre_Controller_robustlti_paramvar_real_T_0[91]
 		{
 		 type:    flt(64,IEEE)*
 		 alias:   "u_exc_dist"
