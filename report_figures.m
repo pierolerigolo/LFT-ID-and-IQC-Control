@@ -15,8 +15,9 @@ H1      = 211;                           % height (px) of a one-panel figure (fr
 
 %% 1. Measured FRF of each operating point (a_frfID output)
 %   Magnitude of the measured FRFs. Shaded: band of the grey-box fit of G_dm (fmin_dm..fmax_dm of
-%   b_lftID). Below f_min: discarded (low coherence, not used in the identification): darker
-%   patch, curves faded, label. Dashed: attenuation frequency f_dist. Identified operating points
+%   b_lftID). Below f_min: discarded (low coherence, not used in the identification): no patch (one
+%   shaded band only), curves dotted and faded, solid line at f_min, label. Dashed: attenuation
+%   frequency f_dist. Identified operating points
 %   in colour, test points (kept out of the identification) in black, one line style each.
 show_test = strings(1, 0);               % test points shown (labels of a_frfID); strings(1, 0) = none
 f_lim     = [10 500];                    % x-limits (Hz)
@@ -36,9 +37,7 @@ color = orderedcolors("gem");
 tsty  = ["--" ":" "-."];
 fill(ax, [f_band(1) f_band(2) f_band(2) f_band(1)], y_lim([1 1 2 2]), [0.5 0.5 0.5], ...
     'FaceAlpha', 0.12, 'EdgeColor', 'none', 'HandleVisibility', 'off');            % identification band
-fill(ax, [f_lim(1) f_min f_min f_lim(1)], y_lim([1 1 2 2]), [0.35 0.35 0.35], ...
-    'FaceAlpha', 0.30, 'EdgeColor', 'none', 'HandleVisibility', 'off');            % discarded
-xline(ax, f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');
+xline(ax, f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % discarded below
 curves = [num2cell(io(:)); num2cell(-it(:))];   % > 0: identified point, < 0: test point
 for c = 1:numel(curves)
     k = curves{c};
@@ -52,8 +51,8 @@ for c = 1:numel(curves)
     f = G.Frequency/2/pi;   Hdb = mag2db(abs(squeeze(G.ResponseData)));   Hdb = Hdb(:);
     m = f >= f_min;
     plot(ax, f(m), Hdb(m), 'Color', lc, 'LineStyle', ls, 'LineWidth', 1, 'DisplayName', name);
-    plot(ax, f(f <= f_min), Hdb(f <= f_min), 'Color', [lc 0.35], 'LineStyle', ls, 'LineWidth', 0.75, ...
-        'HandleVisibility', 'off');                                                % discarded part, faded
+    plot(ax, f(f <= f_min), Hdb(f <= f_min), 'Color', [lc 0.5], 'LineStyle', ':', 'LineWidth', 1, ...
+        'HandleVisibility', 'off');                                                % discarded part: dotted, faded
 end
 xline(ax, f_dist, '--', 'Color', [0.2 0.2 0.2], 'LineWidth', 1, 'HandleVisibility', 'off');
 ht = text(ax, sqrt(f_lim(1)*f_min), y_lim(2) - 0.05*diff(y_lim), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
