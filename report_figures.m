@@ -10,7 +10,8 @@ clear; close all; clc
 expname = 'newsim38l_etfe_nat';          % identification of the report (main.m, expname_new)
 f_min   = 18;                            % lower end of the synthesis grid (Hz), main.m
 f_dist  = 40;                            % disturbance frequency (Hz)
-W       = 442;                           % figure width (px), as the earlier report figures
+W       = 442;                           % figure width (px): one column of the article (frf_multimodel)
+H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 
 %% 1. Measured FRF of each operating point (a_frfID output)
 %   Magnitude of the measured FRFs. Shaded: band of the grey-box fit of G_dm (fmin_dm..fmax_dm of
@@ -29,7 +30,7 @@ it = find(ismember(F.label_test, show_test));
 missing = setdiff(show_test, F.label_test);
 if ~isempty(missing), warning('report_figures: test point(s) %s not in the FRF file', strjoin(missing, ', ')); end
 
-figure('position', [969, 593, W, 230]);
+figure('position', [969, 593, W, H1]);   % one column of the article (as frf_multimodel)
 ax = gca;   hold on;   grid on
 color = orderedcolors("gem");
 tsty  = ["--" ":" "-."];
@@ -55,12 +56,15 @@ for c = 1:numel(curves)
         'HandleVisibility', 'off');                                                % discarded part, faded
 end
 xline(ax, f_dist, '--', 'Color', [0.2 0.2 0.2], 'LineWidth', 1, 'HandleVisibility', 'off');
-text(ax, sqrt(f_lim(1)*f_min), y_lim(2) - 0.05*diff(y_lim), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
-    'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'FontSize', 10, 'Color', [0.15 0.15 0.15]);
+ht = text(ax, sqrt(f_lim(1)*f_min), y_lim(2) - 0.05*diff(y_lim), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
+    'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'FontSize', 13, 'Color', [0.15 0.15 0.15]);
 set(ax, 'XScale', 'log', 'Layer', 'top');   xlim(ax, f_lim);   ylim(ax, y_lim);
-xticks(ax, [10 18 25 40 75 100 200 500]);
+xticks(ax, [10 18 40 100 200 500]);
 ylabel(ax, 'Magnitude (dB)');   xlabel(ax, 'Frequency (Hz)')
-legend(ax, 'Interpreter', 'latex', 'NumColumns', 2, 'Location', 'south');
+fontsize(16, 'points')                   % font sizes of frf_multimodel (a_MultimodelFRFID)
+ax.FontSize = 13;                        % tick labels
+ax.LabelFontSizeMultiplier = 16/13;      % axis labels 16 pt
+legend(ax, 'Interpreter', 'latex', 'FontSize', 13, 'NumColumns', 2, 'Location', 'south');
+ht.FontSize = 13;                        % fontsize() above set it to 16
 fontname(gcf, 'CMU Serif')
-set(ax, 'FontSize', 11)
 exportgraphics(gcf, fullfile('plots', 'report_frf.pdf'), 'ContentType', 'vector')
