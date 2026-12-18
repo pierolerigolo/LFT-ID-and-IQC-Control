@@ -212,6 +212,7 @@ for t = 1:2
     ax(t) = nexttile; hold on
     utils.magplot(inv(W1p{t}), 'Color', color(nOP+1, :), 'LineStyle', ':', 'LineWidth', 1.75, ...
         'DisplayName', '$W_1^{-1}$');   % background (drawn first): performance bound, solid grey (nominal is dashed)
+    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', [0 0 0], 'LineStyle', '-.', 'LineWidth', 1, 'DisplayName', 'nominal');
     for c = 1:nOP
         i  = ops(c);
         Gi = interp(pan{t, 2}(i), wplot);
@@ -222,7 +223,6 @@ for t = 1:2
         utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
             'DisplayName', "test " + labTx(j));
     end
-    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', [0 0 0], 'LineStyle', '-.', 'LineWidth', 1.25, 'DisplayName', 'nominal');
     xlim([10 500]); ylabel('Magnitude (dB)'); grid on
     hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % f_min, as in sections 1-2
     uistack(hx, 'bottom');
