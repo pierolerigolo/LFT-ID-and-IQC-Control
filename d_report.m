@@ -210,7 +210,7 @@ lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a 
 ax = gobjects(2, 1);
 for t = 1:2
     ax(t) = nexttile; hold on
-    utils.magplot(inv(W1p{t}), 'Color', color(nOP+1, :), 'LineStyle', ':', 'LineWidth', 1.5, ...
+    utils.magplot(inv(W1p{t}), 'Color', color(nOP+1, :), 'LineStyle', ':', 'LineWidth', 1.75, ...
         'DisplayName', '$W_1^{-1}$');   % background (drawn first): performance bound, solid grey (nominal is dashed)
     for c = 1:nOP
         i  = ops(c);
