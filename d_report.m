@@ -352,3 +352,70 @@ for t = 1:2
 end
 lg.FontSize = 13;
 exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
+
+%% 5. Nyquist plots near -1: stability margin on every measured FRF (identified points + 5.9 kg)
+%   L_i = K C_i G_i on the measured FRFs, positive frequencies (10-500 Hz), zoomed on the critical
+%   point. Left: robust (C_i = 1, raw FRF). Right: parameter-dependent (C_i = 1 + dmhat_i Gnom: FRF
+%   compensated with its dmhat, b_lftEst GFRF; 5.9 kg with dmhat interpolated at its mass, as on the
+%   board). Grey dashed circle: |1 + L| = m_ref around -1 (modulus margin of the design choice).
+%   No high-pass (as the tables, d_summary). Output: plots/nyquist.pdf
+test5    = "5.9kg_left_test2";   % test point shown (a_frfID label): the 5.9 kg mounting of the experiments
+m_ref    = 0.4;                  % radius of the reference circle around -1
+zoom_re  = [-2.6 0.6];           % axes limits (real, imaginary)
+zoom_im  = [-1.6 1.6];
+
+omega_d = 2*pi*f_dist;
+E   = load(fullfile('Data', [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i');
+LR  = load(fullfile('Data', [lftname, '.mat']), 'Gdmnom');
+I   = load(fullfile('Data', ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+ROB = load(fullfile('Data', 'controller', [file_rob, '.mat']), 'K_final');
+PD  = load(fullfile('Data', 'controller', [file_pd,  '.mat']), 'K_final');
+jT  = find(I.label_test == test5, 1);
+if isempty(jT), error('d_report: test point %s not in the FRF file', test5); end
+GT_raw = I.GFRF_test(1, jT);   mT = I.realmass_test(jT);
+dmhatT = interp1(E.realmass, E.dm_i, mT, 'linear');
+GT = GT_raw;
+GT.ResponseData(1, 1, :) = squeeze(GT_raw.ResponseData).*(1 + dmhatT*squeeze(freqresp(LR.Gdmnom, GT_raw.Frequency)));
+fprintf('d_report: %s, dmhat interpolated at %g kg = %.4f\n', test5, mT, dmhatT);
+
+Gs  = {E.GFRF_raw, E.GFRF};   GTs = {GT_raw, GT};   Ks = {ROB.K_final, PD.K_final};
+ttl = ["Robust", "Param.-dependent"];
+[~, ops] = sort(E.realmass);
+color = orderedcolors("gem");
+figure('position', [969, 593, W, 290]);
+tl = tiledlayout(1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+ax = gobjects(1, 2);
+for t = 1:2
+    ax(t) = nexttile; hold on; grid on
+    ph = linspace(0, 2*pi, 200);
+    plot(-1 + m_ref*cos(ph), m_ref*sin(ph), '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 1, ...
+        'DisplayName', sprintf('$|1+L| = %g$', m_ref));
+    for c = 1:numel(ops)
+        i = ops(c);
+        Li = Ks{t}*Gs{t}(1, i);   Li = squeeze(Li.ResponseData);   fL = Gs{t}.Frequency/2/pi;
+        m = fL >= 10;
+        lab = "$" + compose("%g", E.realmass(i)) + "$ kg";
+        plot(real(Li(m)), imag(Li(m)), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
+        fprintf('d_report: %s, %g kg: min|1+L| = %.2f\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))));
+    end
+    LT = Ks{t}*GTs{t};   LT = squeeze(LT.ResponseData);   fT = GTs{t}.Frequency/2/pi;   m = fT >= 10;
+    plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
+    [mmin, kmin] = min(abs(1 + LT(m)));   fm = fT(m);
+    fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz\n', ttl(t), test5, mmin, fm(kmin));
+    plot(-1, 0, 'k+', 'MarkerSize', 8, 'LineWidth', 1.25, 'HandleVisibility', 'off');
+    axis equal;   xlim(zoom_re);   ylim(zoom_im);
+    title(ttl(t), 'FontWeight', 'normal');
+    xlabel('Re');
+    if t == 1, ylabel('Im'); else, yticklabels({}); end
+end
+lg = legend(ax(1), 'Interpreter', 'latex', 'NumColumns', 3);
+lg.Layout.Tile = 'north';
+lg.ItemTokenSize = [12 18];
+fontname(gcf, 'CMU Serif')
+for t = 1:2
+    ax(t).FontSize = 13;
+    ax(t).LabelFontSizeMultiplier = 16/13;
+    ax(t).TitleFontSizeMultiplier = 1;
+end
+lg.FontSize = 13;
+exportgraphics(gcf, fullfile('plots', 'nyquist.pdf'), 'ContentType', 'vector')
