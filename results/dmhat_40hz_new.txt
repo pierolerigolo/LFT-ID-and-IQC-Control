@@ -1,0 +1,12 @@
+dmhat check (pipeline.d_dmhat), EST controller certified eta = 0.406 (|dm - dmhat| <= 0.716)
+best dmhat: compensated FRF closest to the nominal plant on 25-75 Hz
+
+point                        kg     dm_i     best   interp      err  err/bnd   err kg |S| interp   |S| best  m interp    m best
+0 kg                        0.0   -1.762   -1.844   -1.762    0.083     0.05     0.15      -50.0      -50.4      0.40      0.40
+2.1 kg                      2.1   -0.618   -0.641   -0.618    0.023     0.01     0.04      -49.0      -49.3      0.53      0.53
+3.8 kg                      3.8    0.204    0.259    0.204   -0.055    -0.03    -0.13      -48.4      -49.1      0.45      0.45
+7.6 kg                      7.6    1.762    1.941    1.762   -0.180    -0.10    -0.44      -48.1      -48.8      0.53      0.52
+5.9kg_left_test2            5.9      NaN    1.441    1.065   -0.376    -0.21    -0.90      -46.4      -48.6      0.18      0.14
+
+(identified points: best vs dm_i checks the method; |S| in dB at 40 Hz, m = min |1+L|)
+5.9kg_left_test2: interpolated dmhat 1.065, best 1.441 -> error -0.21 of the bound (certified 0.41), -0.90 kg; |S(40 Hz)| -46.4 dB (best dmhat: -48.6 dB, loss 2.2 dB; nearest identified dm_i: -50.1 dB)
