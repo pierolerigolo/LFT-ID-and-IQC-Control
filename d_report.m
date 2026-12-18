@@ -397,8 +397,8 @@ ax = gobjects(1, 2);   hL = gobjects(2, numel(ops) + 1);   % line handles (legen
 for t = 1:2
     ax(t) = nexttile; hold on; grid on
     ph = linspace(0, 2*pi, 200);
-    plot(-1 + m_ref*cos(ph), m_ref*sin(ph), '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 1, ...
-        'HandleVisibility', 'off');   % reference circle: in the caption (too wide for the legends)
+    hC = plot(-1 + m_ref*cos(ph), m_ref*sin(ph), '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 1, ...
+        'DisplayName', sprintf('$|1+L| = %g$', m_ref));   % reference circle (in the right legend)
     % grid: n_interp linear points over the measured range + dense points around K's narrow poles
     K = Ks{t};   pK = pole(K);   sK = log(pK)/K.Ts;   wn = abs(sK);   zK = -real(sK)./max(wn, eps);
     w_K = [];
@@ -423,8 +423,8 @@ for t = 1:2
     LTm = LT(m);   Lk = LTm(kmin);
     plot([-1 real(Lk)], [0 imag(Lk)], 'k-', 'LineWidth', 0.75, 'HandleVisibility', 'off');
     plot(real(Lk), imag(Lk), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 3, 'HandleVisibility', 'off');
-    text((real(Lk) - 1)/2, imag(Lk)/2 + 0.2, sprintf('%.2f', mmin), 'Interpreter', 'latex', ...
-        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 11, 'Tag', 'mlabel');
+    text((real(Lk) - 1)/2, min(imag(Lk), 0) - 0.08, sprintf('%.2f', mmin), 'Interpreter', 'latex', ...
+        'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontSize', 11, 'Tag', 'mlabel');   % inside the circle, below the segment (empty there)
     plot(-1, 0, 'k+', 'MarkerSize', 8, 'LineWidth', 1.25, 'HandleVisibility', 'off');
     axis equal;   xlim(zoom_re);   ylim(zoom_im);
     title(ttl(t), 'FontWeight', 'normal');
@@ -432,10 +432,10 @@ for t = 1:2
     if t == 1, ylabel('Im'); else, yticklabels({}); end
 end
 % legend split over the two panels, in their empty lower-left corners (Re < -1.4): left the
-% three lightest masses, right the heaviest and the 5.9 kg test point
+% three lightest masses, right the heaviest, the 5.9 kg test point and the reference circle
 nl = numel(ops);
 lg = [legend(ax(1), hL(1, 1:nl-1), 'Interpreter', 'latex', 'Location', 'southwest'), ...
-      legend(ax(2), hL(2, nl:end), 'Interpreter', 'latex', 'Location', 'southwest')];
+      legend(ax(2), [hL(2, nl:end), hC], 'Interpreter', 'latex', 'Location', 'southwest')];
 set(lg, 'ItemTokenSize', [12 18])
 fontname(gcf, 'CMU Serif')
 for t = 1:2
