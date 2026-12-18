@@ -13,11 +13,14 @@ f_dist  = 40;                            % disturbance frequency (Hz)
 W       = 442;                           % figure width (px), as the earlier report figures
 
 %% 1. Measured FRF of each operating point (a_frfID output)
-%   Top: magnitude, bottom: phase (unwrapped from f_min up; below f_min the coherence is low and
-%   the band is not used in the identification: shaded, no phase). Identified operating points in
-%   colour, test points (kept out of the identification) in black, one line style each.
-show_test = strings(1, 0);          % test points shown (labels of a_frfID); strings(1, 0) = none
+%   Magnitude of the measured FRFs. Shaded: band of the grey-box fit of G_dm (fmin_dm..fmax_dm of
+%   b_lftID). Below f_min: discarded (low coherence, not used in the identification): darker
+%   patch, curves faded, label. Dashed: attenuation frequency f_dist. Identified operating points
+%   in colour, test points (kept out of the identification) in black, one line style each.
+show_test = strings(1, 0);               % test points shown (labels of a_frfID); strings(1, 0) = none
 f_lim     = [10 500];                    % x-limits (Hz)
+f_band    = [25 75];                     % G_dm fit band (Hz): fmin_dm, fmax_dm in +pipeline/b_lftID.m
+y_lim     = [-50 15];                    % y-limits (dB)
 
 F = load(fullfile('Data', ['GFRF_iddata_', expname, '.mat']), ...
     'GFRF_cell', 'realmass', 'label', 'GFRF_test_cell', 'label_test');
@@ -26,42 +29,38 @@ it = find(ismember(F.label_test, show_test));
 missing = setdiff(show_test, F.label_test);
 if ~isempty(missing), warning('report_figures: test point(s) %s not in the FRF file', strjoin(missing, ', ')); end
 
-figure('position', [969, 400, W, 390]);
+figure('position', [969, 593, W, 230]);
+ax = gca;   hold on;   grid on
 color = orderedcolors("gem");
 tsty  = ["--" ":" "-."];
-tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
-ax1 = nexttile;   hold on;   grid on
-ax2 = nexttile;   hold on;   grid on
+fill(ax, [f_band(1) f_band(2) f_band(2) f_band(1)], y_lim([1 1 2 2]), [0.5 0.5 0.5], ...
+    'FaceAlpha', 0.12, 'EdgeColor', 'none', 'HandleVisibility', 'off');            % identification band
+fill(ax, [f_lim(1) f_min f_min f_lim(1)], y_lim([1 1 2 2]), [0.35 0.35 0.35], ...
+    'FaceAlpha', 0.30, 'EdgeColor', 'none', 'HandleVisibility', 'off');            % discarded
+xline(ax, f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');
 curves = [num2cell(io(:)); num2cell(-it(:))];   % > 0: identified point, < 0: test point
 for c = 1:numel(curves)
     k = curves{c};
     if k > 0
-        G = F.GFRF_cell{k};   lo = {'Color', color(c, :), 'LineWidth', 1};
+        G = F.GFRF_cell{k};   lc = color(c, :);   ls = '-';
         name = sprintf('%g kg', F.realmass(k));
     else
-        G = F.GFRF_test_cell{-k};   lo = {'Color', 'k', 'LineWidth', 1, 'LineStyle', tsty(mod(c - numel(io) - 1, 3) + 1)};
+        G = F.GFRF_test_cell{-k};   lc = [0 0 0];   ls = tsty(mod(c - numel(io) - 1, 3) + 1);
         name = sprintf('%g kg (test)', str2double(regexp(F.label_test(-k), '^[\d.]+', 'match', 'once')));
     end
-    f = G.Frequency/2/pi;   H = squeeze(G.ResponseData);   H = H(:);
-    plot(ax1, f, mag2db(abs(H)), lo{:}, 'DisplayName', name);
-    m  = f >= f_min;                                   % phase from f_min up (coherent band)
-    ph = rad2deg(unwrap(angle(H(m))));
-    ph = ph - 360*round(ph(1)/360);                    % start within +-180 deg at f_min
-    plot(ax2, f(m), ph, lo{:}, 'HandleVisibility', 'off');
+    f = G.Frequency/2/pi;   Hdb = mag2db(abs(squeeze(G.ResponseData)));   Hdb = Hdb(:);
+    m = f >= f_min;
+    plot(ax, f(m), Hdb(m), 'Color', lc, 'LineStyle', ls, 'LineWidth', 1, 'DisplayName', name);
+    plot(ax, f(f <= f_min), Hdb(f <= f_min), 'Color', [lc 0.35], 'LineStyle', ls, 'LineWidth', 0.75, ...
+        'HandleVisibility', 'off');                                                % discarded part, faded
 end
-for ax = [ax1 ax2]
-    set(ax, 'XScale', 'log');   xlim(ax, f_lim);
-    yl = ylim(ax);
-    hb = fill(ax, [f_lim(1) f_min f_min f_lim(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
-        'FaceAlpha', 0.12, 'EdgeColor', 'none', 'HandleVisibility', 'off');
-    uistack(hb, 'bottom');
-    xline(ax, f_dist, ':', 'Color', [0.3 0.3 0.3], 'LineWidth', 1, 'HandleVisibility', 'off');
-    ylim(ax, yl);
-end
-xticks(ax1, [10 18 40 100 200 500]);   xticklabels(ax1, []);
-xticks(ax2, [10 18 40 100 200 500]);
-ylabel(ax1, 'Magnitude (dB)');   ylabel(ax2, 'Phase (deg)');   xlabel(ax2, 'Frequency (Hz)')
-lg = legend(ax1, 'Interpreter', 'latex', 'NumColumns', 3,'Location','south');
+xline(ax, f_dist, '--', 'Color', [0.2 0.2 0.2], 'LineWidth', 1, 'HandleVisibility', 'off');
+text(ax, sqrt(f_lim(1)*f_min), y_lim(2) - 0.05*diff(y_lim), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
+    'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'FontSize', 10, 'Color', [0.15 0.15 0.15]);
+set(ax, 'XScale', 'log', 'Layer', 'top');   xlim(ax, f_lim);   ylim(ax, y_lim);
+xticks(ax, [10 18 25 40 75 100 200 500]);
+ylabel(ax, 'Magnitude (dB)');   xlabel(ax, 'Frequency (Hz)')
+legend(ax, 'Interpreter', 'latex', 'NumColumns', 2, 'Location', 'south');
 fontname(gcf, 'CMU Serif')
-set([ax1 ax2], 'FontSize', 11)
+set(ax, 'FontSize', 11)
 exportgraphics(gcf, fullfile('plots', 'report_frf.pdf'), 'ContentType', 'vector')
