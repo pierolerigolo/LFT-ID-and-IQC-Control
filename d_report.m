@@ -2,7 +2,8 @@
 %
 %   Reads only saved results (Data/*.mat): nothing is identified or synthesised again.
 %   Style of the earlier report figures: 442 px wide, CMU Serif, LaTeX labels, "gem" colours.
-%   Output: plots/report_<name>.pdf
+%   Output: the file names of the earlier figures in plots/ (frf_multimodel.pdf, identification.pdf),
+%   so the report picks them up without change (previous versions in git)
 
 clear; close all; clc
 
@@ -76,7 +77,7 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 %   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
 %            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
 %            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
-%   All variables come from the b_lftID output (lftname). Output: plots/report_identification.pdf
+%   All variables come from the b_lftID output (lftname). Output: plots/identification.pdf
 f_top = [15 120];       % x-limits of the top tile (Hz)
 f_bot = [10 500];       % x-limits of the bottom tile (Hz)
 
@@ -149,4 +150,4 @@ for ax = [ax1, ax2]
 end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 ht2.FontSize = 13;
-exportgraphics(gcf, fullfile('plots', 'report_identification.pdf'), 'ContentType', 'vector')
+exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vector')
