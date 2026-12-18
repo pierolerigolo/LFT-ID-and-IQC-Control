@@ -74,7 +74,8 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 %   Top    : measured FRF of each operating point (dashed, faded) and the identified grey-box model
 %            at its identified mass theta_i (Gdm of b_lftID), solid, same colour; band Omega_b shaded.
 %   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
-%            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed).
+%            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
+%            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
 %   All variables come from the b_lftID output (lftname). Output: plots/report_identification.pdf
 f_top = [15 120];       % x-limits of the top tile (Hz)
 f_bot = [10 500];       % x-limits of the bottom tile (Hz)
@@ -113,10 +114,31 @@ for c = 1:numel(ops)
     utils.magplot((L.GLTI(1, i) - L.GLTImean)/L.GLTImean, 'Color', color(c, :), 'LineWidth', 0.75, ...
         'HandleVisibility', 'off');
 end
+% below f_min (discarded, as in section 1): GLTI, GLTImean and W2 exist only from f_min up (b_lftID
+% grid). The residuals there are recomputed from the measured FRFs and Gdm on the FRF grid
+% (f <= f_min), dotted and faded; W2 is not defined there
+fL = L.GFRF_cell{ops(1)}.Frequency;   mL = fL <= 2*pi*f_min;
+R  = zeros(nnz(mL), numel(ops));
+for c = 1:numel(ops)
+    i = ops(c);
+    Gi = squeeze(L.GFRF_cell{i}.ResponseData);   Gd = squeeze(freqresp(L.Gdm(i), fL(mL)));
+    R(:, c) = Gi(mL)./Gd(:);
+end
+Rbar = mean(R, 2);
+for c = 1:numel(ops)
+    plot(fL(mL)/2/pi, mag2db(abs((R(:, c) - Rbar)./Rbar)), 'Color', [color(c, :) 0.5], 'LineStyle', ':', ...
+        'LineWidth', 1, 'HandleVisibility', 'off');
+end
 utils.magplot(L.W2frd, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'HandleVisibility', 'off');
 plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 0.75, 'DisplayName', '$|(R_i-\bar{R})/\bar{R}|$');
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'DisplayName', '$|W_2|$');
 xlim(f_bot); xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)'); grid on
+yl = ylim;
+xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % discarded below
+ht2 = text(sqrt(f_bot(1)*f_min), yl(2) - 0.05*diff(yl), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
+    'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'Color', [0.15 0.15 0.15]);
+ylim(yl)
+xticks([10 18 40 100 200 500])
 lg2 = legend('Interpreter', 'latex', 'Position', [0.250763114998243, 0.377613633329218, 0.258643448083109, 0.108181817603834]);
 
 % ----- Style -----
@@ -126,4 +148,5 @@ for ax = [ax1, ax2]
     ax.LabelFontSizeMultiplier = 16/13;    % axis labels 16 pt (default is 1.1x)
 end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
+ht2.FontSize = 13;
 exportgraphics(gcf, fullfile('plots', 'report_identification.pdf'), 'ContentType', 'vector')
