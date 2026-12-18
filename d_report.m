@@ -224,6 +224,9 @@ for t = 1:2
     end
     utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', [0 0 0], 'LineStyle', '-.', 'LineWidth', 1.25, 'DisplayName', 'nominal');
     xlim([10 500]); ylabel('Magnitude (dB)'); grid on
+    hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % f_min, as in sections 1-2
+    uistack(hx, 'bottom');
+    xticks([10 f_min f_dist 100 200 500])
     legend off
 end
 xlabel(ax(1), ''); xticklabels(ax(1), {});
