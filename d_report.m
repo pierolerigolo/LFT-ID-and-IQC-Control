@@ -317,8 +317,8 @@ for c = 1:2
     for k = 1:nM
         col = color(cidx(k), :);
         lab = "$" + compose("%g", exp_mass(k)) + "$ kg";   if exp_mass(k) == 0, lab = "$m_a = 0$ kg"; end
-        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', [col 0.5], 'LineWidth', 1.5, ...
-            'HandleVisibility', 'off');                        % measured: solid, semi-transparent (behind)
+        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', col + 0.5*(1 - col), 'LineWidth', 1.5, ...
+            'HandleVisibility', 'off');                        % measured: solid, colour mixed 50 % with white (no alpha: overlaps do not darken), behind
         utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '-.', 'LineWidth', 1, ...
             'HandleVisibility', 'off');                        % prediction: dashed, opaque (on top)
         plot(nan, nan, '-', 'Color', col, 'LineWidth', 1.25, 'DisplayName', lab);   % legend: colour = mass
