@@ -16,6 +16,10 @@ H1      = 211;                           % height (px) of a one-panel figure (fr
 H2      = 330;                           % height (px) of a two-panel figure (identification)
 f_band  = [25 75];                       % identification band Omega_b (Hz): fmin_dm, fmax_dm in +pipeline/b_lftID.m
 lftname = ['LFT_GFRF_GdmGLTIW2opt_', expname, '_', num2str(f_dist), 'hz_fmin', num2str(f_min), '_hyb_d', num2str(f_dist)];   % b_lftID output
+estname = [lftname, '_estfix0'];                                    % b_lftEst output (EST LFT)
+% controllers of the experiments (test 2, Data/Experiments/16122026_test2_*; main.m pick.f40)
+file_rob = 'LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq';      % Krob
+file_pd  = 'EST_LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq';   % Kparvar
 
 %% 1. Measured FRF of each operating point (a_frfID output)
 %   Magnitude of the measured FRFs. Shaded: band of the grey-box fit of G_dm (fmin_dm..fmax_dm of
@@ -151,3 +155,88 @@ end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 ht2.FontSize = 13;
 exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vector')
+
+%% 3. Sensitivity |S| = |1/(1 + K G_i)| of both controllers on the measured FRFs (d_summary, Task 2)
+%   Top: robust controller on the raw FRFs (no compensation). Bottom: parameter-dependent (EST)
+%   controller on the FRFs compensated with each operating point's own dmhat (b_lftEst GFRF), as on
+%   the board. Background: 1/W1 (light grey dashed), nominal plant of each synthesis (black, thick).
+%   Test points (a_frfID, kept out of the identification): black, one line style each; EST
+%   compensated with dmhat interpolated at their mass. The 1 Hz high-pass of the board is not
+%   included (+1.4 deg at 40 Hz). Output: plots/sensitivity.pdf
+show_test3 = strings(1, 0);   % test points shown (labels of a_frfID); strings(1, 0) = none
+
+omega_d = 2*pi*f_dist;
+E = load(fullfile('Data', [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i', 'GLFT', 'Delta');
+GFRF = utils.addfreq(E.GFRF, omega_d);   GFRF_raw = utils.addfreq(E.GFRF_raw, omega_d);   realmass = E.realmass;
+nOP = size(GFRF, 2);
+ROB = load(fullfile('Data', 'controller', [file_rob, '.mat']), 'K_final', 'W1_frd');
+PD  = load(fullfile('Data', 'controller', [file_pd,  '.mat']), 'K_final', 'W1_frd');
+LR  = load(fullfile('Data', [lftname, '.mat']), 'GLFT', 'Delta', 'Gdmnom');
+% test points: raw FRF, and compensated with dmhat interpolated at their mass
+nT = 0;
+if ~isempty(show_test3)
+    I  = load(fullfile('Data', ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+    jT = find(ismember(I.label_test, show_test3));   nT = numel(jT);
+    GT_raw = utils.addfreq(I.GFRF_test(1, jT), omega_d);   GT = GT_raw;
+    mT = I.realmass_test(jT);   labT = strrep(string(I.label_test(jT)), "_", " ");
+    dmhatT = interp1(realmass, E.dm_i, mT, 'linear', 'extrap');
+    GnT = squeeze(freqresp(LR.Gdmnom, GT_raw.Frequency));
+    for j = 1:nT
+        GT.ResponseData(1, j, :) = squeeze(GT_raw.ResponseData(1, j, :)).*(1 + dmhatT(j)*GnT);
+    end
+    panT = {GT_raw; GT};
+end
+
+figure('position', [969, 593, W, H2]);
+color = orderedcolors("gem");
+tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
+wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
+pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
+% nominal plants of the syntheses (dm = 0, Delta = 0), on the synthesis grid (from f_min):
+% robust: LFT of b_lftID, EST: LFT of b_lftEst (compensated)
+Gnom = cell(2, 1);
+[nq, np] = size(LR.Delta);   Gnom{1} = LR.GLFT(np+1:end, nq+1:end);
+[nq, np] = size(E.Delta);    Gnom{2} = E.GLFT(np+1:end, nq+1:end);
+W1p  = {ROB.W1_frd, PD.W1_frd};   % performance weights: |S| <= 1/|W1| on the nominal plant
+tsty = repmat(["--" ":" "-."], 1, nT);   % line style per test point
+labTx = strings(1, nT);
+for j = 1:nT
+    labTx(j) = strtrim("$" + compose("%g", mT(j)) + "$ kg " + ...
+        strrep(regexprep(labT(j), "^[\d.]+kg\s*", ""), "screwlesstight", "less tight"));
+end
+lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a = 0$ kg";   % masses of the id
+[~, ops] = sort(realmass);    % by increasing mass (colours as in sections 1 and 2)
+ax = gobjects(2, 1);
+for t = 1:2
+    ax(t) = nexttile; hold on
+    utils.magplot(inv(W1p{t}), 'Color', [0.75 0.75 0.75], 'LineStyle', '--', 'LineWidth', 0.75, ...
+        'DisplayName', '$1/W_1$');   % background: performance bound
+    for c = 1:nOP
+        i  = ops(c);
+        Gi = interp(pan{t, 2}(i), wplot);
+        utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab(i));
+    end
+    for j = 1:nT   % test points: black, one line style each
+        Gj = interp(panT{t}(j), wplot(wplot >= min(panT{t}.Frequency) & wplot <= max(panT{t}.Frequency)));
+        utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
+            'DisplayName', "test " + labTx(j));
+    end
+    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', 'k', 'LineWidth', 1.5, 'DisplayName', 'nominal');
+    xlim([10 500]); ylabel('Magnitude (dB)'); grid on
+    legend off
+end
+xlabel(ax(1), ''); xticklabels(ax(1), {});
+xlabel(ax(2), 'Frequency (Hz)');
+linkaxes(ax, 'y');
+ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   yticks(ax(2), -60:20:0);   % limits linked, ticks per axes
+% legend in the empty lower-left part of the bottom tile (below the curves, left of the notch)
+lg = legend(ax(2), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
+lg.ItemTokenSize = [12 18];   % shorter line samples
+fontname(gcf, 'CMU Serif')
+for t = 1:2
+    ax(t).FontSize = 16;
+    ax(t).LabelFontSizeMultiplier = 1;
+end
+lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
+exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector')
