@@ -358,6 +358,7 @@ exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
 %   point. Left: robust (C_i = 1, raw FRF). Right: parameter-dependent (C_i = 1 + dmhat_i Gnom: FRF
 %   compensated with its dmhat, b_lftEst GFRF; 5.9 kg with dmhat interpolated at its mass, as on the
 %   board). Grey dashed circle: |1 + L| = m_ref around -1 (modulus margin of the design choice).
+%   5.9 kg: closest point to -1 marked, with its distance min|1+L| written above the segment.
 %   No high-pass (as the tables, d_summary). Grid of utils.nyquistcheck: the FRFs interpolated on
 %   n_interp linear points (no extrapolation), refined around the narrow poles of K (zeta < 0.05);
 %   K evaluated exactly on it. N = encirclements of -1 (winding of 1 + L over -w..w), printed.
@@ -418,6 +419,12 @@ for t = 1:2
     hL(t, end) = plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
     [mmin, kmin] = min(abs(1 + LT(m)));   fm = fT(m);
     fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz, N = %d\n', ttl(t), test5, mmin, fm(kmin), nenc(LT(m)));
+    % 5.9 kg only: closest point to -1 and its distance (the identified points are covered by the circle)
+    LTm = LT(m);   Lk = LTm(kmin);
+    plot([-1 real(Lk)], [0 imag(Lk)], 'k-', 'LineWidth', 0.75, 'HandleVisibility', 'off');
+    plot(real(Lk), imag(Lk), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 3, 'HandleVisibility', 'off');
+    text((real(Lk) - 1)/2, imag(Lk)/2 + 0.2, sprintf('%.2f', mmin), 'Interpreter', 'latex', ...
+        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 11, 'Tag', 'mlabel');
     plot(-1, 0, 'k+', 'MarkerSize', 8, 'LineWidth', 1.25, 'HandleVisibility', 'off');
     axis equal;   xlim(zoom_re);   ylim(zoom_im);
     title(ttl(t), 'FontWeight', 'normal');
@@ -437,4 +444,5 @@ for t = 1:2
     ax(t).TitleFontSizeMultiplier = 1;
 end
 set(lg, 'FontSize', 13)
+set(findobj(gcf, 'Tag', 'mlabel'), 'FontSize', 11)   % fontname/FontSize above leave it, kept explicit
 exportgraphics(gcf, fullfile('plots', 'nyquist.pdf'), 'ContentType', 'vector')
