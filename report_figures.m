@@ -67,4 +67,4 @@ ax.LabelFontSizeMultiplier = 16/13;      % axis labels 16 pt
 legend(ax, 'Interpreter', 'latex', 'FontSize', 13, 'NumColumns', 2, 'Location', 'south');
 ht.FontSize = 13;                        % fontsize() above set it to 16
 fontname(gcf, 'CMU Serif')
-exportgraphics(gcf, fullfile('plots', 'report_frf.pdf'), 'ContentType', 'vector')
+exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vector')
