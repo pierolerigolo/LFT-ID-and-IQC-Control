@@ -16,7 +16,7 @@ W       = 442;                           % figure width (px), as the earlier rep
 %   Top: magnitude, bottom: phase (unwrapped from f_min up; below f_min the coherence is low and
 %   the band is not used in the identification: shaded, no phase). Identified operating points in
 %   colour, test points (kept out of the identification) in black, one line style each.
-show_test = "5.9kg_left_test2";          % test points shown (labels of a_frfID); strings(1, 0) = none
+show_test = strings(1, 0);          % test points shown (labels of a_frfID); strings(1, 0) = none
 f_lim     = [10 500];                    % x-limits (Hz)
 
 F = load(fullfile('Data', ['GFRF_iddata_', expname, '.mat']), ...
@@ -61,8 +61,7 @@ end
 xticks(ax1, [10 18 40 100 200 500]);   xticklabels(ax1, []);
 xticks(ax2, [10 18 40 100 200 500]);
 ylabel(ax1, 'Magnitude (dB)');   ylabel(ax2, 'Phase (deg)');   xlabel(ax2, 'Frequency (Hz)')
-lg = legend(ax1, 'Interpreter', 'latex', 'NumColumns', 3);
-lg.Layout.Tile = 'north';                % above both panels: they keep the same height
+lg = legend(ax1, 'Interpreter', 'latex', 'NumColumns', 3,'Location','south');
 fontname(gcf, 'CMU Serif')
 set([ax1 ax2], 'FontSize', 11)
 exportgraphics(gcf, fullfile('plots', 'report_frf.pdf'), 'ContentType', 'vector')
