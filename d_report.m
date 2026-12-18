@@ -317,9 +317,9 @@ for c = 1:2
     for k = 1:nM
         col = color(cidx(k), :);
         lab = "$" + compose("%g", exp_mass(k)) + "$ kg";   if exp_mass(k) == 0, lab = "$m_a = 0$ kg"; end
-        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', [col 0.5], 'LineWidth', 1.25, ...
+        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', [col 0.5], 'LineWidth', 1.5, ...
             'HandleVisibility', 'off');                        % measured: solid, semi-transparent (behind)
-        utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '--', 'LineWidth', 1.25, ...
+        utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '-.', 'LineWidth', 1, ...
             'HandleVisibility', 'off');                        % prediction: dashed, opaque (on top)
         plot(nan, nan, '-', 'Color', col, 'LineWidth', 1.25, 'DisplayName', lab);   % legend: colour = mass
         plot(f_dist, mag2db(Ssine(k, c)), 'v', 'Color', 'k', 'MarkerFaceColor', col, 'MarkerSize', 7, ...
@@ -329,8 +329,8 @@ for c = 1:2
             mag2db(abs(squeeze(interp(inv(1 + Kb{c}*Gc{k, c}), omega_d).ResponseData))));
     end
     % legend: line style = source
-    plot(nan, nan, '-', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.25, 'DisplayName', 'measured');   % grey: legends do not always render alpha
-    plot(nan, nan, '--', 'Color', [0 0 0], 'LineWidth', 1.25, 'DisplayName', 'predicted');
+    plot(nan, nan, '-', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.5, 'DisplayName', 'measured');   % grey: legends do not always render alpha
+    plot(nan, nan, '-.', 'Color', [0 0 0], 'LineWidth', 1, 'DisplayName', 'predicted');
     plot(nan, nan, 'v', 'Color', 'k', 'MarkerFaceColor', [0.5 0.5 0.5], 'MarkerSize', 7, 'DisplayName', 'sine');
     hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % as in sections 1-3
     uistack(hx, 'bottom');
