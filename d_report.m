@@ -343,7 +343,7 @@ xlabel(ax(2), 'Frequency (Hz)');
 linkaxes(ax, 'y');
 ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   yticks(ax(2), -60:20:0);
 % legend in the lower-left part of the top tile (robust: no deep notch there)
-lg = legend(ax(1), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
+lg = legend(ax(2), 'Interpreter', 'latex', 'Location', 'southeast', 'NumColumns', 2);
 lg.ItemTokenSize = [12 18];
 fontname(gcf, 'CMU Serif')
 for t = 1:2
