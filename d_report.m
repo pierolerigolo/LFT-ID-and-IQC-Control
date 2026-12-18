@@ -159,7 +159,7 @@ exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vec
 %% 3. Sensitivity |S| = |1/(1 + K G_i)| of both controllers on the measured FRFs (d_summary, Task 2)
 %   Top: robust controller on the raw FRFs (no compensation). Bottom: parameter-dependent (EST)
 %   controller on the FRFs compensated with each operating point's own dmhat (b_lftEst GFRF), as on
-%   the board. Background: 1/W1 (light grey dashed), nominal plant of each synthesis (black, thick).
+%   the board. Background: W1^-1 (grey, thick solid); nominal plant of each synthesis (black dashed).
 %   Test points (a_frfID, kept out of the identification): black, one line style each; EST
 %   compensated with dmhat interpolated at their mass. The 1 Hz high-pass of the board is not
 %   included (+1.4 deg at 40 Hz). Output: plots/sensitivity.pdf
@@ -210,8 +210,8 @@ lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a 
 ax = gobjects(2, 1);
 for t = 1:2
     ax(t) = nexttile; hold on
-    utils.magplot(inv(W1p{t}), 'Color', [0.75 0.75 0.75], 'LineStyle', '--', 'LineWidth', 0.75, ...
-        'DisplayName', '$1/W_1$');   % background: performance bound
+    utils.magplot(inv(W1p{t}), 'Color', [0.6 0.6 0.6], 'LineStyle', '-', 'LineWidth', 2, ...
+        'DisplayName', '$W_1^{-1}$');   % background (drawn first): performance bound, solid grey (nominal is dashed)
     for c = 1:nOP
         i  = ops(c);
         Gi = interp(pan{t, 2}(i), wplot);
@@ -222,7 +222,7 @@ for t = 1:2
         utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
             'DisplayName', "test " + labTx(j));
     end
-    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', 'k', 'LineWidth', 1.5, 'DisplayName', 'nominal');
+    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', 'k', 'LineStyle', '--', 'LineWidth', 1.25, 'DisplayName', 'nominal');
     xlim([10 500]); ylabel('Magnitude (dB)'); grid on
     legend off
 end
