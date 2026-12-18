@@ -243,3 +243,112 @@ for t = 1:2
 end
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
 exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector')
+
+%% 4. Measured vs predicted sensitivity at the mass extremes (d_expcompare)
+%   One panel per controller (top robust, bottom parameter-dependent), the two extreme masses of the
+%   identification (0 and 7.6 kg: largest spread of the robust controller). Measured: |S| = H_cl/H_ol
+%   from the closed-loop sweeps (same sweep as the disturbance, open loop then the two controllers;
+%   tfestimate, 2 s Hann windows), thin; 40 Hz sine tests (closed/open amplitude, 1 s windows,
+%   median over the settled part), markers: the sweep under-resolves the 40 Hz notch (0.5 Hz bins).
+%   Predicted: 1/(1 + K*HP*G_i) on the measured FRF of that mass (robust: raw FRF; EST: compensated
+%   with its dmhat, as on the board), HP = 1 Hz high-pass of the board, dashed.
+%   Recordings: Data/Experiments/16122026_test2_* (README). Output: plots/exp_vs_th.pdf
+exp_dir    = fullfile('Data', 'Experiments', '16122026_test2_newsim38l_Krob-o16-44dB_Kparvar-o16-50dB-eta0.05_hp1Hz');
+exp_mass   = [0 7.6];                                                        % kg, identified points
+exp_sweep  = ["0kg_sswp_paramvar_rob.mat", "7.6kg_sswp_paramvar_rob.mat"];   % one per mass
+exp_order  = {["open" "est" "robust"], ["open" "est" "robust"]};             % sweeps in each recording
+exp_sine   = {["0kg_sine_rob.mat" "0kg_sine_paramvar.mat"], ["7.6kg_sine_rob.mat" "7.6kg_sine_paramvar.mat"]};   % robust, EST
+hp_fc      = 1;                                                              % high-pass of the board (Hz)
+% (3.8 kg: "3.8kg_sswep_rob_paramvar.mat", order ["open" "robust" "est"], sines 3.8kg_sine_rob / _paramvar)
+
+omega_d = 2*pi*f_dist;
+E   = load(fullfile('Data', [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass');
+ROB = load(fullfile('Data', 'controller', [file_rob, '.mat']), 'K_final');
+PD  = load(fullfile('Data', 'controller', [file_pd,  '.mat']), 'K_final');
+Ts  = ROB.K_final.Ts;
+HP  = 1;   if hp_fc > 0, HP = c2d(tf([1 0], [1 2*pi*hp_fc]), Ts, 'tustin'); end
+Kb  = {ROB.K_final*HP, PD.K_final*HP};                % robust, EST, as on the board
+[~, ops] = sort(E.realmass);                          % colours as in sections 1-3 (by increasing mass)
+color = orderedcolors("gem");
+
+nM = numel(exp_mass);
+Smeas = cell(nM, 2);   Ssine = nan(nM, 2);   Gc = cell(nM, 2);   cidx = zeros(1, nM);
+for k = 1:nM
+    i = find(abs(E.realmass - exp_mass(k)) < 1e-6, 1);
+    if isempty(i), error('d_report: %g kg is not an identified operating point', exp_mass(k)); end
+    cidx(k) = find(ops == i);
+    Gc{k, 1} = utils.addfreq(E.GFRF_raw(i), omega_d);   Gc{k, 2} = utils.addfreq(E.GFRF(i), omega_d);
+    % sweeps: segments of nonzero command separated by > 1 s
+    fsw = fullfile(exp_dir, exp_sweep(k));
+    R = load(fsw);   vn = fieldnames(R);   t = R.(vn{1}).X.Data(:);   fs = 1/median(diff(t));
+    [y, d] = utils.loadexp(fsw);
+    idx = find(abs(d) > 1e-4);   br = [0; find(diff(idx) > fs); numel(idx)];
+    if numel(br) - 1 < numel(exp_order{k}), error('d_report: %d sweeps in %s', numel(br) - 1, fsw); end
+    nfft = round(2*fs);   H = cell(1, numel(exp_order{k}));
+    for sg = 1:numel(exp_order{k})
+        kk = idx(br(sg) + 1):idx(br(sg + 1));
+        [H{sg}, fS] = tfestimate(d(kk), y(kk), hann(nfft), nfft/2, nfft, fs);
+    end
+    Hol = H{exp_order{k} == "open"};
+    Smeas{k, 1} = H{exp_order{k} == "robust"}./Hol;   Smeas{k, 2} = H{exp_order{k} == "est"}./Hol;
+    % 40 Hz sines: amplitude at f_dist in 1 s windows, closed / open loop
+    for c = 1:2
+        [ys, ds, us] = utils.loadexp(fullfile(exp_dir, exp_sine{k}(c)));
+        nw = floor(numel(ys)/fs);   A = nan(nw, 1);   Ud = A;   Dd = A;
+        for w = 1:nw
+            kw = (w - 1)*round(fs) + (1:round(fs));
+            ph = exp(-1j*omega_d*(kw(:) - 1)/fs);
+            A(w) = 2*abs(mean(ys(kw).*ph));   Ud(w) = std(us(kw));   Dd(w) = std(ds(kw));
+        end
+        dist = Dd > 0.5*max(Dd);
+        OL = dist & Ud < 1e-4;   CL = find(dist & Ud > 1e-2);
+        CL = CL(3:end-1);        % settled closed-loop windows (switching transients out)
+        if any(OL) && numel(CL) > 0, Ssine(k, c) = median(A(CL))/median(A(OL)); end
+    end
+end
+
+figure('position', [969, 593, W, H2]);
+tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+ax = gobjects(2, 1);
+mS = fS >= 10 & fS <= 500;
+ctrlname = ["robust" "EST"];
+for c = 1:2
+    ax(c) = nexttile; hold on
+    for k = 1:nM
+        col = color(cidx(k), :);
+        lab = "$" + compose("%g", exp_mass(k)) + "$ kg";   if exp_mass(k) == 0, lab = "$m_a = 0$ kg"; end
+        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', [col 0.55], 'LineWidth', 0.75, ...
+            'HandleVisibility', 'off');
+        utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '--', 'LineWidth', 1.25, ...
+            'HandleVisibility', 'off');
+        plot(nan, nan, '-', 'Color', col, 'LineWidth', 1.25, 'DisplayName', lab);   % legend: colour = mass
+        plot(f_dist, mag2db(Ssine(k, c)), 'v', 'Color', col, 'MarkerFaceColor', col, 'MarkerSize', 5, ...
+            'HandleVisibility', 'off');
+        fprintf('d_report: %g kg, %s: |S(%g Hz)| sine %.1f dB, predicted %.1f dB\n', exp_mass(k), ...
+            ctrlname(c), f_dist, mag2db(Ssine(k, c)), ...
+            mag2db(abs(squeeze(interp(inv(1 + Kb{c}*Gc{k, c}), omega_d).ResponseData))));
+    end
+    % legend: line style = source
+    plot(nan, nan, '-', 'Color', [0.5 0.5 0.5], 'LineWidth', 0.75, 'DisplayName', 'measured');
+    plot(nan, nan, '--', 'Color', [0 0 0], 'LineWidth', 1.25, 'DisplayName', 'predicted');
+    plot(nan, nan, 'kv', 'MarkerFaceColor', 'k', 'MarkerSize', 5, 'DisplayName', 'sine');
+    hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % as in sections 1-3
+    uistack(hx, 'bottom');
+    set(gca, 'XScale', 'log');   xlim([10 500]);   ylabel('Magnitude (dB)');   grid on
+    xticks([10 f_min f_dist 100 200 500])
+    legend off
+end
+xlabel(ax(1), ''); xticklabels(ax(1), {});
+xlabel(ax(2), 'Frequency (Hz)');
+linkaxes(ax, 'y');
+ylim(ax(1), [-60 15]);   yticks(ax(1), -60:20:0);   yticks(ax(2), -60:20:0);
+% legend in the lower-left part of the top tile (robust: no deep notch there)
+lg = legend(ax(1), 'Interpreter', 'latex', 'Location', 'southwest', 'NumColumns', 2);
+lg.ItemTokenSize = [12 18];
+fontname(gcf, 'CMU Serif')
+for t = 1:2
+    ax(t).FontSize = 16;
+    ax(t).LabelFontSizeMultiplier = 1;
+end
+lg.FontSize = 13;
+exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
