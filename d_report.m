@@ -322,7 +322,7 @@ for c = 1:2
         utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '-.', 'LineWidth', 1, ...
             'HandleVisibility', 'off');                        % prediction: dashed, opaque (on top)
         plot(nan, nan, '-', 'Color', col, 'LineWidth', 1.25, 'DisplayName', lab);   % legend: colour = mass
-        plot(f_dist, mag2db(Ssine(k, c)), 'v', 'Color', 'k', 'MarkerFaceColor', col, 'MarkerSize', 7, ...
+        plot(f_dist, mag2db(Ssine(k, c)), 'x', 'Color', col, 'MarkerSize', 8, 'LineWidth', 1.5, ...   % thin cross: curves stay visible
             'HandleVisibility', 'off');
         fprintf('d_report: %g kg, %s: |S(%g Hz)| sine %.1f dB, predicted %.1f dB\n', exp_mass(k), ...
             ctrlname(c), f_dist, mag2db(Ssine(k, c)), ...
@@ -331,7 +331,7 @@ for c = 1:2
     % legend: line style = source
     plot(nan, nan, '-', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.5, 'DisplayName', 'measured');   % grey: legends do not always render alpha
     plot(nan, nan, '-.', 'Color', [0 0 0], 'LineWidth', 1, 'DisplayName', 'predicted');
-    plot(nan, nan, 'v', 'Color', 'k', 'MarkerFaceColor', [0.5 0.5 0.5], 'MarkerSize', 7, 'DisplayName', 'sine');
+    plot(nan, nan, 'x', 'Color', 'k', 'MarkerSize', 8, 'LineWidth', 1.5, 'DisplayName', 'sine');
     % hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % as in sections 1-3
     % uistack(hx, 'bottom');
     set(gca, 'XScale', 'log');   xlim([10 500]);   ylabel('Magnitude (dB)');   grid on
