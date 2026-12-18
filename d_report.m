@@ -358,11 +358,15 @@ exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
 %   point. Left: robust (C_i = 1, raw FRF). Right: parameter-dependent (C_i = 1 + dmhat_i Gnom: FRF
 %   compensated with its dmhat, b_lftEst GFRF; 5.9 kg with dmhat interpolated at its mass, as on the
 %   board). Grey dashed circle: |1 + L| = m_ref around -1 (modulus margin of the design choice).
-%   No high-pass (as the tables, d_summary). Output: plots/nyquist.pdf
+%   No high-pass (as the tables, d_summary). Grid of utils.nyquistcheck: the FRFs interpolated on
+%   n_interp linear points (no extrapolation), refined around the narrow poles of K (zeta < 0.05);
+%   K evaluated exactly on it. N = encirclements of -1 (winding of 1 + L over -w..w), printed.
+%   Output: plots/nyquist.pdf
 test5    = "5.9kg_left_test2";   % test point shown (a_frfID label): the 5.9 kg mounting of the experiments
 m_ref    = 0.4;                  % radius of the reference circle around -1
 zoom_re  = [-2.6 0.6];           % axes limits (real, imaginary)
 zoom_im  = [-1.6 1.6];
+n_interp = 5000;                 % linear points of the interpolated grid (utils.nyquistcheck default)
 
 omega_d = 2*pi*f_dist;
 E   = load(fullfile('Data', [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i');
@@ -378,6 +382,10 @@ GT = GT_raw;
 GT.ResponseData(1, 1, :) = squeeze(GT_raw.ResponseData).*(1 + dmhatT*squeeze(freqresp(LR.Gdmnom, GT_raw.Frequency)));
 fprintf('d_report: %s, dmhat interpolated at %g kg = %.4f\n', test5, mT, dmhatT);
 
+% grid of utils.nyquistcheck: linear over the measured range of G, plus the points around K's poles
+wgrid = @(G, n, wK) unique([linspace(min(G.Frequency), max(G.Frequency), n).'; ...
+                            wK(wK >= min(G.Frequency) & wK <= max(G.Frequency))]);
+nenc  = @(L) round(sum(diff(unwrap(angle(1 + [conj(flipud(L(:))); L(:)]))))/(2*pi));   % encirclements of -1 (winding of 1 + L)
 Gs  = {E.GFRF_raw, E.GFRF};   GTs = {GT_raw, GT};   Ks = {ROB.K_final, PD.K_final};
 ttl = ["Robust", "Param.-dependent"];
 [~, ops] = sort(E.realmass);
@@ -390,18 +398,26 @@ for t = 1:2
     ph = linspace(0, 2*pi, 200);
     plot(-1 + m_ref*cos(ph), m_ref*sin(ph), '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 1, ...
         'HandleVisibility', 'off');   % reference circle: in the caption (too wide for the legends)
+    % grid: n_interp linear points over the measured range + dense points around K's narrow poles
+    K = Ks{t};   pK = pole(K);   sK = log(pK)/K.Ts;   wn = abs(sK);   zK = -real(sK)./max(wn, eps);
+    w_K = [];
+    for q = find(imag(sK) > 0 & zK < 0.05).'
+        w_K = [w_K; wn(q) + max(30*max(zK(q), 1e-4)*wn(q), 2*pi*2)*linspace(-1, 1, 4001).']; %#ok<AGROW>
+    end
+    Lgrid = @(G) deal(squeeze(freqresp(K, wgrid(G, n_interp, w_K))).*squeeze(interp(G, wgrid(G, n_interp, w_K)).ResponseData), ...
+                      wgrid(G, n_interp, w_K)/2/pi);
     for c = 1:numel(ops)
         i = ops(c);
-        Li = Ks{t}*Gs{t}(1, i);   Li = squeeze(Li.ResponseData);   fL = Gs{t}.Frequency/2/pi;
+        [Li, fL] = Lgrid(Gs{t}(1, i));
         m = fL >= 10;
         lab = "$" + compose("%g", E.realmass(i)) + "$ kg";
         hL(t, c) = plot(real(Li(m)), imag(Li(m)), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
-        fprintf('d_report: %s, %g kg: min|1+L| = %.2f\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))));
+        fprintf('d_report: %s, %g kg: min|1+L| = %.2f, N = %d\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))), nenc(Li(m)));
     end
-    LT = Ks{t}*GTs{t};   LT = squeeze(LT.ResponseData);   fT = GTs{t}.Frequency/2/pi;   m = fT >= 10;
+    [LT, fT] = Lgrid(GTs{t});   m = fT >= 10;
     hL(t, end) = plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
     [mmin, kmin] = min(abs(1 + LT(m)));   fm = fT(m);
-    fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz\n', ttl(t), test5, mmin, fm(kmin));
+    fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz, N = %d\n', ttl(t), test5, mmin, fm(kmin), nenc(LT(m)));
     plot(-1, 0, 'k+', 'MarkerSize', 8, 'LineWidth', 1.25, 'HandleVisibility', 'off');
     axis equal;   xlim(zoom_re);   ylim(zoom_im);
     title(ttl(t), 'FontWeight', 'normal');
