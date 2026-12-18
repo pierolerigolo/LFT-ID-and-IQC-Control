@@ -382,24 +382,24 @@ Gs  = {E.GFRF_raw, E.GFRF};   GTs = {GT_raw, GT};   Ks = {ROB.K_final, PD.K_fina
 ttl = ["Robust", "Param.-dependent"];
 [~, ops] = sort(E.realmass);
 color = orderedcolors("gem");
-figure('position', [969, 593, W, 290]);
+figure('position', [969, 593, W, 240]);
 tl = tiledlayout(1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
-ax = gobjects(1, 2);
+ax = gobjects(1, 2);   hL = gobjects(2, numel(ops) + 1);   % line handles (legends split over the panels)
 for t = 1:2
     ax(t) = nexttile; hold on; grid on
     ph = linspace(0, 2*pi, 200);
     plot(-1 + m_ref*cos(ph), m_ref*sin(ph), '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 1, ...
-        'DisplayName', sprintf('$|1+L| = %g$', m_ref));
+        'HandleVisibility', 'off');   % reference circle: in the caption (too wide for the legends)
     for c = 1:numel(ops)
         i = ops(c);
         Li = Ks{t}*Gs{t}(1, i);   Li = squeeze(Li.ResponseData);   fL = Gs{t}.Frequency/2/pi;
         m = fL >= 10;
         lab = "$" + compose("%g", E.realmass(i)) + "$ kg";
-        plot(real(Li(m)), imag(Li(m)), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
+        hL(t, c) = plot(real(Li(m)), imag(Li(m)), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
         fprintf('d_report: %s, %g kg: min|1+L| = %.2f\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))));
     end
     LT = Ks{t}*GTs{t};   LT = squeeze(LT.ResponseData);   fT = GTs{t}.Frequency/2/pi;   m = fT >= 10;
-    plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
+    hL(t, end) = plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
     [mmin, kmin] = min(abs(1 + LT(m)));   fm = fT(m);
     fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz\n', ttl(t), test5, mmin, fm(kmin));
     plot(-1, 0, 'k+', 'MarkerSize', 8, 'LineWidth', 1.25, 'HandleVisibility', 'off');
@@ -408,14 +408,17 @@ for t = 1:2
     xlabel('Re');
     if t == 1, ylabel('Im'); else, yticklabels({}); end
 end
-lg = legend(ax(1), 'Interpreter', 'latex', 'NumColumns', 3);
-lg.Layout.Tile = 'north';
-lg.ItemTokenSize = [12 18];
+% legend split over the two panels, in their empty lower-left corners (Re < -1.4): left the
+% three lightest masses, right the heaviest and the 5.9 kg test point
+nl = numel(ops);
+lg = [legend(ax(1), hL(1, 1:nl-1), 'Interpreter', 'latex', 'Location', 'southwest'), ...
+      legend(ax(2), hL(2, nl:end), 'Interpreter', 'latex', 'Location', 'southwest')];
+set(lg, 'ItemTokenSize', [12 18])
 fontname(gcf, 'CMU Serif')
 for t = 1:2
     ax(t).FontSize = 13;
     ax(t).LabelFontSizeMultiplier = 16/13;
     ax(t).TitleFontSizeMultiplier = 1;
 end
-lg.FontSize = 13;
+set(lg, 'FontSize', 13)
 exportgraphics(gcf, fullfile('plots', 'nyquist.pdf'), 'ContentType', 'vector')
