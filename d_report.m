@@ -248,10 +248,10 @@ exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector
 %   One panel per controller (top robust, bottom parameter-dependent), the two extreme masses of the
 %   identification (0 and 7.6 kg: largest spread of the robust controller). Measured: |S| = H_cl/H_ol
 %   from the closed-loop sweeps (same sweep as the disturbance, open loop then the two controllers;
-%   tfestimate, 2 s Hann windows), thin; 40 Hz sine tests (closed/open amplitude, 1 s windows,
+%   tfestimate, 2 s Hann windows), thick solid (emphasised); 40 Hz sine tests (closed/open amplitude, 1 s windows,
 %   median over the settled part), markers: the sweep under-resolves the 40 Hz notch (0.5 Hz bins).
 %   Predicted: 1/(1 + K*HP*G_i) on the measured FRF of that mass (robust: raw FRF; EST: compensated
-%   with its dmhat, as on the board), HP = 1 Hz high-pass of the board, dashed.
+%   with its dmhat, as on the board), HP = 1 Hz high-pass of the board, thin dashed, faded.
 %   Recordings: Data/Experiments/16122026_test2_* (README). Output: plots/exp_vs_th.pdf
 exp_dir    = fullfile('Data', 'Experiments', '16122026_test2_newsim38l_Krob-o16-44dB_Kparvar-o16-50dB-eta0.05_hp1Hz');
 exp_mass   = [0 7.6];                                                        % kg, identified points
@@ -317,21 +317,21 @@ for c = 1:2
     for k = 1:nM
         col = color(cidx(k), :);
         lab = "$" + compose("%g", exp_mass(k)) + "$ kg";   if exp_mass(k) == 0, lab = "$m_a = 0$ kg"; end
-        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', [col 0.55], 'LineWidth', 0.75, ...
-            'HandleVisibility', 'off');
-        utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', col, 'LineStyle', '--', 'LineWidth', 1.25, ...
-            'HandleVisibility', 'off');
+        utils.magplot(inv(1 + Kb{c}*Gc{k, c}), 'Color', [col 0.6], 'LineStyle', '--', 'LineWidth', 0.75, ...
+            'HandleVisibility', 'off');                        % prediction: thin, dashed, faded (behind)
+        plot(fS(mS), mag2db(abs(Smeas{k, c}(mS))), 'Color', col, 'LineWidth', 1.25, ...
+            'HandleVisibility', 'off');                        % measured: emphasised
         plot(nan, nan, '-', 'Color', col, 'LineWidth', 1.25, 'DisplayName', lab);   % legend: colour = mass
-        plot(f_dist, mag2db(Ssine(k, c)), 'v', 'Color', col, 'MarkerFaceColor', col, 'MarkerSize', 5, ...
+        plot(f_dist, mag2db(Ssine(k, c)), 'v', 'Color', 'k', 'MarkerFaceColor', col, 'MarkerSize', 7, ...
             'HandleVisibility', 'off');
         fprintf('d_report: %g kg, %s: |S(%g Hz)| sine %.1f dB, predicted %.1f dB\n', exp_mass(k), ...
             ctrlname(c), f_dist, mag2db(Ssine(k, c)), ...
             mag2db(abs(squeeze(interp(inv(1 + Kb{c}*Gc{k, c}), omega_d).ResponseData))));
     end
     % legend: line style = source
-    plot(nan, nan, '-', 'Color', [0.5 0.5 0.5], 'LineWidth', 0.75, 'DisplayName', 'measured');
-    plot(nan, nan, '--', 'Color', [0 0 0], 'LineWidth', 1.25, 'DisplayName', 'predicted');
-    plot(nan, nan, 'kv', 'MarkerFaceColor', 'k', 'MarkerSize', 5, 'DisplayName', 'sine');
+    plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 1.25, 'DisplayName', 'measured');
+    plot(nan, nan, '--', 'Color', [0.5 0.5 0.5], 'LineWidth', 0.75, 'DisplayName', 'predicted');
+    plot(nan, nan, 'v', 'Color', 'k', 'MarkerFaceColor', [0.5 0.5 0.5], 'MarkerSize', 7, 'DisplayName', 'sine');
     hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % as in sections 1-3
     uistack(hx, 'bottom');
     set(gca, 'XScale', 'log');   xlim([10 500]);   ylabel('Magnitude (dB)');   grid on
