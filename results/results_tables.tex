@@ -1,11 +1,23 @@
-% Table A: synthesis (d_resultsSummary.m)
-\begin{tabular}{|l|c|c|}
-\hline
- & Robust & Param.-dependent \\
-\hline
-Certified $\eta$ & 1.06 & 0.46 \\
-Worst $|S(80\,\mathrm{Hz})|$ (dB) & -34.9 & -43.6 \\
-Spread at 80 Hz (dB) & 13.0 & 2.4 \\
-$\min |1+L|$ & 0.2 & 0.3 \\
-\hline
+% Table A (tab:synthesis) and Table B (tab:experiment): paper_time_and_tables.m
+\begin{tabular}{lcc}
+    \hline
+     & Robust & Param.-dependent \\
+    \hline
+    Certified $\eta$ & 1.20 & 0.41 \\
+    Worst $|S(40\,\mathrm{Hz})|$ (dB) & $-29.2$ & $-48.1$ \\
+    Spread at 40~Hz (dB) & 11.6 & 1.9 \\
+    $\min_\omega |1+L|$ & 0.42 & 0.43 \\
+    \hline
+\end{tabular}
+
+\begin{tabular}{lcc}
+    \hline
+    Added mass & Robust & Param.-dependent \\
+    \hline
+    0~kg              & $-32.4$ ($-32.4$) & $-50.1$ ($-50.0$) \\
+    2.1~kg            & $-40.6$ ($-40.3$) & $-49.5$ ($-49.0$) \\
+    3.8~kg            & $-40.8$ ($-40.8$) & $-48.5$ ($-48.4$) \\
+    5.9~kg$^\dagger$  & $-31.2$ ($-31.2$) & $-46.4$ ($-46.4$) \\
+    7.6~kg            & $-29.2$ ($-29.2$) & $-48.2$ ($-48.1$) \\
+    \hline
 \end{tabular}
