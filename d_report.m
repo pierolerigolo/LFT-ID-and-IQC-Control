@@ -187,7 +187,8 @@ exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vec
 %   the board. Background: W1^-1 (grey, thick solid); nominal plant of each synthesis (black dashed).
 %   Test points (a_frfID, kept out of the identification): black, one line style each; EST
 %   compensated with dmhat interpolated at their mass. The 1 Hz high-pass of the board is not
-%   included (+1.4 deg at 40 Hz). Output: plots/sensitivity.pdf
+%   included (+1.4 deg at 40 Hz). Height: shortest (from H2, 5 px steps) with the y-labels not
+%   overlapping and the legend 2 dB below every curve of the bottom tile. Output: plots/sensitivity.pdf
 show_test3 = strings(1, 0);   % test points shown (labels of a_frfID); strings(1, 0) = none
 
 omega_d = 2*pi*f_dist;
@@ -267,6 +268,31 @@ for t = 1:2
     ax(t).LabelFontSizeMultiplier = 1;
 end
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
+% shortest figure (5 px steps from H2) where the two y-labels do not overlap and the legend stays
+% below the curves of the bottom tile (2 dB clearance)
+fig3 = gcf;   H3 = H2;
+while H3 - 5 >= 150
+    fig3.Position(4) = H3 - 5;   drawnow
+    pl = zeros(2, 2);                                          % y-label [bottom top], figure pixels
+    for t = 1:2
+        a = getpixelposition(ax(t), true);
+        ax(t).YLabel.Units = 'pixels';   e = ax(t).YLabel.Extent;   ax(t).YLabel.Units = 'data';
+        pl(t, :) = a(2) + e(2) + [0 e(4)];
+    end
+    fits = pl(2, 2) < pl(1, 1) - 1;                            % bottom label ends below the top one
+    a = getpixelposition(ax(2), true);   g = getpixelposition(lg, true);
+    xl = ax(2).XLim;   yl = ax(2).YLim;
+    xg = 10.^(log10(xl(1)) + ([g(1), g(1) + g(3)] - a(1))/a(3)*log10(xl(2)/xl(1)));   % legend x-span
+    ytop = yl(1) + (g(2) + g(4) - a(2))/a(4)*diff(yl);                                 % legend top (dB)
+    for hl = findobj(ax(2), 'Type', 'line').'
+        k = hl.XData >= xg(1) & hl.XData <= xg(2) & isfinite(hl.YData);
+        if any(k) && min(hl.YData(k)) < ytop + 2, fits = false; end   % 2 dB clearance
+    end
+    if ~fits, break, end
+    H3 = H3 - 5;
+end
+fig3.Position(4) = H3;   drawnow
+fprintf('sensitivity: figure height %d px (two-panel figures: %d px)\n', H3, H2);
 exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector')
 
 %% 4. Measured vs predicted sensitivity at the mass extremes (d_expcompare)
@@ -471,3 +497,4 @@ end
 set(lg, 'FontSize', 13)
 set(findobj(gcf, 'Tag', 'mlabel'), 'FontSize', 11)   % fontname/FontSize above leave it, kept explicit
 exportgraphics(gcf, fullfile('plots', 'nyquist.pdf'), 'ContentType', 'vector')
+
