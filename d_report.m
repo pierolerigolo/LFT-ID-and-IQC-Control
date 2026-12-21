@@ -267,6 +267,7 @@ fontname(gcf, 'CMU Serif')
 for t = 1:2
     ax(t).FontSize = 16;
     ax(t).LabelFontSizeMultiplier = 1;
+    ylabel(ax(t), '');   % utils.magplot labels every axes: only the shared label below
 end
 ylabel(tl, 'Magnitude (dB)', 'FontName', 'CMU Serif', 'FontSize', 16);   % one label for both tiles (per-tile labels overhang at H3)
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
@@ -377,6 +378,7 @@ fontname(gcf, 'CMU Serif')
 for t = 1:2
     ax(t).FontSize = 16;
     ax(t).LabelFontSizeMultiplier = 1;
+    ylabel(ax(t), '');   % utils.magplot labels every axes: only the shared label below
 end
 ylabel(tl, 'Magnitude (dB)', 'FontName', 'CMU Serif', 'FontSize', 16);   % one label for both tiles (per-tile labels overhang at H3)
 lg.FontSize = 13;
