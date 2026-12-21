@@ -484,3 +484,42 @@ set(lg, 'FontSize', 13)
 set(findobj(gcf, 'Tag', 'mlabel'), 'FontSize', 11)   % fontname/FontSize above leave it, kept explicit
 exportgraphics(gcf, fullfile('plots', 'nyquist.pdf'), 'ContentType', 'vector')
 
+
+%% 5b. Check (not for the paper): whole Nyquist curves, magnitude compressed, after section 5
+%   Same L_i, grid and controllers as section 5 (run it first). Each point is drawn at radius
+%   log10(1 + |L|) with the phase of L: a radial, monotone map of the plane, so the winding around
+%   -1 (drawn at -log10(2)) is that of the true plot, but the 40 Hz loops (|L| up to ~300) and the
+%   region around -1 fit in one view. Solid: positive frequencies from 10 Hz up to the Nyquist
+%   frequency; dotted: the mirror (negative frequencies), closing the contour whose winding is N.
+%   Grey circle: |L| = 1. Output: plots/nyquist_full_check.pdf
+cmp = @(L) L./max(abs(L), eps).*log10(1 + abs(L));    % compressed magnitude, same phase
+figure('Name', 'Nyquist check, compressed magnitude', 'position', [100, 100, 1000, 500]);
+tlc = tiledlayout(1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+for t = 1:2
+    nexttile;   hold on;   grid on;   axis equal
+    K = Ks{t};   pK = pole(K);   sK = log(pK)/K.Ts;   wn = abs(sK);   zK = -real(sK)./max(wn, eps);
+    w_K = [];
+    for q = find(imag(sK) > 0 & zK < 0.05).'
+        w_K = [w_K; wn(q) + max(30*max(zK(q), 1e-4)*wn(q), 2*pi*2)*linspace(-1, 1, 4001).']; %#ok<AGROW>
+    end
+    ph = linspace(0, 2*pi, 400);
+    plot(log10(2)*cos(ph), log10(2)*sin(ph), '-', 'Color', [0.7 0.7 0.7], 'HandleVisibility', 'off');   % |L| = 1
+    GG = [arrayfun(@(i) Gs{t}(1, i), ops(:).', 'UniformOutput', false), {GTs{t}}];
+    lab = [compose("%g kg", E.realmass(ops(:).')), compose("%g kg (test)", mT)];
+    for c = 1:numel(GG)
+        w = wgrid(GG{c}, n_interp, w_K);   f = w/2/pi;
+        L = squeeze(freqresp(K, w)).*squeeze(interp(GG{c}, w).ResponseData);
+        L = L(f >= 10);
+        if c <= numel(ops), lc = color(c, :);   lw = 0.75;   else, lc = [0 0 0];   lw = 1.5; end
+        z = cmp(L);
+        plot(real(z), imag(z), '-', 'Color', lc, 'LineWidth', lw, 'DisplayName', ...
+            sprintf('%s: N = %d, min|1+L| = %.2f', lab(c), nenc(L), min(abs(1 + L))));
+        plot(real(z), -imag(z), ':', 'Color', lc, 'LineWidth', lw, 'HandleVisibility', 'off');   % mirror
+        plot(real(z(1)), imag(z(1)), 'o', 'Color', lc, 'MarkerSize', 4, 'HandleVisibility', 'off');   % 10 Hz
+    end
+    plot(-log10(2), 0, 'r+', 'MarkerSize', 12, 'LineWidth', 2, 'DisplayName', '-1');
+    title(ttl(t) + ": L compressed to radius log_{10}(1+|L|)");
+    xlabel('Re');   ylabel('Im');
+    legend('Location', 'southoutside', 'Interpreter', 'none');
+end
+exportgraphics(gcf, fullfile('plots', 'nyquist_full_check.pdf'), 'ContentType', 'vector')
