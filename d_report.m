@@ -168,7 +168,9 @@ fontname(gcf, 'CMU Serif')
 for ax = [ax1, ax2]
     ax.FontSize = 13;                      % tick labels
     ax.LabelFontSizeMultiplier = 16/13;    % axis labels 16 pt (default is 1.1x)
+    ylabel(ax, '');                        % one label shared by the two tiles (as sections 3-4)
 end
+ylabel(tl, 'Magnitude (dB)', 'FontName', 'CMU Serif', 'FontSize', 16);
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 ht2.FontSize = 13;
 set(hf, 'FontSize', 11);   % natural-frequency labels (integer Hz), y-limits of the top tile kept
