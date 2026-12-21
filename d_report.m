@@ -78,7 +78,7 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 %% 2. Identification: identified LFR vs data, residual variation and W2 (d_identificationfig)
 %   Top    : measured FRF of each operating point (dashed, faded) and the identified grey-box model
 %            at its identified mass theta_i (Gdm of b_lftID), solid, same colour; band Omega_b shaded.
-%            Above each model peak: its natural frequency sqrt(k/theta_i)/(2 pi) in Hz, same colour.
+%            Above each model peak: its natural frequency sqrt(k/theta_i)/(2 pi), integer Hz, same colour.
 %   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
 %            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
 %            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
@@ -112,12 +112,12 @@ f_nat = zeros(1, numel(ops));   hf = gobjects(1, numel(ops));
 for c = 1:numel(ops)
     f_nat(c) = min(damp(L.Gdm(ops(c))))/2/pi;
     pk = mag2db(abs(squeeze(freqresp(L.Gdm(ops(c)), 2*pi*f_nat(c)))));
-    hf(c) = text(f_nat(c), pk + 1, sprintf('%.1f', f_nat(c)), 'Color', color(c, :), ...
+    hf(c) = text(f_nat(c), pk + 1, sprintf('%.0f', f_nat(c)), 'Color', color(c, :), ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Interpreter', 'latex');
 end
 fprintf('identification: natural frequencies %s Hz (%s kg)\n', mat2str(f_nat, 3), mat2str(L.realmass(ops)));
 xlim(f_top)
-yl = ylim;
+yl = [-40 20];   % y-limits of the top tile (fixed: the frequency labels must fit below 20 dB)
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
     'FaceAlpha', 0.1, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 uistack(hb, 'bottom');   ylim(yl)
@@ -169,7 +169,7 @@ for ax = [ax1, ax2]
 end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 ht2.FontSize = 13;
-set(hf, 'FontSize', 11);   % natural-frequency labels: raise the top of the y-axis if one sticks out
+set(hf, 'FontSize', 11);   % natural-frequency labels (integer Hz), y-limits of the top tile kept
 drawnow
 for c = 2:numel(hf)   % by increasing mass (decreasing frequency): stack a label above an overlapping one
     for q = 1:c - 1
@@ -178,11 +178,6 @@ for c = 2:numel(hf)   % by increasing mass (decreasing frequency): stack a label
             hf(c).Position(2) = hf(c).Position(2) + (eq(2) + eq(4) - e(2));
         end
     end
-end
-drawnow
-ext = vertcat(hf.Extent);   yl1 = ylim(ax1);   ytop = max(ext(:, 2) + ext(:, 4));
-if ytop > yl1(2)
-    yl1(2) = ytop + 1;   ylim(ax1, yl1);   hb.YData = yl1([1 1 2 2]);
 end
 exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vector')
 
