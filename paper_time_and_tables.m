@@ -128,7 +128,9 @@ Sfun = @(G, Kc, dm, w) 1./(1 + squeeze(interp(G, w).ResponseData).*(1 + dm*squee
                          .*squeeze(freqresp(Kc, w)));
 dmC = {zeros(1, nOP), E.dm_i(:).'};   % compensation per controller and operating point
 
-% Table A: |S_i(40 Hz)| on the 4 identified points, min |1+L| on the synthesis grid f_min..f_max
+% Table A: |S_i(40 Hz)| on the 4 identified points; min |1+L| on the dense grid of utils.nyquistcheck
+% (5000 points over the FRF range + refinement at K's narrow poles, as d_summary); the value on the
+% synthesis grid f_min..f_max (b_lftID w_lft) is printed for reference: it misses dips between its points
 w_syn = LR.GLTImean.Frequency;                       % synthesis grid of b_lftID (w_lft)
 w_syn = w_syn(w_syn >= 2*pi*f_min*(1 - 1e-9) & w_syn <= 2*pi*f_max*(1 + 1e-9));
 GA = utils.addfreq(E.GFRF_raw, omega_d);
@@ -147,14 +149,15 @@ for c = 1:2
     min1pL_dense(c, :) = T.min_1pL(:).';
 end
 TA = struct('eta', [ROB.eta, PD.eta], 'worst', max(S40, [], 2).', 'spread', (max(S40, [], 2) - min(S40, [], 2)).', ...
-            'min1pL', min(min1pL, [], 2).');
+            'min1pL', min(min1pL_dense, [], 2).');
 fprintf('\nTable A (synthesis grid: %d points, %g-%g Hz)\n', numel(w_syn), w_syn(1)/2/pi, w_syn(end)/2/pi);
 fprintf('   %-10s %12s %12s\n', 'mass (kg)', 'Robust', 'Param.-dep.');
 for i = 1:nOP
     fprintf('   %-10g |S(40)| %6.1f dB %6.1f dB   min|1+L| %.3f %.3f (dense grid %.3f %.3f)\n', realmass(i), ...
         S40(1, i), S40(2, i), min1pL(1, i), min1pL(2, i), min1pL_dense(1, i), min1pL_dense(2, i));
 end
-fprintf('   min|1+L| on the dense grid: %.3f / %.3f\n', min(min1pL_dense, [], 2));
+fprintf('   min|1+L| (table, dense grid): %.3f / %.3f; on the synthesis grid: %.3f / %.3f\n', ...
+    min(min1pL_dense, [], 2), min(min1pL, [], 2));
 
 % Table B: measured (sine tests) and predicted |S(40 Hz)|
 massB  = [0 2.1 3.8 5.9 7.6];
