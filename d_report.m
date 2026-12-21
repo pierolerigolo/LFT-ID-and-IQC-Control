@@ -81,6 +81,7 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 %   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
 %            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
 %            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
+%            Band Omega_b shaded in both tiles.
 %   All variables come from the b_lftID output (lftname). Output: plots/identification.pdf
 f_top = [15 120];       % x-limits of the top tile (Hz)
 f_bot = [10 500];       % x-limits of the bottom tile (Hz)
@@ -139,6 +140,9 @@ plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 0.75, 'DisplayName', '$|(R_i-
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'DisplayName', '$|W_2|$');
 xlim(f_bot); xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)'); grid on
 yl = ylim;
+hb2 = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
+    'FaceAlpha', 0.1, 'EdgeColor', 'none', 'HandleVisibility', 'off');   % band Omega_b, as in the top tile
+uistack(hb2, 'bottom');
 xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % discarded below
 ht2 = text(sqrt(f_bot(1)*f_min), yl(2) - 0.05*diff(yl), 'discarded', 'Interpreter', 'latex', 'Rotation', 90, ...
     'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'Color', [0.15 0.15 0.15]);
