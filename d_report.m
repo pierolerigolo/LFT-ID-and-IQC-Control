@@ -14,8 +14,8 @@ f_dist  = 40;                            % disturbance frequency (Hz)
 W       = 442;                           % figure width (px): one column of the article (frf_multimodel)
 H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 H2      = 330;                           % height (px) of a two-panel figure (identification)
-H3      = 290;                           % height (px) of the sensitivity figures (sections 3 and 4): the
-                                         % shortest where the two y-labels stay apart (280: touching)
+H3      = 290;                           % height (px) of the sensitivity figures (sections 3 and 4),
+                                         % one y-label shared by the two tiles
 f_band  = [25 75];                       % identification band Omega_b (Hz): fmin_dm, fmax_dm in +pipeline/b_lftID.m
 lftname = ['LFT_GFRF_GdmGLTIW2opt_', expname, '_', num2str(f_dist), 'hz_fmin', num2str(f_min), '_hyb_d', num2str(f_dist)];   % b_lftID output
 estname = [lftname, '_estfix0'];                                    % b_lftEst output (EST LFT)
@@ -189,7 +189,7 @@ exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vec
 %   the board. Background: W1^-1 (grey, thick solid); nominal plant of each synthesis (black dashed).
 %   Test points (a_frfID, kept out of the identification): black, one line style each; EST
 %   compensated with dmhat interpolated at their mass. The 1 Hz high-pass of the board is not
-%   included (+1.4 deg at 40 Hz). Height H3 (y-labels just apart). Output: plots/sensitivity.pdf
+%   included (+1.4 deg at 40 Hz). Height H3, one shared y-label. Output: plots/sensitivity.pdf
 show_test3 = strings(1, 0);   % test points shown (labels of a_frfID); strings(1, 0) = none
 
 omega_d = 2*pi*f_dist;
@@ -216,7 +216,7 @@ end
 
 figure('position', [969, 593, W, H3]);
 color = orderedcolors("gem");
-tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
 wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
 pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
@@ -250,7 +250,7 @@ for t = 1:2
         utils.magplot(inv(1 + pan{t, 1}*Gj), 'Color', 'k', 'LineStyle', tsty(j), 'LineWidth', 1, ...
             'DisplayName', "test " + labTx(j));
     end
-    xlim([10 500]); ylabel('Magnitude (dB)'); grid on
+    xlim([10 500]); grid on
     % hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % f_min, as in sections 1-2
     % uistack(hx, 'bottom');
     xticks([10 f_min f_dist 100 200 500])
@@ -268,6 +268,7 @@ for t = 1:2
     ax(t).FontSize = 16;
     ax(t).LabelFontSizeMultiplier = 1;
 end
+ylabel(tl, 'Magnitude (dB)', 'FontName', 'CMU Serif', 'FontSize', 16);   % one label for both tiles (per-tile labels overhang at H3)
 lg.FontSize = 13;   % after the axes font size (which also resizes the legend)
 exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector')
 
@@ -335,7 +336,7 @@ for k = 1:nM
 end
 
 figure('position', [969, 593, W, H3]);
-tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = gobjects(2, 1);
 mS = fS >= 10 & fS <= 500;
 ctrlname = ["robust" "EST"];
@@ -361,7 +362,7 @@ for c = 1:2
     plot(nan, nan, 'x', 'Color', 'k', 'MarkerSize', 8, 'LineWidth', 1.5, 'DisplayName', 'sine');
     % hx = xline(f_min, '-', 'Color', [0.35 0.35 0.35], 'LineWidth', 1, 'HandleVisibility', 'off');   % as in sections 1-3
     % uistack(hx, 'bottom');
-    set(gca, 'XScale', 'log');   xlim([10 500]);   ylabel('Magnitude (dB)');   grid on
+    set(gca, 'XScale', 'log');   xlim([10 500]);   grid on
     xticks([10 f_min f_dist 100 200 500])
     legend off
 end
@@ -377,6 +378,7 @@ for t = 1:2
     ax(t).FontSize = 16;
     ax(t).LabelFontSizeMultiplier = 1;
 end
+ylabel(tl, 'Magnitude (dB)', 'FontName', 'CMU Serif', 'FontSize', 16);   % one label for both tiles (per-tile labels overhang at H3)
 lg.FontSize = 13;
 exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
 
