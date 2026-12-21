@@ -401,6 +401,8 @@ m_ref    = 0.4;                  % radius of the reference circle around -1
 zoom_re  = [-2.6 0.6];           % axes limits (real, imaginary)
 zoom_im  = [-1.6 1.6];
 n_interp = 5000;                 % linear points of the interpolated grid (utils.nyquistcheck default)
+tol_draw = 0.003;                % drawn curves: only the part in the zoom window, points >= tol_draw
+                                 % apart (~0.2 px; utils.thinpath, smaller pdf). Margins/N on the full grid
 
 omega_d = 2*pi*f_dist;
 E   = load(fullfile('Data', [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i');
@@ -445,11 +447,13 @@ for t = 1:2
         [Li, fL] = Lgrid(Gs{t}(1, i));
         m = fL >= 10;
         lab = "$" + compose("%g", E.realmass(i)) + "$ kg";
-        hL(t, c) = plot(real(Li(m)), imag(Li(m)), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
+        [xd, yd] = utils.thinpath(real(Li(m)), imag(Li(m)), zoom_re, zoom_im, tol_draw);
+        hL(t, c) = plot(xd, yd, 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
         fprintf('d_report: %s, %g kg: min|1+L| = %.2f, N = %d\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))), nenc(Li(m)));
     end
     [LT, fT] = Lgrid(GTs{t});   m = fT >= 10;
-    hL(t, end) = plot(real(LT(m)), imag(LT(m)), 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
+    [xd, yd] = utils.thinpath(real(LT(m)), imag(LT(m)), zoom_re, zoom_im, tol_draw);
+    hL(t, end) = plot(xd, yd, 'k--', 'LineWidth', 1, 'DisplayName', "$" + compose("%g", mT) + "$ kg$^\dagger$");
     [mmin, kmin] = min(abs(1 + LT(m)));   fm = fT(m);
     fprintf('d_report: %s, %s: min|1+L| = %.2f at %.0f Hz, N = %d\n', ttl(t), test5, mmin, fm(kmin), nenc(LT(m)));
     % 5.9 kg only: closest point to -1 and its distance (the identified points are covered by the circle)
