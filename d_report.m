@@ -107,13 +107,13 @@ plot(nan, nan, 'Color', [0.4 0.4 0.4], 'LineWidth', 0.75, 'LineStyle', '--', 'Di
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1, 'LineStyle', '-', ...
     'DisplayName', '$\hat{P}_d(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
 % natural frequency of each identified model, f_i = sqrt(k/theta_i)/(2 pi) (poles of Gdm(i)), written
-% above its peak in the curve's colour (vertical: the peaks are too close for horizontal labels)
+% above its peak in the curve's colour (a label is moved up if it overlaps the previous one)
 f_nat = zeros(1, numel(ops));   hf = gobjects(1, numel(ops));
 for c = 1:numel(ops)
     f_nat(c) = min(damp(L.Gdm(ops(c))))/2/pi;
     pk = mag2db(abs(squeeze(freqresp(L.Gdm(ops(c)), 2*pi*f_nat(c)))));
-    hf(c) = text(f_nat(c), pk + 1.5, sprintf('%.1f', f_nat(c)), 'Rotation', 90, 'Color', color(c, :), ...
-        'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle', 'Interpreter', 'latex');
+    hf(c) = text(f_nat(c), pk + 1, sprintf('%.1f', f_nat(c)), 'Color', color(c, :), ...
+        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Interpreter', 'latex');
 end
 fprintf('identification: natural frequencies %s Hz (%s kg)\n', mat2str(f_nat, 3), mat2str(L.realmass(ops)));
 xlim(f_top)
@@ -170,6 +170,15 @@ end
 set([lg1, lg2], 'FontSize', 13)   % after the axes font size (which also resizes the legends)
 ht2.FontSize = 13;
 set(hf, 'FontSize', 11);   % natural-frequency labels: raise the top of the y-axis if one sticks out
+drawnow
+for c = 2:numel(hf)   % by increasing mass (decreasing frequency): stack a label above an overlapping one
+    for q = 1:c - 1
+        e = hf(c).Extent;   eq = hf(q).Extent;
+        if e(1) < eq(1) + eq(3) && eq(1) < e(1) + e(3) && e(2) < eq(2) + eq(4) && eq(2) < e(2) + e(4)
+            hf(c).Position(2) = hf(c).Position(2) + (eq(2) + eq(4) - e(2));
+        end
+    end
+end
 drawnow
 ext = vertcat(hf.Extent);   yl1 = ylim(ax1);   ytop = max(ext(:, 2) + ext(:, 4));
 if ytop > yl1(2)
