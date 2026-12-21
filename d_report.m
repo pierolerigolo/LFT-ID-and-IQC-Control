@@ -78,6 +78,7 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 %% 2. Identification: identified LFR vs data, residual variation and W2 (d_identificationfig)
 %   Top    : measured FRF of each operating point (dashed, faded) and the identified grey-box model
 %            at its identified mass theta_i (Gdm of b_lftID), solid, same colour; band Omega_b shaded.
+%            Dotted: natural frequency of each identified model, sqrt(k/theta_i)/(2 pi), same colour.
 %   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
 %            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
 %            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
@@ -105,6 +106,13 @@ end
 plot(nan, nan, 'Color', [0.4 0.4 0.4], 'LineWidth', 0.75, 'LineStyle', '--', 'DisplayName', '$G_i(j\omega)$');   % grey: legends do not always render alpha
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1, 'LineStyle', '-', ...
     'DisplayName', '$\hat{P}_d(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
+% natural frequency of each identified model, f_i = sqrt(k/theta_i)/(2 pi) (poles of Gdm(i))
+f_nat = zeros(1, numel(ops));
+for c = 1:numel(ops)
+    f_nat(c) = min(damp(L.Gdm(ops(c))))/2/pi;
+    xline(f_nat(c), ':', 'Color', color(c, :), 'LineWidth', 1, 'HandleVisibility', 'off');
+end
+fprintf('identification: natural frequencies %s Hz (%s kg)\n', mat2str(f_nat, 3), mat2str(L.realmass(ops)));
 xlim(f_top)
 yl = ylim;
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
