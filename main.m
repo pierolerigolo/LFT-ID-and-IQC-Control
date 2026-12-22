@@ -35,7 +35,8 @@
 %     0.41, min|1+L| 0.27 instead of 0.40).
 %   - No tolerance setting removes this: two versions never give bit-identical fits.
 %   On one machine the syntheses are deterministic (same LFR -> identical diaries).
-%   To get the controllers of the paper, synthesise on the LFRs of the paper:
+%   To get the controllers of the paper, synthesise on the LFRs of the paper (checked on R2026b +
+%   MOSEK 10.1: diaries and controllers bit-identical to Data/paper):
 %       lfr_source = "paper"   (below): Data/paper/LFR_*.mat are copied to Data/ and used as they are
 %   lfr_source = "identify" redoes the identification: an equivalent LFR, possibly other controllers.
 %   ===============================================================================================
