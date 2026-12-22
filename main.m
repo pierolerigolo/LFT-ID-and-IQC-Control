@@ -22,6 +22,23 @@
 %
 %   Requirements: MATLAB with the Control System, Robust Control, System Identification and Signal
 %   Processing toolboxes, YALMIP and MOSEK (paths below).
+%
+%   ======================================= REPRODUCIBILITY =======================================
+%   A full run from the raw sweeps does NOT give the controllers of the paper exactly:
+%   - The grey-box fit of step b (greyest) gives slightly different parameters on different
+%     MATLAB versions (relative difference ~1e-8). The LFRs of the paper were identified on
+%     R2025b; the syntheses were run on R2026b (MOSEK 10.1).
+%   - The synthesis of step c is iterative, with yes/no decisions: the stage-2 stopping test
+%     (objective change < 1e-3) and the eta bisections. A difference in the 6th digit flips one
+%     of them, and the run then ends at another controller. Example: identifying on R2026b
+%     instead of R2025b gives robust eta 1.37 (paper 1.20) and param.-dependent eta 0.33 (paper
+%     0.41, min|1+L| 0.27 instead of 0.40).
+%   - No tolerance setting removes this: two versions never give bit-identical fits.
+%   On one machine the syntheses are deterministic (same LFR -> identical diaries).
+%   To get the controllers of the paper, synthesise on the LFRs of the paper:
+%       lfr_source = "paper"   (below): Data/paper/LFR_*.mat are copied to Data/ and used as they are
+%   lfr_source = "identify" redoes the identification: an equivalent LFR, possibly other controllers.
+%   ===============================================================================================
 
 clear; close all; clc; clear("yalmip");
 here = fileparts(mfilename('fullpath'));   if ~isempty(here), cd(here); end   % paths are relative
@@ -39,9 +56,10 @@ run_c = true;     % syntheses (robust and parameter-dependent)
 run_d = true;     % tables, summary figures
 redo  = false;    % true: recompute outputs that already exist (needed after changing a DESIGN
                   % parameter inside a pipeline function: the file names only contain the settings below)
-use_saved_lfr = false;   % true: step b uses the LFR files in Data/ as they are, whatever their file
-                         % dates (e.g. the LFRs of the paper copied from Data/paper, to redo only
-                         % the syntheses on them). false: recomputed when older than the FRF file
+lfr_source = "identify";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
+                          %  "identify": computed by step b from the FRFs (this MATLAB version)
+                          %  "paper"   : the LFRs of the paper (Data/paper), copied to Data/ and
+                          %              used as they are; step b computes nothing
 
 %% Data
 expname     = 'newsim38l_etfe_nat';                % name of the identification (in every output file name)
@@ -87,9 +105,22 @@ if run_a
 end
 
 %% b: LFRs (a missing file is always computed: c and d need it)
+use_paper_lfr = lfr_source == "paper";
+if use_paper_lfr   % copy the LFRs of the paper (G and G^theta) into Data/, replacing those there
+    for f = ["", "_theta"]
+        name = sprintf('LFR_%s_%dhz_fmin%g_hyb_d%d%s.mat', expname, f_dist, f_min, f_dist, f);
+        if ~exist(fullfile('Data', 'paper', name), 'file')
+            error('main: lfr_source = "paper" but Data/paper/%s does not exist (paper settings only)', name);
+        end
+        copyfile(fullfile('Data', 'paper', name), fullfile('Data', name));
+    end
+    fprintf('main: LFRs of the paper copied from Data/paper (identified on R2025b)\n');
+elseif lfr_source ~= "identify"
+    error('main: lfr_source must be "identify" or "paper"');
+end
 B  = pipeline.b_lfrID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'phasesgn', phasesgn, ...
-    'redo', redo && run_b, 'use_existing', use_saved_lfr));
-BT = pipeline.b_lfrTheta(struct('lfr', B.file, 'redo', redo && run_b, 'use_existing', use_saved_lfr));
+    'redo', redo && run_b && ~use_paper_lfr, 'use_existing', use_paper_lfr));
+BT = pipeline.b_lfrTheta(struct('lfr', B.file, 'redo', redo && run_b && ~use_paper_lfr, 'use_existing', use_paper_lfr));
 
 %% c: syntheses
 if run_c
