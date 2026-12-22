@@ -37,7 +37,13 @@ f_dist  = 40;                            % disturbance frequency (Hz), main.m
 % created in points (size_px*pt_per_px): same layout on every screen. (The Mac's Retina export also
 % halved the whole PDF, fonts included: the files of the paper are about half this size, with the
 % same look; LaTeX scales them to the column width anyway.)
+% Value on every machine (Windows, Mac, Retina or not): pt_per_px = 1. The figures are created in
+% points, so the screen no longer matters; pt_per_px only scales the layout (1 = that of the paper).
 pt_per_px = 1;                           % points per layout pixel (1: layout of the paper)
+if ~any(strcmpi(listfonts, 'CMU Serif'))   % the figures of the paper use CMU Serif
+    warning(['paper_figures: font CMU Serif not installed: MATLAB falls back to a sans-serif font ' ...
+        '(other look and tick spacing). Install it (e.g. CTAN cm-unicode, the .otf files) and restart MATLAB'])
+end
 W       = 442;                           % figure width (px): one column of the article
 H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 H2      = 330;                           % height (px) of a two-panel figure (identification; time figure

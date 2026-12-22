@@ -35,7 +35,7 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 - [YALMIP](https://yalmip.github.io) and [MOSEK](https://www.mosek.com) for step c.
   - Set their paths at the top of `main.m`.
   - `paper_figures.m` needs no solver.
-- The CMU Serif font for the figures, if it is installed.
+- The CMU Serif font for the figures (CTAN `cm-unicode`, install the `.otf` files and restart MATLAB). Without it MATLAB uses a sans-serif font, and `paper_figures` warns.
 
 Run both scripts from the repository root; they `cd` there themselves.
 
@@ -137,8 +137,8 @@ paper_figures      % after setting data_dir = 'Data' in its Config section
 | b | `pipeline.b_lfrTheta` | eq. (12)–(14) | The LFR G^θ in the estimation error ε, and the compensated FRFs G_i C_i. |
 | c | `pipeline.c_synthesis` | Sec. 3.4, 4.3 | IQC synthesis for every combination of the lists: stage 1 robust stability at η0, stage 2 min γ, stage 3 alternating η bisection and min γ. Each iterate is kept only if K is stable and the loop is stable on every measured FRF. |
 | d | `pipeline.d_sweep` | Sec. 5.1 | Evaluates every synthesised controller on the measured FRFs and the test point: K stable, encirclements, min\|1+L\|, worst \|S(40 Hz)\|. Output: `plots/d_sweep_*_table.csv`. |
-| d | `pipeline.d_summary` | Sec. 5.1 | For the chosen pair: S_i on every operating point and on the test point, Nyquist plots, summary in `results/results_summary_40hz.txt`. |
-| d | `pipeline.d_thetahat` | Sec. 5.2, "Choice of δθ̂ at 5.9 kg" | Interpolated δθ̂ vs the value fitted to the FRF. Output: `results/thetahat_40hz.txt`. |
+| d | `pipeline.d_summary` | Sec. 5.1 | For the chosen pair: numbers in `results/results_summary_40hz.txt`; S and T on every operating point and the test point (`plots/cl_test_40hz.pdf`); Nyquist plots (`plots/nyquist_test_*`). The paper's Fig. 8 is made by `paper_figures`. |
+| d | `pipeline.d_thetahat` | Sec. 5.2, "Choice of δθ̂ at 5.9 kg" | Checks the δθ̂ used on the board at 5.9 kg (interpolated in the mass) against the value that best fits its FRF, and what the difference costs at 40 Hz. Output: `results/thetahat_40hz.txt` and `plots/thetahat_40hz.pdf` (\|S(40 Hz)\| as a function of δθ̂). |
 
 Switch steps on or off with `run_a … run_d`.
 
