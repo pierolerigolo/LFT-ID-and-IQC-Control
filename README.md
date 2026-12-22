@@ -1,30 +1,31 @@
-# Data-driven LFT identification and IQC robust control — MIVIDA vibration platform
+# Data-Driven Robust Control with Explicit Parameter Dependence from Frequency Data
 
-Code and data of the paper. The pipeline:
+Code and data of the paper by P. Grétillat, E. Klauser, V. Gupta and A. Karimi (EPFL Laboratoire d'Automatique and CSEM).
 
-1. measures one FRF for each added mass on the platform,
-2. identifies an LFT model `G = G_dm(θ) · G_LTI · (1 + W2 Δ)`,
-3. synthesises two fixed-order controllers by frequency-domain IQC synthesis that reject a 40 Hz disturbance:
-   - a **robust** controller, valid for any mass in the identified range;
-   - a **parameter-dependent** controller, which uses a mass estimate θ̂ through the compensation `u = (1 + dm̂ · G_nom) u_K`.
-4. tests both controllers on the platform.
+When a plant varies with a parameter, FRFs measured at several operating points don't show how the parameter enters the system. The method works in four steps:
 
-The second-order part is `P̂(s) = s² / (θ s² + c s + k)`.
+1. **Identify** a low-order model in which the parameter θ appears explicitly, and combine it with a residual uncertainty into an LFR.
+2. **Synthesise** a fixed-order controller from the FRFs with a dedicated IQC multiplier for that LFR (data-driven synthesis of Gupta et al., 2026).
+3. **Compensate** with the explicit parameter: a parameter-dependent controller is built from an estimate θ̂, so its robustness only has to cover the estimation error.
+4. **Validate** on the MIVIDA micro-vibration isolation platform, where the payload mass varies.
+
+On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-dependent controller, against 29–41 dB with a robust controller.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `main.m` | **Whole pipeline** (steps a–d): raw sweeps → FRFs → LFT → syntheses → sensitivity and Nyquist plots of both controllers. Holds every setting of the paper and the parameter sweep. |
-| `paper_figures.m` | **All figures and tables of the paper**, from saved results only. Default: the backup in `Data/paper`. |
-| `+pipeline/` | One function per step (`a_frfID`, `b_lftID`, `b_lftEst`, `c_synthesis`, `d_sweep`, `d_summary`, `d_dmhat`). Each has a help header listing its options. |
-| `+datadriven/` | Frequency-domain controller synthesis: controller parametrisations, H∞ and IQC objectives (YALMIP/MOSEK). |
-| `+utils/` | Helpers: grey-box fit of `G_dm`, Nyquist / encirclement checks, metrics, plotting. |
-| `Gdm.m` | Grey-box model structure (`idgrey`) of the mass-dependent part. |
+| `main.m` | **Whole pipeline** (steps a–d): raw sweeps → FRFs → LFRs → IQC syntheses → sensitivity and Nyquist plots of both controllers. Holds every setting of the paper and the parameter sweep. |
+| `paper_figures.m` | **Every figure and table of the paper**, from saved results only. Default: the backup in `Data/paper`. |
+| `convert_saved_names.m` | One-off conversion of results saved with the names of the earlier code. **Run it once on `Data/paper`** (see Quick start). |
+| `+pipeline/` | One function per step (`a_frfID`, `b_lfrID`, `b_lfrTheta`, `c_synthesis`, `d_sweep`, `d_summary`, `d_thetahat`). Each has a help header with its options and the equations it implements. |
+| `+datadriven/` | Frequency-domain controller synthesis (Schuchert et al., 2024; Gupta et al., 2026): controller parametrisation K = XY⁻¹, H∞ and IQC constraints (YALMIP/MOSEK). |
+| `+utils/` | Helpers: grey-box fit of P̂ (`Phat_greyest`), Nyquist and encirclement checks, metrics, plotting. |
+| `Phat.m` | Grey-box model structure (`idgrey`) of P̂(s, ρ, θ). |
 | `Data/raw/identification/` | Open-loop identification sweeps, one per added mass. |
 | `Data/raw/experiments/` | Closed-loop recordings of both controllers. |
-| `Data/paper/` | **Backup of the paper results**: FRFs, identified LFTs, both controllers, their synthesis diaries, and the figures/tables as in the paper. |
-| `simulink/` | dSPACE model of the experiments (identification sweeps and both controllers), with `build_model.m`. |
+| `Data/paper/` | **Backup of the results of the paper**: FRFs, both LFRs, both controllers, their synthesis diaries, and the figures and tables as in the paper. |
+| `simulink/` | dSPACE model of the experiments (identification sweeps and both controllers) and `build_model.m`. |
 
 `plots/` and `results/` are created by the scripts.
 
@@ -32,15 +33,24 @@ The second-order part is `P̂(s) = s² / (θ s² + c s + k)`.
 
 - MATLAB with these toolboxes: Control System, Robust Control, System Identification, Signal Processing.
 - [YALMIP](https://yalmip.github.io) and [MOSEK](https://www.mosek.com) for step c.
-- Set the solver paths at the top of `main.m`.
-- `paper_figures.m` needs no solver.
-- Figures use the CMU Serif font, if it is installed.
+  - Set their paths at the top of `main.m`.
+  - `paper_figures.m` needs no solver.
+- The CMU Serif font for the figures, if it is installed.
 
 Run both scripts from the repository root; they `cd` there themselves.
 
 ## Quick start
 
-**Reproduce the figures and tables of the paper** (seconds, no solver needed):
+**1. Convert the backup once.** The files in `Data/paper` were saved with the variable and file names of the earlier code. This converts them to the names used here:
+
+```matlab
+convert_saved_names            % Data/paper: renames the files and the variables in them
+```
+
+- It is safe to run again: files already in the new format are left alone.
+- `paper_figures` and `simulink/build_model.m` stop with a message until the backup is converted.
+
+**2. Reproduce the figures and tables of the paper** (seconds, no solver needed):
 
 ```matlab
 paper_figures      % data_dir = 'Data/paper' (backup)
@@ -52,9 +62,19 @@ It writes:
 - the tables to `results/results_tables.tex`;
 - in the command window, any number that differs from the paper.
 
-The paper's own versions are in `Data/paper/figures/`.
+The versions in the paper are in `Data/paper/figures/`.
 
-**Rerun the whole pipeline from the raw sweeps:**
+| Output | Paper | Section of `paper_figures.m` |
+|---|---|---|
+| `plots/frf_multimodel.pdf` | Fig. 5: measured FRFs of the four added masses | 1 |
+| `plots/identification.pdf` | Fig. 6: identified model vs FRFs over Ω_b, residuals and W2 | 2 |
+| `plots/sensitivity.pdf` | Fig. 8: sensitivities of both controllers on the measured FRFs | 3 |
+| `plots/exp_vs_th.pdf` | Fig. 11: measured vs predicted sensitivity, 0 and 7.6 kg | 4 |
+| `plots/nyquist.pdf` | Fig. 9: Nyquist plots of L_i = K C_i G_i near −1 | 5 |
+| `plots/time_on_off.pdf` | Fig. 10: payload acceleration at 7.6 kg, controller switched on | 6 |
+| `results/results_tables.tex` | Table 1 (synthesis) and Table 2 (measured attenuation) | 7 |
+
+**3. Rerun the whole pipeline from the raw sweeps:**
 
 ```matlab
 main               % steps a-d, configuration of the paper
@@ -65,17 +85,60 @@ paper_figures      % after setting data_dir = 'Data' in its Config section
 - Each synthesis is saved as soon as it ends: `Data/controller/<name>.mat` plus `Data/diaries/<name>.txt`.
 - Rerun numbers can differ slightly from the backup (solver version, platform).
 
+## Notation: paper ↔ code
+
+| Paper | Code | Notes |
+|---|---|---|
+| G_i(jω), i = 1…M | `Gi` (1×M `frd`), `Gi_cell` | measured FRFs, eq. (1) |
+| m_a | `m_a` | added mass (kg) of each operating point |
+| Ω | FRF grid of `Gi` | etfe grid, 0.25 Hz |
+| Ω_b | `fb_min`, `fb_max` (`b_lfrID`) | 25–75 Hz |
+| Ω_s | `w_s` (`b_lfrID`) = `G.Frequency` | synthesis grid |
+| P̂(s, ρ, θ) = s²/(θs² + cs + k), ρ = (c, k) | `Phat.m`, `utils.Phat_greyest` | eq. (19), fitted with eq. (7) |
+| θ_i | `theta_i` | identified values |
+| θ̄, θ_r | `theta_bar`, `theta_r` | centre and half-range |
+| P̂_d(jω, ρ, θ_i) | `Pd_i` | Tustin-discretised model at θ_i |
+| P22 = P̂(θ̄) | `P22` (tf), `P22_frd` | nominal model |
+| δθ (θ = θ̄ + θ_r δθ) | real block `dtheta` of `Delta` | declared as θ_r·δθ ∈ [−θ_r, θ_r] |
+| δθ_i | `dtheta_i` | normalised value of each operating point |
+| δθ̂ | `dtheta_hat` | estimate used on the board |
+| a | `a` (= `theta_r`) | eq. (20) |
+| ε = δθ − δθ̂ | real block `eps` of `Delta` | estimation error |
+| R_i, R̄ | `Ri`, `Rbar` | residuals and their average, eq. (8) |
+| \|(R_i − R̄)/R̄\| | `Ri_dev` | eq. (9) |
+| W2, Δ2 | `W2`, `W2_frd`, block `Delta2` | multiplicative uncertainty |
+| G, eq. (11) | `G` in `LFR_<…>.mat` | LFR for the robust controller; uncertain model `G_unc`, blocks `Delta` |
+| G^θ, eq. (14) | `G` in `LFR_<…>_theta.mat` | LFR for the parameter-dependent controller |
+| C_i = 1 + a P22 δθ̂_i | `GiCi` = G_i C_i | compensation (Fig. 7); C_i = 1 for the robust controller |
+| K = XY⁻¹ | `K` (controller file), `datadriven.Controller.SS` | order `orderK` |
+| W1, S0, G0 = P22 R̄ | `W1_frd`, `G0` (`c_synthesis`) | nominal performance, eq. (17) |
+| γ | `gamma` | ‖W1 S0‖∞, eq. (18) |
+| η0, η | `eta0`, `eta` | initial and certified bound |
+| D, E | `D_itr`, `E_itr` (iteration history) | multiplier (15), `multiplier_type` "frequency": free at each frequency |
+
+`P.mode = "robust"` gives the robust controller on G; `"pdep"` gives the parameter-dependent controller on G^θ.
+
+**File names**
+
+| Content | File |
+|---|---|
+| FRFs | `Data/FRF_<expname>.mat` |
+| LFR G | `Data/LFR_<expname>_<f>hz_fmin<f_min>_hyb_d<f>.mat` |
+| LFR G^θ | the LFR G name + `_theta.mat` |
+| Controllers | `Data/controller/{Krob,Kpdep}_<LFR>_order<n>_<f>hz_<W1 peak>db_eta0_<η0>_eta_<η>.mat` |
+| Synthesis diaries | `Data/diaries/<controller name>.txt` |
+
 ## The pipeline (`main.m`)
 
-| Step | Function | Input → output | What it does |
+| Step | Function | Paper | What it does |
 |---|---|---|---|
-| a | `pipeline.a_frfID` | `Data/raw/identification/gfrf_<label>_xssweep_id.mat` → `Data/GFRF_iddata_<expname>.mat` | Computes the FRF of each operating point (etfe, lag window 1000, 0.25 Hz grid) from `x_command/0.1` to `Payload_acc1`. The test point is saved apart (`GFRF_test`). |
-| b | `pipeline.b_lftID` | → `Data/LFT_GFRF_GdmGLTIW2opt_<expname>_40hz_fmin18_hyb_d40.mat` | Grey-box fit of `G_dm(θ)` over Ω_b, then the residual `G_LTI`, its mean, `W2`, the synthesis grid and the LFT. |
-| b | `pipeline.b_lftEst` | → `..._estfix0.mat` | The same LFT seen through the compensation `(1 + dm̂ G_nom)`. The uncertain parameter is the estimation error. |
-| c | `pipeline.c_synthesis` | → `Data/controller/`, `Data/diaries/` | IQC synthesis for every combination of the lists (robust: `mode "robust"`; parameter-dependent: `mode "est"`, prefix `EST_`). |
-| d | `pipeline.d_sweep` | → `plots/d_sweep_*_table.csv` | Evaluates every synthesised controller on the measured FRFs and the test point: K stable, encirclements, min\|1+L\|, worst \|S(40 Hz)\|. |
-| d | `pipeline.d_summary` | → `plots/sensitivity_40hz.pdf`, `plots/nyquist_test_*`, `plots/cl_test_40hz.pdf`, `results/results_summary_40hz.txt` | For the chosen pair: \|S\| on every identified operating point and on the test point, and Nyquist plots. |
-| d | `pipeline.d_dmhat` | → `results/dmhat_40hz.txt`, `plots/dmhat_40hz.pdf` | Checks the mass estimate dm̂ at the test point: interpolated value vs the best value for its FRF. |
+| a | `pipeline.a_frfID` | Sec. 2.1, 4.1 | Computes the FRF G_i of each operating point (etfe, lag window 1000) from `x_command/0.1` to `Payload_acc1`. The test point is saved apart (`Gi_test`). |
+| b | `pipeline.b_lfrID` | Sec. 3.1–3.3, 4.2 | Grey-box fit of P̂ over Ω_b, then the residuals R_i and R̄, W2, the synthesis grid Ω_s and the LFR G. |
+| b | `pipeline.b_lfrTheta` | eq. (12)–(14) | The LFR G^θ in the estimation error ε, and the compensated FRFs G_i C_i. |
+| c | `pipeline.c_synthesis` | Sec. 3.4, 4.3 | IQC synthesis for every combination of the lists: stage 1 robust stability at η0, stage 2 min γ, stage 3 alternating η bisection and min γ. Each iterate is kept only if K is stable and the loop is stable on every measured FRF. |
+| d | `pipeline.d_sweep` | Sec. 5.1 | Evaluates every synthesised controller on the measured FRFs and the test point: K stable, encirclements, min\|1+L\|, worst \|S(40 Hz)\|. Output: `plots/d_sweep_*_table.csv`. |
+| d | `pipeline.d_summary` | Sec. 5.1 | For the chosen pair: S_i on every operating point and on the test point, Nyquist plots, summary in `results/results_summary_40hz.txt`. |
+| d | `pipeline.d_thetahat` | Sec. 5.2, "Choice of δθ̂ at 5.9 kg" | Interpolated δθ̂ vs the value fitted to the FRF. Output: `results/thetahat_40hz.txt`. |
 
 Switch steps on or off with `run_a … run_d`.
 
@@ -86,92 +149,94 @@ All sweep settings are in one block of `main.m`:
 ```matlab
 paper_sweep = false;   % false: the two controllers of the paper; true: the whole sweep of the paper
 robust.orderK_list = [16 18];   robust.peak_extra_list = [1000 1500 2000];   robust.eta0_list = 1;
-est.orderK_list    = 16;        est.peak_extra_list    = [2000 3000 4000 5000];
-est.eta0_list      = [0.05 0.1 0.15 0.2];
+pdep.orderK_list   = 16;        pdep.peak_extra_list   = [2000 3000 4000 5000];
+pdep.eta0_list     = [0.05 0.1 0.15 0.2];
 ```
 
-Every combination of the lists is synthesised. Change the lists to sweep other values.
+Every combination of the lists is synthesised; change them to sweep other values.
 
-`peak_extra` sets the W1 peak: `|W1(40 Hz)| = 0.5 + 0.1·peak_extra`, i.e. a target `|S(40 Hz)| ≤ −20 log10(·)`.
+`peak_extra` sets the W1 peak: `|W1(40 Hz)| = 0.5 + 0.1·peak_extra`, so γ ≤ 1 requires `|S0(40 Hz)| ≤ −20 log10(·)`.
 
 | peak_extra | 1000 | 1500 | 2000 | 3000 | 4000 | 5000 |
 |---|---|---|---|---|---|---|
 | W1 peak (dB) | −40 | −44 | −46 | −50 | −52 | −54 |
 
-The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.est`, either by their settings (order, peak in dB, η0) or with `[]` to take the best of the sweep table.
+The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.pdep`, either by their settings (order, peak in dB, η0) or with `[]` to take the best of the sweep table.
 
 ## Configuration of the paper
 
-### Data
+### Data and identification (Sec. 4.1–4.2)
 
 | Setting | Value | Where |
 |---|---|---|
-| Identification name | `expname = 'newsim38l_etfe_nat'` | `main.m` |
-| Identified operating points | 0, 2.1, 3.8 (mass on the left), 7.6 kg | `main.m`, `id_labels` |
-| Test point (not identified) | 5.9 kg on the left, mounted as in the closed-loop tests (`5.9kg_left_test2`) | `main.m`, `test_labels` |
-| Sampling | Ts = 1 ms | dSPACE model |
-| FRF | etfe, lag window 1000, native 0.25 Hz grid, 40 Hz added | `a_frfID` |
+| Channel | common command of the two x-axis proof-mass actuators → payload acceleration (x) | dSPACE model |
+| Sampling time | Ts = 1 ms | dSPACE model |
+| Operating points | m_a = 0, 2.1, 3.8, 7.6 kg (M = 4) | `main.m`, `id_labels` |
+| Test point (not identified) | 5.9 kg, mounted as in the closed-loop tests (`5.9kg_left_test2`) | `main.m`, `test_labels` |
+| Excitation | 50 s linear sine sweep, 1 → 500 Hz | Simulink, `Sweep_amp` 0.5 |
+| FRF | etfe, lag window 1000, 0.25 Hz grid, 40 Hz added | `a_frfID` |
+| Ω_b | 25–75 Hz | `b_lfrID`: `fb_min`, `fb_max` |
+| θ_i | 2.334, 3.477, 4.299, 5.857 | `Data/paper/LFR_*.mat` |
+| θ̄, θ_r | 4.10, 1.76 (≈ 3.8 kg of added mass) | `Data/paper/LFR_*.mat` |
+| c, k | 97.055, 251122 | `Data/paper/LFR_*.mat` |
+| First-mode frequency | 52, 43, 38, 33 Hz | Fig. 6 |
+| Data discarded | below 18 Hz (low coherence) | `main.m`: `f_min` |
+| W2 | pointwise max of \|(R_i − R̄)/R̄\| on Ω_s | `b_lfrID` |
 
-### Identification
-
-| Setting | Value | Where |
-|---|---|---|
-| Plant | `G = G_dm(θ) G_LTI (1 + W2 Δ)`, `P̂ = s²/(θs² + cs + k)` | `b_lftID` |
-| Fit band of G_dm, Ω_b | 25–75 Hz | `b_lftID`: `fmin_dm`, `fmax_dm` |
-| Identified θ_i | 2.334, 3.477, 4.299, 5.857 | `Data/paper/LFT_*.mat` |
-| θ̄, θ_r | 4.095, 1.762 (range θ̄ ± θ_r) | `Data/paper/LFT_*.mat` |
-| c, k | 97.055, 251122 | `Data/paper/LFT_*.mat` |
-| First-mode frequency | 52.2, 42.8, 38.5, 33.0 Hz | `Data/paper/LFT_*.mat` |
-| Synthesis grid | 18–500 Hz, 320 points: 30 log points 18–20 Hz, 270 linear points, 20 extra points at 40 ± 0.25 Hz (0.025 Hz spacing) | `main.m`: `f_min`; `b_lftID`: grid block |
-| W2 | fitted over the residual variation on the grid, from 18 Hz | `b_lftID` |
-
-### Synthesis
+### Synthesis (Sec. 4.3)
 
 | Setting | Robust | Parameter-dependent |
 |---|---|---|
+| LFR | G, eq. (11) | G^θ, eq. (14) with δθ̂ = 0 |
 | Controller order | 16 | 16 |
-| W1 = 0.5 + peak at 40 Hz (ζ_d = 0.001) | −44 dB (`peak_extra` 1500) | −50 dB (`peak_extra` 3000) |
-| η0 (initial size of the parameter set) | 1 (whole identified range) | 0.05 (estimation error \|θ − θ̂\|/θ_r) |
-| Certified η | 1.20 | 0.41 |
-| Multiplier | frequency-dependent D, E | frequency-dependent D, E |
-| Solver | MOSEK, seed 22 | MOSEK, seed 22 |
-| File (`Data/paper/controller/`) | `LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq.mat` | `EST_LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_estfix0_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq.mat` |
+| W1: 0.5 + narrow peak at 40 Hz (ζ_d = 0.001) | −44 dB (`peak_extra` 1500) | −50 dB (`peak_extra` 3000) |
+| η0 | 1 | 0.05 |
+| Certified η | 1.20 | 0.41 (≈ 1.3–1.7 kg of added mass) |
+| Synthesis grid Ω_s | 320 points, 18–500 Hz: 30 log 18–20 Hz, 270 linear, refined to 0.025 Hz within 40 ± 0.25 Hz | same |
+| Multiplier | eq. (15), D and E free at each frequency | same |
+| Solver | MOSEK, seed 22 | same |
 
 - W1 is built in `c_synthesis` (`floor_gain`, `zeta_d`, `zeta_n_ratio`).
 - The IQC settings are in `c_synthesis` (`alpha_PI`, `beta_PI`, `multiplier_type`).
-- A diary of each synthesis, with the same name, is in `Data/paper/diaries/`.
-- The parameter-dependent controller was chosen in the sweep for a modulus margin similar to the robust one (min\|1+L\| ≈ 0.4).
+- Both controllers were selected from the sweep with a similar modulus margin min_ω\|1+L\| ≈ 0.4: gain and phase margins of at least 4.4 dB and 23°.
+- Controller files (`Data/paper/controller/`):
+  - robust: `Krob_LFR_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_order16_40hz_-44db_eta0_1.00_eta_1.20.mat`
+  - parameter-dependent: `Kpdep_LFR_newsim38l_etfe_nat_40hz_fmin18_hyb_d40_theta_order16_40hz_-50db_eta0_0.05_eta_0.41.mat`
+- Each controller's synthesis diary, with the same name, is in `Data/paper/diaries/`.
 
 **Implementation on the board** (`simulink/build_model.m`):
 
 - a first-order 1 Hz high-pass in front of both controllers;
 - `x_command = u/10`;
-- the parameter-dependent controller runs with `u = (1 + dm̂ G_nom) u_K`. The value of dm̂ is:
-  - the identified value at 0, 2.1, 3.8 and 7.6 kg;
+- the parameter-dependent controller runs as u = C u_K with C = 1 + a P22 δθ̂ (eq. (12), (20)). The value of δθ̂ is:
+  - δθ_i at 0, 2.1, 3.8 and 7.6 kg;
   - linearly interpolated in the mass at 5.9 kg.
 
 ### Expected results
 
 `paper_figures` prints these values and flags any difference.
 
+**Table 1**: synthesis results, evaluated on the measured FRFs
+
 | | Robust | Param.-dependent |
 |---|---|---|
 | Certified η | 1.20 | 0.41 |
 | Worst \|S(40 Hz)\| (dB) | −29.2 | −48.1 |
 | Spread at 40 Hz (dB) | 11.6 | 1.9 |
-| min\|1+L\| | 0.42 | 0.40 |
+| min_ω\|1+L\| | 0.42 | 0.40 |
 
-Measured (predicted) \|S(40 Hz)\| in dB, from the sine tests:
+**Table 2**: measured attenuation \|S\| at 40 Hz (dB), predicted value in parentheses
 
 | Added mass | Robust | Param.-dependent |
 |---|---|---|
 | 0 kg | −32.4 (−32.4) | −50.1 (−50.0) |
 | 2.1 kg | −40.6 (−40.3) | −49.5 (−49.0) |
 | 3.8 kg | −40.8 (−40.8) | −48.5 (−48.4) |
-| 5.9 kg (test point) | −31.2 (−31.2) | −46.4 (−46.4) |
+| 5.9 kg (not identified) | −31.2 (−31.2) | −46.4 (−46.4) |
 | 7.6 kg | −29.2 (−29.2) | −48.2 (−48.1) |
 
-Both loops have no encirclement of −1 (N = 0) on every measured FRF. That includes 5.9 kg, where the closest approach is min\|1+L\| = 0.14 (robust) and 0.18 (param.-dependent), near 250 Hz.
+- No Nyquist curve encircles −1, including at 5.9 kg, where min_ω\|1+L\| = 0.14 (robust) and 0.18 (param.-dependent), near 250 Hz.
+- At 5.9 kg the interpolated δθ̂ underestimates the value fitted to the FRF by 0.21 θ_r (about 0.9 kg). This costs 2.2 dB (`d_thetahat`).
 
 ## Data
 
@@ -187,29 +252,32 @@ No controller on/off signal is logged. `paper_figures` (section 6) detects the s
 
 **`Data/raw/identification/gfrf_<mass>_xssweep_id.mat`** (open loop, controller off)
 
-- Linear sine sweep from 1 to 500 Hz in 50 s, `Sweep_amp` 0.5 (Command peak 0.15 V).
+- 50 s linear sine sweep, 1 → 500 Hz, `Sweep_amp` 0.5 (Command peak 0.15 V).
 - `5.9kg_left_test2` is the 5.9 kg test point, mounted as in the closed-loop tests.
 
-**`Data/raw/experiments/`** (test of 16.12.2026; both controllers behind the 1 Hz high-pass)
+**`Data/raw/experiments/`** (16.12.2026; both controllers behind the 1 Hz high-pass)
 
-- `<mass>kg_sine_{rob,paramvar}.mat`: 40 Hz sine disturbance, `TMS_amp` 0.5 (Command amplitude 0.05 V). Open loop first, then the controller is switched on.
-  - \|S(40 Hz)\| = median closed-loop / median open-loop amplitude over 1 s windows.
-- `{0,7.6}kg_sswp_paramvar_rob.mat`: sine sweep as disturbance, `Sweep_amp` 0.1. Three sweeps in order: open loop, parameter-dependent, robust.
-  - \|S\| = H_cl/H_ol.
-- dm̂ used on the board:
+- `<mass>kg_sine_{rob,paramvar}.mat`: 40 Hz sine disturbance, `TMS_amp` 0.5 (Command amplitude 0.05 V). Open loop first, then the controller is switched on. Used for Table 2 and Fig. 10.
+- `{0,7.6}kg_sswp_paramvar_rob.mat`: sine sweep as disturbance, `Sweep_amp` 0.1. Three sweeps: open loop, parameter-dependent, robust (Fig. 11).
+- `3.8kg_sswp_rob_paramvar.mat`: the same at 3.8 kg, in the order open loop, robust, parameter-dependent (mentioned in Sec. 5.2, not plotted).
+- `2.1kg_sswp_newid_or{a,b}.mat`, `7.6kg_sswp_newid.mat`: open-loop sweeps after remounting the 2.1 and 7.6 kg payloads ("Effect of the mounting", Sec. 5.2). They change the FRFs by less than 0.8 dB below 150 Hz. The 7.6 kg one was taken at `Sweep_amp` 0.1.
+- δθ̂ used on the board:
 
   | Mass | 0 kg | 2.1 kg | 3.8 kg | 5.9 kg (interpolated) | 7.6 kg |
   |---|---|---|---|---|---|
-  | dm̂ | −1.7616 | −0.6181 | 0.2040 | 1.0648 | 1.7616 |
+  | δθ̂ | −1 | −0.351 | 0.116 | 0.604 | 1 |
+  | a δθ̂ (`dmhat` block) | −1.7616 | −0.6181 | 0.2040 | 1.0648 | 1.7616 |
 
 **`Data/paper/`** (backup of the results of the paper)
 
-- `GFRF_iddata_newsim38l_etfe_nat.mat`: output of step a. It also holds two more test points that are not used in the paper.
-- `LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40.mat`: output of `b_lftID`.
-- `LFT_..._estfix0.mat`: output of `b_lftEst`.
-- `controller/`: the two controllers (`K_final`, `W1_frd`, `eta`, …).
+- `FRF_newsim38l_etfe_nat.mat`: output of step a. It also holds two more test points that are not used in the paper.
+- `LFR_newsim38l_etfe_nat_40hz_fmin18_hyb_d40.mat`: LFR G, output of `b_lfrID`.
+- `LFR_…_theta.mat`: LFR G^θ, output of `b_lfrTheta`.
+- `controller/`: the two controllers.
 - `diaries/`: the synthesis log of each controller.
 - `figures/`: the figures and `results_tables.tex` as in the paper.
+
+Until `convert_saved_names` is run, these files carry the names of the earlier code (`GFRF_iddata_*`, `LFT_GFRF_GdmGLTIW2opt_*`, `*_controller_*`).
 
 ## Simulink model
 
@@ -219,8 +287,8 @@ No controller on/off signal is logged. `paper_figures` (section 6) detects the s
 
 - loads the controllers from `Data/paper`;
 - adds the high-pass;
-- sets the nominal model and the mass estimate (`mass_kg`);
-- prints |S(40 Hz)| as a check;
+- sets P22 and the estimate δθ̂ (`m_a_test`; block value `dmhat = a·δθ̂`);
+- prints \|S(40 Hz)\| as a check;
 - builds the model with `rti_build2`.
 
-It needs dSPACE RTI and the lab's PRBS toolbox (`genPRBS_freqDiv`, not part of this repository; the PRBS is not used in the paper).
+The model's own workspace names (`Krob`, `Kparvar`, `Gnomnum`/`Gnomden`, `dmhat`) are kept so the `.slx` does not change. The script needs dSPACE RTI and the lab's PRBS toolbox (`genPRBS_freqDiv`, not part of this repository; the PRBS is not used in the paper).

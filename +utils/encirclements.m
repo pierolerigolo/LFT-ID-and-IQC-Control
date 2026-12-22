@@ -1,10 +1,10 @@
-function N = encirclements(K, GFRF, n_interp)
+function N = encirclements(K, Gi, n_interp)
 %ENCIRCLEMENTS Net encirclements of -1 by L = G K on every measured FRF
 %
-%   N = utils.encirclements(K, GFRF)          (n_interp = 5000)
-%   N = utils.encirclements(K, GFRF, n_interp)
+%   N = utils.encirclements(K, Gi)          (n_interp = 5000)
+%   N = utils.encirclements(K, Gi, n_interp)
 %
-%   N(i) = winding of 1 + K*GFRF(i) around 0 over -w_max..w_max (counter-
+%   N(i) = winding of 1 + K*Gi(i) around 0 over -w_max..w_max (counter-
 %   clockwise > 0). With K and the plant stable, the closed loop on FRF i is
 %   stable iff N(i) = 0. Same computation as utils.nyquistcheck: the FRFs are
 %   interpolated on n_interp linear points plus dense points around the
@@ -13,7 +13,7 @@ function N = encirclements(K, GFRF, n_interp)
 %
 arguments
     K
-    GFRF
+    Gi
     n_interp (1,1) double = 5000
 end
     pK = pole(K);
@@ -23,13 +23,13 @@ end
     for q = find(imag(sK) > 0 & zK < 0.05).'
         w_K = [w_K; wn(q) + max(30*max(zK(q), 1e-4)*wn(q), 2*pi*2)*linspace(-1, 1, 4001).']; %#ok<AGROW>
     end
-    nOP = size(GFRF, 2);
+    nOP = size(Gi, 2);
     N = zeros(nOP, 1);
     for i = 1:nOP
-        Gi = GFRF(i);
-        w0 = min(Gi.Frequency);   w1 = max(Gi.Frequency);
+        Gq = Gi(i);
+        w0 = min(Gq.Frequency);   w1 = max(Gq.Frequency);
         w  = unique([linspace(w0, w1, n_interp).'; w_K(w_K >= w0 & w_K <= w1)]);
-        L  = squeeze(freqresp(K, w)).*squeeze(interp(Gi, w).ResponseData);
+        L  = squeeze(freqresp(K, w)).*squeeze(interp(Gq, w).ResponseData);
         L  = L(isfinite(L));
         ph = unwrap(angle(1 + [conj(flipud(L)); L]));
         N(i) = round((ph(end) - ph(1))/(2*pi));

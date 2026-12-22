@@ -1,11 +1,11 @@
-function T = perftable(Ks, names, GFRF, omega_d, opts)
+function T = perftable(Ks, names, Gi, omega_d, opts)
 %PERFTABLE Attenuation |S| at the disturbance frequency on every operating point
 %
-%   T = utils.perftable(Ks, names, GFRF, omega_d)
-%   T = utils.perftable(..., 'realmass', m, 'G_hat', G_hat, 'file', 'plots/x.csv')
+%   T = utils.perftable(Ks, names, Gi, omega_d)
+%   T = utils.perftable(..., 'm_a', m_a, 'G_hat', G_hat, 'file', 'plots/x.csv')
 %
 %   Ks     cell of controllers, names their column labels (string array)
-%   GFRF   measured FRFs, one channel / model per operating point
+%   Gi   measured FRFs, one channel / model per operating point
 %   One row per operating point (plus the nominal model when G_hat is given),
 %   one column per controller: |S(j omega_d)| = |1/(1 + K G_i)| in dB.
 %   The table is printed, written to opts.file (csv, if given) and copied to
@@ -15,25 +15,25 @@ function T = perftable(Ks, names, GFRF, omega_d, opts)
 arguments
     Ks cell
     names string
-    GFRF
+    Gi
     omega_d (1,1) double
-    opts.realmass double = []
+    opts.m_a double = []
     opts.G_hat = []
     opts.file string = ""
     opts.digits (1,1) double = 1
     opts.summary (1,1) logical = true   % add worst / best / mean / spread rows (operating points only)
     opts.verbose (1,1) logical = true   % false: no table in the command window (file still written)
-    opts.GFRFs cell = {}                % optional: one GFRF per controller (e.g. with / without a
-                                        % compensator), same operating points; default GFRF for all
+    opts.Gi_list cell = {}                % optional: one Gi per controller (e.g. with / without a
+                                        % compensator), same operating points; default Gi for all
 end
-    nOP = size(GFRF, 2);          % one operating point per channel (as in the c scripts)
+    nOP = size(Gi, 2);          % one operating point per channel (G_i, or G_i C_i)
     Gw  = zeros(nOP, 1);
     for i = 1:nOP
-        Gw(i) = squeeze(interp(GFRF(i), omega_d).ResponseData);
+        Gw(i) = squeeze(interp(Gi(i), omega_d).ResponseData);
     end
     rows = "OP" + string((1:nOP).');
-    if ~isempty(opts.realmass)
-        rows = rows + " (" + compose("%.2f", opts.realmass(:)) + " kg)";
+    if ~isempty(opts.m_a)
+        rows = rows + " (" + compose("%.2f", opts.m_a(:)) + " kg)";
     end
     if ~isempty(opts.G_hat)
         Gw(end+1) = squeeze(interp(opts.G_hat, omega_d).ResponseData);
@@ -43,8 +43,8 @@ end
     S = zeros(numel(Gw), numel(Ks));
     for j = 1:numel(Ks)
         Gj = Gw;
-        if numel(opts.GFRFs) >= j && ~isempty(opts.GFRFs{j})
-            for i = 1:nOP, Gj(i) = squeeze(interp(opts.GFRFs{j}(i), omega_d).ResponseData); end
+        if numel(opts.Gi_list) >= j && ~isempty(opts.Gi_list{j})
+            for i = 1:nOP, Gj(i) = squeeze(interp(opts.Gi_list{j}(i), omega_d).ResponseData); end
         end
         S(:, j) = mag2db(abs(1./(1 + squeeze(freqresp(Ks{j}, omega_d))*Gj)));
     end

@@ -4,7 +4,7 @@
 %   dSPACE board (rti_build2). The same model was used for the identification sweeps
 %   (Data/raw/identification) and for the closed-loop tests (Data/raw/experiments).
 %   Controllers: Krob (robust) and Kparvar (parameter-dependent, with the compensation
-%   u = (1 + dmhat*G_nom)*u_K), each behind a 1 Hz high-pass; selected in ControlDesk.
+%   u = (1 + a P22 dtheta_hat) u_K), each behind a 1 Hz high-pass; selected in ControlDesk.
 %   Excitation used in the paper (set in ControlDesk): identification sweep Sweep_amp 0.5
 %   (1 -> 500 Hz linear, 50 s), 40 Hz disturbance TMS_amp 0.5, closed-loop sweeps Sweep_amp 0.1.
 %   genPRBS_freqDiv (PRBS signal, not used in the paper) comes from the lab's PRBS toolbox.
@@ -123,34 +123,39 @@ options.XLim = [1 500];
 options.PhaseMatching = 'on';
 options.PhaseMatchingFreq = 1;
 
-%% Controllers of the paper (identification newsim38l: 0 / 2.1 / 3.8 / 7.6 kg, 40 Hz)
-% Krob   : robust controller, u_K = Krob*(Reference_x - Payload_acc1), no mass compensation
-% Kparvar: parameter-dependent controller, u = (1 + dmhat*G_nom)*u_K, u_K = Kparvar*e
-% x_command = (1/10)*u: the loops are S = 1/(1 + Krob*G) and S = 1/(1 + Kparvar*G*(1 + dmhat*G_nom)),
+%% Controllers of the paper (identification: 0 / 2.1 / 3.8 / 7.6 kg, 40 Hz)
+% Workspace names used by the .slx blocks: Krob, Kparvar (controllers), Gnomnum/Gnomden (P22, block
+% "Nominal 2nd Order Model") and dmhat (block "dmhat"). Paper notation:
+%   robust K           : u = K e,                                 e = Reference_x - Payload_acc1
+%   param.-dependent K : u = C u_K, u_K = K e, C = 1 + a P22 dtheta_hat (eq. (12), (20)), a = theta_r,
+%                        so the block value is dmhat = a*dtheta_hat
+% x_command = u/10: the loops are S = 1/(1 + K G) and S = 1/(1 + K G C) (Fig. 7),
 % G = 0.1*(x_command -> Payload_acc1), the convention of the identification and of the synthesis.
 % datadir: Data/paper (the files of the paper) or Data (your own run of main.m)
 repo    = fullfile(fileparts(mfilename('fullpath')), '..');
 datadir = fullfile(repo, 'Data', 'paper');
 fprintf('Data folder: %s\n', datadir);
-iddir   = datadir;
-expname = 'newsim38l_etfe_nat';
-lftname = 'LFT_GFRF_GdmGLTIW2opt_newsim38l_etfe_nat_40hz_fmin18_hyb_d40';   % b_lftID (G_dm, G_nom)
-estname = [lftname, '_estfix0'];                                            % b_lftEst (dm_i)
-fn_ro   = [lftname, '_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq'];
-fn_pv   = ['EST_', estname, '_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq'];
-f_design = 40;          % Hz, disturbance frequency of the controllers (TMS_freq1 below)
+if ~isempty(dir(fullfile(datadir, 'GFRF_iddata_*.mat')))   % saved with the names of the earlier code
+    error('build_model: %s holds old-format files: run convert_saved_names once first (repository root)', datadir);
+end
+expname    = 'newsim38l_etfe_nat';
+lfr        = ['LFR_', expname, '_40hz_fmin18_hyb_d40'];        % b_lfrID output (G)
+lfr_theta  = [lfr, '_theta'];                                    % b_lfrTheta output (G^theta)
+file_Krob  = ['Krob_',  lfr,       '_order16_40hz_-44db_eta0_1.00_eta_1.20'];
+file_Kpdep = ['Kpdep_', lfr_theta, '_order16_40hz_-50db_eta0_0.05_eta_0.41'];
+f_design   = 40;        % Hz, attenuation frequency of the controllers (TMS_freq1 below)
 
-rosave = load(fullfile(iddir, 'controller', [fn_ro, '.mat']));
-pvsave = load(fullfile(iddir, 'controller', [fn_pv, '.mat']));
-% robust : order 16, W1 -44 dB, eta 1.20: worst |S(40 Hz)| -29.2 dB, min|1+L| 0.42
-% EST    : order 16, W1 -50 dB, eta0 0.05, eta 0.41: worst |S(40 Hz)| -48.1 dB, min|1+L| 0.40
-Kname = ["Krob", "Kparvar"];   Klist = {rosave.K_final, pvsave.K_final};
-Kttl  = ["robust (order " + rosave.orderK + ", eta " + compose("%.2f", rosave.eta) + ")", ...
-         "EST (order " + pvsave.orderK + ", eta " + compose("%.2f", pvsave.eta) + ")"];
+Krob_s  = load(fullfile(datadir, 'controller', [file_Krob,  '.mat']));
+Kpdep_s = load(fullfile(datadir, 'controller', [file_Kpdep, '.mat']));
+% robust          : order 16, W1 -44 dB, eta 1.20: worst |S(40 Hz)| -29.2 dB, min|1+L| 0.42
+% param.-dependent: order 16, W1 -50 dB, eta0 0.05, eta 0.41: worst |S(40 Hz)| -48.1 dB, min|1+L| 0.40
+Kname = ["Krob", "Kparvar"];   Klist = {Krob_s.K, Kpdep_s.K};
+Kttl  = ["robust (order " + Krob_s.orderK + ", eta " + compose("%.2f", Krob_s.eta) + ")", ...
+         "param.-dependent (order " + Kpdep_s.orderK + ", eta " + compose("%.2f", Kpdep_s.eta) + ")"];
 % High-pass in front of the controllers (implementation, not in the synthesis): the plant has no
-% DC gain (accelerometer), so a slow controller mode (Kparvar: almost an integrator) integrates the
-% sensor offset and pins the PMA at V_sat (test 16.12, 3.8 kg). hp_fc = 0: off. ~1 Hz: +1.4 deg
-% of phase at 40 Hz, +3 deg at 18 Hz, gain unchanged; the |S| checks below include it
+% DC gain (accelerometer), so a slow controller mode (almost an integrator) integrates the sensor
+% offset and pins the PMA at V_sat. hp_fc = 0: off. 1 Hz: +1.4 deg of phase at 40 Hz, +3 deg at
+% 18 Hz, gain unchanged; the |S| checks below include it
 hp_fc = 1;              % Hz (0 = off), first-order high-pass s/(s + 2*pi*hp_fc)
 hp_on = [true true];    % applied to [Krob, Kparvar]
 if hp_fc > 0
@@ -168,49 +173,49 @@ for c = 1:2
     fprintf('%s: %s, %s\n', Kname(c), Kttl(c), st);
 end
 
-% Nominal second order model (block "Nominal 2nd Order Model", EST path only)
-modelsave = load(fullfile(iddir, [lftname, '.mat']), 'Gdmnom');
-[Gnomnum, Gnomden] = tfdata(modelsave.Gdmnom, 'v');
+% Nominal second-order model P22 = P^(theta_bar) (block "Nominal 2nd Order Model")
+L = load(fullfile(datadir, [lfr_theta, '.mat']), 'P22', 'a', 'dtheta_i', 'm_a', 'GiCi', 'Gi', 'Rbar');
+[Gnomnum, Gnomden] = tfdata(L.P22, 'v');
 
-% Mass estimate (block "dmhat", EST path only), in the mass-offset units of the LFT: from the
-% identified operating points, linear in the added mass. Allowed |dm - dmhat| <= eta*dm_bound
-mass_kg  = 7.6;           % added mass on the platform (kg) -> dmhat
-estsave  = load(fullfile(iddir, [estname, '.mat']), 'dm_i', 'realmass', 'dm_bound', 'GFRF', 'GFRF_raw');
-dmhat    = interp1(estsave.realmass, estsave.dm_i, mass_kg, 'linear', 'extrap');
-kg_per_dm = (max(estsave.realmass) - min(estsave.realmass))/(max(estsave.dm_i) - min(estsave.dm_i));
-fprintf('dmhat = %.4f for %.2f kg (mass-estimate error allowed: +/- %.2f kg, eta %.2f)\n', ...
-    dmhat, mass_kg, pvsave.eta*estsave.dm_bound*kg_per_dm, pvsave.eta);
-disp(table(estsave.realmass(:), estsave.dm_i(:), 'VariableNames', {'mass_kg', 'dmhat'}))
+% Parameter estimate (block "dmhat"): dtheta_hat = dtheta_i at an identified mass, linear in the
+% added mass elsewhere. The certified eta allows |theta - theta_hat| <= eta*theta_r
+m_a_test   = 7.6;       % added mass on the platform (kg) -> dtheta_hat
+dtheta_hat = interp1(L.m_a, L.dtheta_i, m_a_test, 'linear', 'extrap');
+dmhat      = L.a*dtheta_hat;                                  % value of the "dmhat" block
+kg_per_dtheta = (max(L.m_a) - min(L.m_a))/(max(L.dtheta_i) - min(L.dtheta_i));
+fprintf('dtheta_hat = %.4f (dmhat = a*dtheta_hat = %.4f) for %.2f kg (estimation error allowed: +/- %.2f kg, eta %.2f)\n', ...
+    dtheta_hat, dmhat, m_a_test, Kpdep_s.eta*kg_per_dtheta, Kpdep_s.eta);
+disp(table(L.m_a(:), L.dtheta_i(:), L.a*L.dtheta_i(:), 'VariableNames', {'m_a_kg', 'dtheta_i', 'dmhat'}))
 
 figure
 pzplot(Klist{:}); legend(Kttl)
 figure
 bode(Klist{:}, options); legend(Kttl)
 
-% checking S at f_design on the measured FRFs of the id (robust: raw, EST: compensated with
-% each operating point's dmhat, as in the synthesis) and on the test points kept out of the id
-% (EST: dmhat of their mass). W1-weighted norm on the synthesis grid
-w_d  = 2*pi*f_design;
-Gn_d = squeeze(freqresp(modelsave.Gdmnom, w_d));
-idsave = load(fullfile(iddir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
-GFRFc  = {estsave.GFRF_raw, estsave.GFRF};   comp = [false true];
-Wsave  = {rosave.W1_frd, pvsave.W1_frd};
+% check: |S(f_design)| on the measured FRFs of the identification (robust: G_i, param.-dependent:
+% G_i C_i with each operating point's own dtheta_hat_i) and on the test points (dtheta_hat of their
+% mass); W1-weighted norm on the W1 grid
+w_d   = 2*pi*f_design;
+P22_d = squeeze(freqresp(L.P22, w_d));
+F     = load(fullfile(datadir, ['FRF_', expname, '.mat']), 'Gi_test', 'm_a_test', 'label_test');
+GC    = {L.Gi, L.GiCi};   comp = [false true];
+W1    = {Krob_s.W1_frd, Kpdep_s.W1_frd};
 for c = 1:2
     Kd = squeeze(freqresp(Klist{c}, w_d));
     fprintf('-- %s\n', Kttl(c));
-    for i = 1:size(GFRFc{c}, 2)
-        Gi = squeeze(interp(GFRFc{c}(i), w_d).ResponseData);
-        fprintf('   |S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, estsave.realmass(i), mag2db(abs(1/(1 + Kd*Gi))));
+    for i = 1:size(GC{c}, 2)
+        Gw = squeeze(interp(GC{c}(i), w_d).ResponseData);
+        fprintf('   |S(%g Hz)| %5.2f kg: %6.1f dB\n', f_design, L.m_a(i), mag2db(abs(1/(1 + Kd*Gw))));
     end
-    for j = 1:numel(idsave.realmass_test)
-        dm_j = comp(c)*interp1(estsave.realmass, estsave.dm_i, idsave.realmass_test(j), 'linear', 'extrap');
-        Gj   = squeeze(interp(idsave.GFRF_test(j), w_d).ResponseData)*(1 + dm_j*Gn_d);
-        fprintf('   |S(%g Hz)| test %s: %6.1f dB\n', f_design, idsave.label_test(j), mag2db(abs(1/(1 + Kd*Gj))));
+    for j = 1:numel(F.m_a_test)
+        dth_j = comp(c)*interp1(L.m_a, L.dtheta_i, F.m_a_test(j), 'linear', 'extrap');
+        Gj    = squeeze(interp(F.Gi_test(j), w_d).ResponseData)*(1 + L.a*dth_j*P22_d);
+        fprintf('   |S(%g Hz)| test %s: %6.1f dB\n', f_design, F.label_test(j), mag2db(abs(1/(1 + Kd*Gj))));
     end
-    W_g = Wsave{c}.Frequency;      % W1 grid, within the measured range
-    W_g = W_g(W_g >= min(GFRFc{c}.Frequency) & W_g <= max(GFRFc{c}.Frequency));
-    G_g = squeeze(interp(GFRFc{c}, W_g).ResponseData).';               % N x nOP
-    fprintf('   ||W1 S||inf (worst operating point) = %.3g\n', max(abs(squeeze(interp(Wsave{c}, W_g).ResponseData)) ./ ...
+    W_g = W1{c}.Frequency;      % W1 grid, within the measured range
+    W_g = W_g(W_g >= min(GC{c}.Frequency) & W_g <= max(GC{c}.Frequency));
+    G_g = squeeze(interp(GC{c}, W_g).ResponseData).';               % N x nOP
+    fprintf('   ||W1 S||inf (worst operating point) = %.3g\n', max(abs(squeeze(interp(W1{c}, W_g).ResponseData)) ./ ...
         min(abs(1 + squeeze(freqresp(Klist{c}, W_g)).*G_g), [], 2)));
 end
 

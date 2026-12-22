@@ -1,10 +1,10 @@
-function T = nyquistcheck(K, GFRF, opts)
+function T = nyquistcheck(K, Gi, opts)
 %NYQUISTCHECK Nyquist plot of L = G K on every operating point, closest point to -1
 %
-%   T = utils.nyquistcheck(K, GFRF)
-%   T = utils.nyquistcheck(K, GFRF, 'G_hat', G_hat, 'realmass', m, 'name', "W2 order 18")
+%   T = utils.nyquistcheck(K, Gi)
+%   T = utils.nyquistcheck(K, Gi, 'G_hat', G_hat, 'm_a', m_a, 'name', "W2 order 18")
 %
-%   GFRF  measured FRFs, one channel per operating point (as in the c scripts)
+%   Gi  measured FRFs, one channel per operating point (G_i, or G_i C_i)
 %   For each operating point (and the nominal model G_hat if given) the
 %   frequency where L(jw) = G(jw) K(jw) is closest to -1 is marked on the
 %   Nyquist plot (full plot and zoom around -1), and returned in T:
@@ -25,13 +25,13 @@ function T = nyquistcheck(K, GFRF, opts)
 %   on n_interp points between their first and last measured frequency (no
 %   extrapolation); K is evaluated exactly on that grid. 'n_interp', 0 = measured grid;
 %   'w', w uses the grid w (rad/s). The grid is always refined around K's narrow poles.
-%   'labels' names the curves (one per channel of GFRF).
+%   'labels' names the curves (one per channel of Gi).
 %
 arguments
     K
-    GFRF
+    Gi
     opts.G_hat = []
-    opts.realmass double = []
+    opts.m_a double = []
     opts.name string = ""
     opts.zoom (1,1) double = 1.5      % half-width of the zoom window around -1
     opts.n_interp (1,1) double = 5000  % FRFs interpolated on this many linear points (0 = measured grid)
@@ -41,14 +41,14 @@ arguments
     opts.verbose (1,1) logical = true  % false: no table in the command window (file still written)
     opts.file string = ""            % if given: <file>.pdf (figure) and <file>.csv (table)
 end
-    nOP = size(GFRF, 2);
+    nOP = size(Gi, 2);
     labels = "OP" + string((1:nOP).');
-    if numel(opts.realmass) == nOP
-        labels = labels + " (" + compose("%.2f", opts.realmass(:)) + " kg)";
+    if numel(opts.m_a) == nOP
+        labels = labels + " (" + compose("%.2f", opts.m_a(:)) + " kg)";
     end
     if numel(opts.labels) == nOP, labels = opts.labels(:); end
     Gs = cell(nOP, 1);
-    for i = 1:nOP, Gs{i} = GFRF(i); end
+    for i = 1:nOP, Gs{i} = Gi(i); end
     if ~isempty(opts.G_hat)
         Gs{end+1} = opts.G_hat;   labels(end+1) = "Nominal";
     end
@@ -73,16 +73,16 @@ end
     ax  = [nexttile(tl), nexttile(tl)];
     for a = ax, hold(a, 'on'); grid(a, 'on'); axis(a, 'equal'); end
     for i = 1:n
-        Gi = Gs{i};
-        w0 = max(min(Gi.Frequency), 2*pi*opts.f_range(1));   w1 = min(max(Gi.Frequency), 2*pi*opts.f_range(2));
+        Gq = Gs{i};
+        w0 = max(min(Gq.Frequency), 2*pi*opts.f_range(1));   w1 = min(max(Gq.Frequency), 2*pi*opts.f_range(2));
         if ~isempty(opts.w),       wg = opts.w(:);
         elseif opts.n_interp > 0,  wg = linspace(w0, w1, opts.n_interp).';
-        else,                      wg = Gi.Frequency;
+        else,                      wg = Gq.Frequency;
         end
         wg = unique([wg(wg >= w0 & wg <= w1); w_K(w_K >= w0 & w_K <= w1)]);   % + K's narrow peaks
-        Gi = interp(Gi, wg);
-        w = Gi.Frequency;
-        L = squeeze(freqresp(K, w)).*squeeze(Gi.ResponseData);
+        Gq = interp(Gq, wg);
+        w = Gq.Frequency;
+        L = squeeze(freqresp(K, w)).*squeeze(Gq.ResponseData);
         ok = isfinite(L);   w = w(ok);   L = L(ok);
         [m_c(i), k] = min(abs(1 + L));
         f_c(i) = w(k)/2/pi;   a_c(i) = rad2deg(angle(L(k)));

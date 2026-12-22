@@ -1,6 +1,6 @@
 %% paper_figures  -  All figures and tables of the paper, from saved results only
 %
-%   Nothing is identified or synthesised here: the script reads the FRFs, LFT models and
+%   Nothing is identified or synthesised here: the script reads the FRFs, LFRs and
 %   controllers (data_dir) and the closed-loop recordings (Data/raw/experiments).
 %   data_dir = 'Data/paper' (default): the exact files of the paper (backup, see README.md)
 %   data_dir = 'Data'                : the outputs of your own run of main.m
@@ -8,13 +8,14 @@
 %   (Ctrl+Enter). Figures: 442 px wide (one column), CMU Serif, LaTeX labels.
 %
 %   Outputs (plots/ and results/):
-%     1  frf_multimodel.pdf   measured FRF of each operating point
-%     2  identification.pdf   identified model vs measured FRFs over Omega_b (top), W2 (bottom)
-%     3  sensitivity.pdf      |S| of both controllers on the measured FRFs (+ 5.9 kg test point)
-%     4  exp_vs_th.pdf        measured vs predicted |S| (closed-loop sweeps, 0 and 7.6 kg)
-%     5  nyquist.pdf          Nyquist plots near -1 (identified points + 5.9 kg)
-%     6  time_on_off.pdf      payload acceleration, controller off -> on, 7.6 kg, 40 Hz
-%     7  results_tables.tex   Table A (synthesis) and Table B (measured / predicted |S(40 Hz)|),
+%     1  frf_multimodel.pdf   Fig. 5   measured FRFs G_i of the four operating points
+%     2  identification.pdf   Fig. 6   identified model vs measured FRFs over Omega_b (top),
+%                                      residual deviation and W2 (bottom)
+%     3  sensitivity.pdf      Fig. 8   S_i of both controllers on the measured FRFs
+%     4  exp_vs_th.pdf        Fig. 11  measured vs predicted sensitivity (0 and 7.6 kg)
+%     5  nyquist.pdf          Fig. 9   Nyquist plots of L_i = K C_i G_i near -1 (+ 5.9 kg)
+%     6  time_on_off.pdf      Fig. 10  payload acceleration at 7.6 kg, controller switched on
+%     7  results_tables.tex   Table 1 (synthesis) and Table 2 (measured / predicted |S(40 Hz)|),
 %                             compared with the values of the paper at the end
 %   The versions of the paper are in Data/paper/figures (reference for a comparison).
 
@@ -35,17 +36,20 @@ H2      = 330;                           % height (px) of a two-panel figure (id
                                          % matched to one tile of it)
 H3      = 290;                           % height (px) of the sensitivity figures (sections 3 and 4),
                                          % one y-label shared by the two tiles
-f_band  = [25 75];                       % identification band Omega_b (Hz): fmin_dm, fmax_dm in +pipeline/b_lftID.m
-lftname = ['LFT_GFRF_GdmGLTIW2opt_', expname, '_', num2str(f_dist), 'hz_fmin', num2str(f_min), '_hyb_d', num2str(f_dist)];   % b_lftID output
-estname = [lftname, '_estfix0'];                                    % b_lftEst output
+f_band  = [25 75];                       % Omega_b (Hz): fb_min, fb_max in +pipeline/b_lfrID.m
+lfr       = ['LFR_', expname, '_', num2str(f_dist), 'hz_fmin', num2str(f_min), '_hyb_d', num2str(f_dist)];   % b_lfrID output (G)
+lfr_theta = [lfr, '_theta'];                                       % b_lfrTheta output (G^theta)
 % controllers of the paper (and of the experiments)
-file_rob = [lftname, '_controller_order16_40hz_-44db_nperfoptiIQC_notconv_etai1.00_etaf1.20_multi_freq'];             % Krob
-file_pd  = ['EST_', estname, '_controller_order16_40hz_-50db_nperfoptiIQC_notconv_etai0.05_etaf0.41_multi_freq'];   % Kparvar
+file_Krob  = ['Krob_',  lfr,       '_order16_40hz_-44db_eta0_1.00_eta_1.20'];   % robust K
+file_Kpdep = ['Kpdep_', lfr_theta, '_order16_40hz_-50db_eta0_0.05_eta_0.41'];   % parameter-dependent K
 test59   = "5.9kg_left_test2";           % a_frfID test point: 5.9 kg mounted as in the sine tests
+if ~isempty(dir(fullfile(data_dir, 'GFRF_iddata_*.mat')))   % saved with the names of the earlier code
+    error('paper_figures: %s holds old-format files: run convert_saved_names(''%s'') once first', data_dir, data_dir);
+end
 
 %% 1. Measured FRF of each operating point (a_frfID output)
-%   Magnitude of the measured FRFs. Shaded: band of the grey-box fit of G_dm (fmin_dm..fmax_dm of
-%   b_lftID). Below f_min: discarded (low coherence, not used in the identification): no patch (one
+%   Magnitude of the measured FRFs. Shaded: Omega_b, band of the grey-box fit of P^ (fb_min..fb_max
+%   of b_lfrID). Below f_min: discarded (low coherence, not used in the identification): no patch (one
 %   shaded band only), curves dotted and faded, solid line at f_min, label. Dashed: attenuation
 %   frequency f_dist. Identified operating points
 %   in colour, test points (kept out of the identification) in black, one line style each.
@@ -53,9 +57,9 @@ show_test = strings(1, 0);               % test points shown (labels of a_frfID)
 f_lim     = [10 500];                    % x-limits (Hz)
 y_lim     = [-50 15];                    % y-limits (dB)
 
-F = load(fullfile(data_dir, ['GFRF_iddata_', expname, '.mat']), ...
-    'GFRF_cell', 'realmass', 'label', 'GFRF_test_cell', 'label_test');
-[~, io] = sort(F.realmass);              % operating points by increasing mass
+F = load(fullfile(data_dir, ['FRF_', expname, '.mat']), ...
+    'Gi_cell', 'm_a', 'label', 'Gi_test_cell', 'label_test');
+[~, io] = sort(F.m_a);              % operating points by increasing mass
 it = find(ismember(F.label_test, show_test));
 missing = setdiff(show_test, F.label_test);
 if ~isempty(missing), warning('paper_figures: test point(s) %s not in the FRF file', strjoin(missing, ', ')); end
@@ -71,10 +75,10 @@ curves = [num2cell(io(:)); num2cell(-it(:))];   % > 0: identified point, < 0: te
 for c = 1:numel(curves)
     k = curves{c};
     if k > 0
-        G = F.GFRF_cell{k};   lc = color(c, :);   ls = '-';
-        name = sprintf('%g kg', F.realmass(k));
+        G = F.Gi_cell{k};   lc = color(c, :);   ls = '-';
+        name = sprintf('%g kg', F.m_a(k));
     else
-        G = F.GFRF_test_cell{-k};   lc = [0 0 0];   ls = tsty(mod(c - numel(io) - 1, 3) + 1);
+        G = F.Gi_test_cell{-k};   lc = [0 0 0];   ls = tsty(mod(c - numel(io) - 1, 3) + 1);
         name = sprintf('%g kg (test)', str2double(regexp(F.label_test(-k), '^[\d.]+', 'match', 'once')));
     end
     f = G.Frequency/2/pi;   Hdb = mag2db(abs(squeeze(G.ResponseData)));   Hdb = Hdb(:);
@@ -99,18 +103,18 @@ exportgraphics(gcf, fullfile('plots', 'frf_multimodel.pdf'), 'ContentType', 'vec
 
 %% 2. Identification: identified LFR vs data, residual variation and W2
 %   Top    : measured FRF of each operating point (dashed, faded) and the identified grey-box model
-%            at its identified mass theta_i (Gdm of b_lftID), solid, same colour; band Omega_b shaded.
+%            at its identified theta_i (Pd_i of b_lfrID), solid, same colour; band Omega_b shaded.
 %            Above each model peak: its natural frequency sqrt(k/theta_i)/(2 pi), integer Hz, same colour.
-%   Bottom : relative residual |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/G_dm(theta_i)
-%            (GLTI), Rbar = mean of the R_i (GLTImean), and |W2| (thick dashed). Below f_min:
+%   Bottom : relative deviation |(R_i - Rbar)/Rbar| of each operating point, R_i = G_i/P^d(theta_i)
+%            (eq. (8)), Rbar = average of the R_i, and |W2| (thick dashed). Below f_min:
 %            discarded as in section 1 (residuals dotted and faded, line at f_min, label).
 %            Band Omega_b shaded in both tiles.
-%   All variables come from the b_lftID output (lftname). Output: plots/identification.pdf
+%   All variables come from the b_lfrID output (lfr). Output: plots/identification.pdf
 f_top = [15 120];       % x-limits of the top tile (Hz)
 f_bot = [10 500];       % x-limits of the bottom tile (Hz)
 
-L = load(fullfile(data_dir, [lftname, '.mat']), 'GFRF_cell', 'Gdm', 'GLTI', 'GLTImean', 'W2frd', 'realmass');
-[~, ops] = sort(L.realmass);   % by increasing mass (colours as in section 1)
+L = load(fullfile(data_dir, [lfr, '.mat']), 'Gi_cell', 'Pd_i', 'Ri', 'Rbar', 'W2_frd', 'm_a');
+[~, ops] = sort(L.m_a);   % by increasing mass (colours as in section 1)
 
 figure('position', [969, 593, W, H2]);
 color = orderedcolors("gem");
@@ -121,23 +125,23 @@ ax1 = nexttile; hold on
 w_id = 2*pi*logspace(log10(f_top(1)), log10(f_top(2)), 600);   % model evaluated on a fine grid
 for c = 1:numel(ops)
     i = ops(c);
-    utils.magplot(L.GFRF_cell{i}, 'Color', [color(c, :) .6], 'LineWidth', 0.75, 'LineStyle', '--', 'HandleVisibility', 'off');
-    utils.magplot(frd(L.Gdm(i), w_id), 'Color', color(c, :), 'LineStyle', '-', 'LineWidth', 1, ...
+    utils.magplot(L.Gi_cell{i}, 'Color', [color(c, :) .6], 'LineWidth', 0.75, 'LineStyle', '--', 'HandleVisibility', 'off');
+    utils.magplot(frd(L.Pd_i(i), w_id), 'Color', color(c, :), 'LineStyle', '-', 'LineWidth', 1, ...
         'HandleVisibility', 'off');
 end
 plot(nan, nan, 'Color', [0.4 0.4 0.4], 'LineWidth', 0.75, 'LineStyle', '--', 'DisplayName', '$G_i(j\omega)$');   % grey: legends do not always render alpha
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1, 'LineStyle', '-', ...
     'DisplayName', '$\hat{P}_d(j\omega,\mbox{\boldmath$\rho$},\theta_i)$');
-% natural frequency of each identified model, f_i = sqrt(k/theta_i)/(2 pi) (poles of Gdm(i)), written
+% natural frequency of each identified model, f_i = sqrt(k/theta_i)/(2 pi) (poles of Pd_i(i)), written
 % above its peak in the curve's colour (a label is moved up if it overlaps the previous one)
 f_nat = zeros(1, numel(ops));   hf = gobjects(1, numel(ops));
 for c = 1:numel(ops)
-    f_nat(c) = min(damp(L.Gdm(ops(c))))/2/pi;
-    pk = mag2db(abs(squeeze(freqresp(L.Gdm(ops(c)), 2*pi*f_nat(c)))));
+    f_nat(c) = min(damp(L.Pd_i(ops(c))))/2/pi;
+    pk = mag2db(abs(squeeze(freqresp(L.Pd_i(ops(c)), 2*pi*f_nat(c)))));
     hf(c) = text(f_nat(c), pk + 1, sprintf('%.0f', f_nat(c)), 'Color', color(c, :), ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Interpreter', 'latex');
 end
-fprintf('identification: natural frequencies %s Hz (%s kg)\n', mat2str(f_nat, 3), mat2str(L.realmass(ops)));
+fprintf('identification: natural frequencies %s Hz (%s kg)\n', mat2str(f_nat, 3), mat2str(L.m_a(ops)));
 xlim(f_top)
 yl = [-40 20];   % y-limits of the top tile (fixed: the frequency labels must fit below 20 dB)
 hb = fill([f_band(1) f_band(2) f_band(2) f_band(1)], [yl(1) yl(1) yl(2) yl(2)], [0.5 0.5 0.5], ...
@@ -150,25 +154,25 @@ lg1 = legend('Interpreter', 'latex', 'Location', 'south');
 ax2 = nexttile; hold on
 for c = 1:numel(ops)
     i = ops(c);
-    utils.magplot((L.GLTI(1, i) - L.GLTImean)/L.GLTImean, 'Color', color(c, :), 'LineWidth', 0.75, ...
+    utils.magplot((L.Ri(1, i) - L.Rbar)/L.Rbar, 'Color', color(c, :), 'LineWidth', 0.75, ...
         'HandleVisibility', 'off');
 end
-% below f_min (discarded, as in section 1): GLTI, GLTImean and W2 exist only from f_min up (b_lftID
-% grid). The residuals there are recomputed from the measured FRFs and Gdm on the FRF grid
+% below f_min (discarded, as in section 1): Ri, Rbar and W2 exist only from f_min up (b_lfrID
+% grid). The residuals there are recomputed from the measured FRFs and Pd_i on the FRF grid
 % (f <= f_min), dotted and faded; W2 is not defined there
-fL = L.GFRF_cell{ops(1)}.Frequency;   mL = fL <= 2*pi*f_min;
+fL = L.Gi_cell{ops(1)}.Frequency;   mL = fL <= 2*pi*f_min;
 R  = zeros(nnz(mL), numel(ops));
 for c = 1:numel(ops)
     i = ops(c);
-    Gi = squeeze(L.GFRF_cell{i}.ResponseData);   Gd = squeeze(freqresp(L.Gdm(i), fL(mL)));
-    R(:, c) = Gi(mL)./Gd(:);
+    Gw = squeeze(L.Gi_cell{i}.ResponseData);   Gd = squeeze(freqresp(L.Pd_i(i), fL(mL)));
+    R(:, c) = Gw(mL)./Gd(:);
 end
 Rbar = mean(R, 2);
 for c = 1:numel(ops)
     plot(fL(mL)/2/pi, mag2db(abs((R(:, c) - Rbar)./Rbar)), 'Color', [color(c, :) 0.5], 'LineStyle', ':', ...
         'LineWidth', 1, 'HandleVisibility', 'off');
 end
-utils.magplot(L.W2frd, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'HandleVisibility', 'off');
+utils.magplot(L.W2_frd, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'HandleVisibility', 'off');
 plot(nan, nan, '-', 'Color', [0 0 0], 'LineWidth', 0.75, 'DisplayName', '$|(R_i-\bar{R})/\bar{R}|$');
 plot(nan, nan, 'Color', [0 0 0], 'LineWidth', 1.5, 'LineStyle', '--', 'DisplayName', '$|W_2|$');
 xlim(f_bot); xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)'); grid on
@@ -206,66 +210,66 @@ end
 exportgraphics(gcf, fullfile('plots', 'identification.pdf'), 'ContentType', 'vector')
 
 %% 3. Sensitivity |S| = |1/(1 + K G_i)| of both controllers on the measured FRFs
-%   Top: robust controller on the raw FRFs (no compensation). Bottom: parameter-dependent (EST)
-%   controller on the FRFs compensated with each operating point's own dmhat (b_lftEst GFRF), as on
+%   S_i = 1/(1 + G_i C_i K) (Fig. 7). Top: robust controller, C_i = 1. Bottom: parameter-dependent
+%   controller, C_i = 1 + a P22 dtheta_hat_i with each operating point's own estimate (GiCi), as on
 %   the board. Background: W1^-1 (grey, thick solid); nominal plant of each synthesis (black dashed).
-%   Test points (a_frfID, kept out of the identification): black, one line style each; EST
-%   compensated with dmhat interpolated at their mass. The 1 Hz high-pass of the board is not
+%   Test points (a_frfID, kept out of the identification): black, one line style each;
+%   param.-dependent with dtheta_hat interpolated at their mass. The 1 Hz high-pass of the board is not
 %   included (+1.4 deg at 40 Hz). Height H3, one shared y-label. Output: plots/sensitivity.pdf
 show_test3 = strings(1, 0);   % test points shown (labels of a_frfID); strings(1, 0) = none
 
 omega_d = 2*pi*f_dist;
-E = load(fullfile(data_dir, [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i', 'GLFT', 'Delta');
-GFRF = utils.addfreq(E.GFRF, omega_d);   GFRF_raw = utils.addfreq(E.GFRF_raw, omega_d);   realmass = E.realmass;
-nOP = size(GFRF, 2);
-ROB = load(fullfile(data_dir, 'controller', [file_rob, '.mat']), 'K_final', 'W1_frd');
-PD  = load(fullfile(data_dir, 'controller', [file_pd,  '.mat']), 'K_final', 'W1_frd');
-LR  = load(fullfile(data_dir, [lftname, '.mat']), 'GLFT', 'Delta', 'Gdmnom');
-% test points: raw FRF, and compensated with dmhat interpolated at their mass
+E = load(fullfile(data_dir, [lfr_theta, '.mat']), 'GiCi', 'Gi', 'm_a', 'dtheta_i', 'a', 'G', 'Delta');
+GiCi = utils.addfreq(E.GiCi, omega_d);   Gi = utils.addfreq(E.Gi, omega_d);   m_a = E.m_a;
+nOP = size(GiCi, 2);
+ROB = load(fullfile(data_dir, 'controller', [file_Krob, '.mat']), 'K', 'W1_frd');
+PDEP  = load(fullfile(data_dir, 'controller', [file_Kpdep,  '.mat']), 'K', 'W1_frd');
+LR  = load(fullfile(data_dir, [lfr, '.mat']), 'G', 'Delta', 'P22');
+% test points: G and G C, dtheta_hat interpolated at their mass
 nT = 0;
 if ~isempty(show_test3)
-    I  = load(fullfile(data_dir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
+    I  = load(fullfile(data_dir, ['FRF_', expname, '.mat']), 'Gi_test', 'm_a_test', 'label_test');
     jT = find(ismember(I.label_test, show_test3));   nT = numel(jT);
-    GT_raw = utils.addfreq(I.GFRF_test(1, jT), omega_d);   GT = GT_raw;
-    mT = I.realmass_test(jT);   labT = strrep(string(I.label_test(jT)), "_", " ");
-    dmhatT = interp1(realmass, E.dm_i, mT, 'linear', 'extrap');
-    GnT = squeeze(freqresp(LR.Gdmnom, GT_raw.Frequency));
+    GiT = utils.addfreq(I.Gi_test(1, jT), omega_d);   GiCiT = GiT;
+    mT = I.m_a_test(jT);   labT = strrep(string(I.label_test(jT)), "_", " ");
+    dtheta_hatT = interp1(m_a, E.dtheta_i, mT, 'linear', 'extrap');
+    P22T = squeeze(freqresp(LR.P22, GiT.Frequency));
     for j = 1:nT
-        GT.ResponseData(1, j, :) = squeeze(GT_raw.ResponseData(1, j, :)).*(1 + dmhatT(j)*GnT);
+        GiCiT.ResponseData(1, j, :) = squeeze(GiT.ResponseData(1, j, :)).*(1 + E.a*dtheta_hatT(j)*P22T);
     end
-    panT = {GT_raw; GT};
+    panT = {GiT; GiCiT};
 end
 
 figure('position', [969, 593, W, H3]);
 color = orderedcolors("gem");
 tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
-wplot = unique([GFRF.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
-wplot = wplot(wplot >= min(GFRF.Frequency) & wplot <= max(GFRF.Frequency));
-pan = {ROB.K_final, GFRF_raw;  PD.K_final, GFRF};
-% nominal plants of the syntheses (dm = 0, Delta = 0), on the synthesis grid (from f_min):
-% robust: LFT of b_lftID, EST: LFT of b_lftEst (compensated)
-Gnom = cell(2, 1);
-[nq, np] = size(LR.Delta);   Gnom{1} = LR.GLFT(np+1:end, nq+1:end);
-[nq, np] = size(E.Delta);    Gnom{2} = E.GLFT(np+1:end, nq+1:end);
-W1p  = {ROB.W1_frd, PD.W1_frd};   % performance weights: |S| <= 1/|W1| on the nominal plant
+wplot = unique([GiCi.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
+wplot = wplot(wplot >= min(GiCi.Frequency) & wplot <= max(GiCi.Frequency));
+pan = {ROB.K, Gi;  PDEP.K, GiCi};
+% nominal plants G0 = P22 Rbar of the syntheses (dtheta = 0, Delta2 = 0), on Omega_s (from f_min):
+% G of b_lfrID (robust) and G^theta of b_lfrTheta (param.-dependent)
+G0 = cell(2, 1);
+[nq, np] = size(LR.Delta);   G0{1} = LR.G(np+1:end, nq+1:end);
+[nq, np] = size(E.Delta);    G0{2} = E.G(np+1:end, nq+1:end);
+W1p  = {ROB.W1_frd, PDEP.W1_frd};   % performance weights: |S| <= 1/|W1| on the nominal plant
 tsty = repmat(["--" ":" "-."], 1, nT);   % line style per test point
 labTx = strings(1, nT);
 for j = 1:nT
     labTx(j) = strtrim("$" + compose("%g", mT(j)) + "$ kg " + ...
         strrep(regexprep(labT(j), "^[\d.]+kg\s*", ""), "screwlesstight", "less tight"));
 end
-lab = "$" + compose("%g", realmass(:).') + "$ kg";   lab(realmass == 0) = "$m_a = 0$ kg";   % masses of the id
-[~, ops] = sort(realmass);    % by increasing mass (colours as in sections 1 and 2)
+lab = "$" + compose("%g", m_a(:).') + "$ kg";   lab(m_a == 0) = "$m_a = 0$ kg";   % masses of the id
+[~, ops] = sort(m_a);    % by increasing mass (colours as in sections 1 and 2)
 ax = gobjects(2, 1);
 for t = 1:2
     ax(t) = nexttile; hold on
     utils.magplot(inv(W1p{t}), 'Color', color(nOP+1, :), 'LineStyle', ':', 'LineWidth', 1.75, ...
         'DisplayName', '$W_1^{-1}$');   % background (drawn first): performance bound, solid grey (nominal is dashed)
-    utils.magplot(inv(1 + pan{t, 1}*Gnom{t}), 'Color', [0 0 0], 'LineStyle', '-.', 'LineWidth', 1, 'DisplayName', 'nominal');
+    utils.magplot(inv(1 + pan{t, 1}*G0{t}), 'Color', [0 0 0], 'LineStyle', '-.', 'LineWidth', 1, 'DisplayName', 'nominal');
     for c = 1:nOP
         i  = ops(c);
-        Gi = interp(pan{t, 2}(i), wplot);
-        utils.magplot(inv(1 + pan{t, 1}*Gi), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab(i));
+        Gw = interp(pan{t, 2}(i), wplot);
+        utils.magplot(inv(1 + pan{t, 1}*Gw), 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab(i));
     end
     for j = 1:nT   % test points: black, one line style each
         Gj = interp(panT{t}(j), wplot(wplot >= min(panT{t}.Frequency) & wplot <= max(panT{t}.Frequency)));
@@ -301,32 +305,32 @@ exportgraphics(gcf, fullfile('plots', 'sensitivity.pdf'), 'ContentType', 'vector
 %   from the closed-loop sweeps (same sweep as the disturbance, open loop then the two controllers;
 %   tfestimate, 2 s Hann windows), solid, semi-transparent, behind; 40 Hz sine tests (closed/open amplitude, 1 s windows,
 %   median over the settled part), markers: the sweep under-resolves the 40 Hz notch (0.5 Hz bins).
-%   Predicted: 1/(1 + K*HP*G_i) on the measured FRF of that mass (robust: raw FRF; EST: compensated
-%   with its dmhat, as on the board), HP = 1 Hz high-pass of the board, dashed, opaque, on top.
+%   Predicted: 1/(1 + K*HP*C_i*G_i) on the measured FRF of that mass (robust: C_i = 1;
+%   param.-dependent: C_i with its dtheta_hat_i, as on the board), HP = 1 Hz high-pass of the board, dashed, opaque, on top.
 %   Recordings: Data/raw/experiments (README). Output: plots/exp_vs_th.pdf
 exp_mass   = [0 7.6];                                                        % kg, identified points
 exp_sweep  = ["0kg_sswp_paramvar_rob.mat", "7.6kg_sswp_paramvar_rob.mat"];   % one per mass
-exp_order  = {["open" "est" "robust"], ["open" "est" "robust"]};             % sweeps in each recording
-exp_sine   = {["0kg_sine_rob.mat" "0kg_sine_paramvar.mat"], ["7.6kg_sine_rob.mat" "7.6kg_sine_paramvar.mat"]};   % robust, EST
+exp_order  = {["open" "pdep" "robust"], ["open" "pdep" "robust"]};             % sweeps in each recording
+exp_sine   = {["0kg_sine_rob.mat" "0kg_sine_paramvar.mat"], ["7.6kg_sine_rob.mat" "7.6kg_sine_paramvar.mat"]};   % robust, param.-dependent
 hp_fc      = 1;                                                              % high-pass of the board (Hz)
 
 omega_d = 2*pi*f_dist;
-E   = load(fullfile(data_dir, [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass');
-ROB = load(fullfile(data_dir, 'controller', [file_rob, '.mat']), 'K_final');
-PD  = load(fullfile(data_dir, 'controller', [file_pd,  '.mat']), 'K_final');
-Ts  = ROB.K_final.Ts;
+E   = load(fullfile(data_dir, [lfr_theta, '.mat']), 'GiCi', 'Gi', 'm_a');
+ROB = load(fullfile(data_dir, 'controller', [file_Krob, '.mat']), 'K');
+PDEP  = load(fullfile(data_dir, 'controller', [file_Kpdep,  '.mat']), 'K');
+Ts  = ROB.K.Ts;
 HP  = 1;   if hp_fc > 0, HP = c2d(tf([1 0], [1 2*pi*hp_fc]), Ts, 'tustin'); end
-Kb  = {ROB.K_final*HP, PD.K_final*HP};                % robust, EST, as on the board
-[~, ops] = sort(E.realmass);                          % colours as in sections 1-3 (by increasing mass)
+Kb  = {ROB.K*HP, PDEP.K*HP};                % robust, param.-dependent, as on the board
+[~, ops] = sort(E.m_a);                          % colours as in sections 1-3 (by increasing mass)
 color = orderedcolors("gem");
 
 nM = numel(exp_mass);
 Smeas = cell(nM, 2);   Ssine = nan(nM, 2);   Gc = cell(nM, 2);   cidx = zeros(1, nM);
 for k = 1:nM
-    i = find(abs(E.realmass - exp_mass(k)) < 1e-6, 1);
+    i = find(abs(E.m_a - exp_mass(k)) < 1e-6, 1);
     if isempty(i), error('paper_figures: %g kg is not an identified operating point', exp_mass(k)); end
     cidx(k) = find(ops == i);
-    Gc{k, 1} = utils.addfreq(E.GFRF_raw(i), omega_d);   Gc{k, 2} = utils.addfreq(E.GFRF(i), omega_d);
+    Gc{k, 1} = utils.addfreq(E.Gi(i), omega_d);   Gc{k, 2} = utils.addfreq(E.GiCi(i), omega_d);
     % sweeps: segments of nonzero command separated by > 1 s
     fsw = fullfile(exp_dir, exp_sweep(k));
     R = load(fsw);   vn = fieldnames(R);   t = R.(vn{1}).X.Data(:);   fs = 1/median(diff(t));
@@ -339,7 +343,7 @@ for k = 1:nM
         [H{sg}, fS] = tfestimate(d(kk), y(kk), hann(nfft), nfft/2, nfft, fs);
     end
     Hol = H{exp_order{k} == "open"};
-    Smeas{k, 1} = H{exp_order{k} == "robust"}./Hol;   Smeas{k, 2} = H{exp_order{k} == "est"}./Hol;
+    Smeas{k, 1} = H{exp_order{k} == "robust"}./Hol;   Smeas{k, 2} = H{exp_order{k} == "pdep"}./Hol;
     % 40 Hz sines: amplitude at f_dist in 1 s windows, closed / open loop
     for c = 1:2
         [ys, ds, us] = utils.loadexp(fullfile(exp_dir, exp_sine{k}(c)));
@@ -360,7 +364,7 @@ figure('position', [969, 593, W, H3]);
 tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = gobjects(2, 1);
 mS = fS >= 10 & fS <= 500;
-ctrlname = ["robust" "EST"];
+ctrlname = ["robust" "param.-dependent"];
 for c = 1:2
     ax(c) = nexttile; hold on
     for k = 1:nM
@@ -406,8 +410,8 @@ exportgraphics(gcf, fullfile('plots', 'exp_vs_th.pdf'), 'ContentType', 'vector')
 
 %% 5. Nyquist plots near -1: stability margin on every measured FRF (identified points + 5.9 kg)
 %   L_i = K C_i G_i on the measured FRFs, positive frequencies (10-500 Hz), zoomed on the critical
-%   point. Left: robust (C_i = 1, raw FRF). Right: parameter-dependent (C_i = 1 + dmhat_i Gnom: FRF
-%   compensated with its dmhat, b_lftEst GFRF; 5.9 kg with dmhat interpolated at its mass, as on the
+%   point. Left: robust (C_i = 1). Right: parameter-dependent (C_i = 1 + a P22 dtheta_hat_i: GiCi of
+%   b_lfrTheta; 5.9 kg with dtheta_hat interpolated at its mass, as on the
 %   board). Grey dashed circle: |1 + L| = m_ref around -1 (modulus margin of the design choice).
 %   5.9 kg: closest point to -1 marked, with its distance min|1+L| written above the segment.
 %   No high-pass (as the tables, d_summary). Grid of utils.nyquistcheck: the FRFs interpolated on
@@ -423,26 +427,26 @@ tol_draw = 0.003;                % drawn curves: only the part in the zoom windo
                                  % apart (~0.2 px; utils.thinpath, smaller pdf). Margins/N on the full grid
 
 omega_d = 2*pi*f_dist;
-E   = load(fullfile(data_dir, [estname, '.mat']), 'GFRF', 'GFRF_raw', 'realmass', 'dm_i');
-LR  = load(fullfile(data_dir, [lftname, '.mat']), 'Gdmnom');
-I   = load(fullfile(data_dir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
-ROB = load(fullfile(data_dir, 'controller', [file_rob, '.mat']), 'K_final');
-PD  = load(fullfile(data_dir, 'controller', [file_pd,  '.mat']), 'K_final');
+E   = load(fullfile(data_dir, [lfr_theta, '.mat']), 'GiCi', 'Gi', 'm_a', 'dtheta_i', 'a');
+LR  = load(fullfile(data_dir, [lfr, '.mat']), 'P22');
+I   = load(fullfile(data_dir, ['FRF_', expname, '.mat']), 'Gi_test', 'm_a_test', 'label_test');
+ROB = load(fullfile(data_dir, 'controller', [file_Krob, '.mat']), 'K');
+PDEP  = load(fullfile(data_dir, 'controller', [file_Kpdep,  '.mat']), 'K');
 jT  = find(I.label_test == test5, 1);
 if isempty(jT), error('paper_figures: test point %s not in the FRF file', test5); end
-GT_raw = I.GFRF_test(1, jT);   mT = I.realmass_test(jT);
-dmhatT = interp1(E.realmass, E.dm_i, mT, 'linear');
-GT = GT_raw;
-GT.ResponseData(1, 1, :) = squeeze(GT_raw.ResponseData).*(1 + dmhatT*squeeze(freqresp(LR.Gdmnom, GT_raw.Frequency)));
-fprintf('paper_figures: %s, dmhat interpolated at %g kg = %.4f\n', test5, mT, dmhatT);
+GiT = I.Gi_test(1, jT);   mT = I.m_a_test(jT);
+dtheta_hatT = interp1(E.m_a, E.dtheta_i, mT, 'linear');
+GiCiT = GiT;
+GiCiT.ResponseData(1, 1, :) = squeeze(GiT.ResponseData).*(1 + E.a*dtheta_hatT*squeeze(freqresp(LR.P22, GiT.Frequency)));
+fprintf('paper_figures: %s, dtheta_hat interpolated at %g kg = %.4f\n', test5, mT, dtheta_hatT);
 
 % grid of utils.nyquistcheck: linear over the measured range of G, plus the points around K's poles
 wgrid = @(G, n, wK) unique([linspace(min(G.Frequency), max(G.Frequency), n).'; ...
                             wK(wK >= min(G.Frequency) & wK <= max(G.Frequency))]);
 nenc  = @(L) round(sum(diff(unwrap(angle(1 + [conj(flipud(L(:))); L(:)]))))/(2*pi));   % encirclements of -1 (winding of 1 + L)
-Gs  = {E.GFRF_raw, E.GFRF};   GTs = {GT_raw, GT};   Ks = {ROB.K_final, PD.K_final};
+Gs  = {E.Gi, E.GiCi};   GTs = {GiT, GiCiT};   Ks = {ROB.K, PDEP.K};
 ttl = ["Robust", "Param.-dependent"];
-[~, ops] = sort(E.realmass);
+[~, ops] = sort(E.m_a);
 color = orderedcolors("gem");
 figure('position', [969, 593, W, 240]);
 tl = tiledlayout(1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
@@ -464,10 +468,10 @@ for t = 1:2
         i = ops(c);
         [Li, fL] = Lgrid(Gs{t}(1, i));
         m = fL >= 10;
-        lab = "$" + compose("%g", E.realmass(i)) + "$ kg";
+        lab = "$" + compose("%g", E.m_a(i)) + "$ kg";
         [xd, yd] = utils.thinpath(real(Li(m)), imag(Li(m)), zoom_re, zoom_im, tol_draw);
         hL(t, c) = plot(xd, yd, 'Color', color(c, :), 'LineWidth', 1, 'DisplayName', lab);
-        fprintf('paper_figures: %s, %g kg: min|1+L| = %.2f, N = %d\n', ttl(t), E.realmass(i), min(abs(1 + Li(m))), nenc(Li(m)));
+        fprintf('paper_figures: %s, %g kg: min|1+L| = %.2f, N = %d\n', ttl(t), E.m_a(i), min(abs(1 + Li(m))), nenc(Li(m)));
     end
     [LT, fT] = Lgrid(GTs{t});   m = fT >= 10;
     [xd, yd] = utils.thinpath(real(LT(m)), imag(LT(m)), zoom_re, zoom_im, tol_draw);
@@ -581,72 +585,72 @@ fprintf('time_on_off: figure position [%s], plot box height %.1f px (target %.1f
 exportgraphics(fig, fullfile('plots', 'time_on_off.pdf'), 'ContentType', 'vector')
 
 %% 7. Tables
-E  = load(fullfile(data_dir, [estname, '.mat']), 'GFRF_raw', 'realmass', 'dm_i');
-LR = load(fullfile(data_dir, [lftname, '.mat']), 'Gdmnom', 'GLTImean');
-I  = load(fullfile(data_dir, ['GFRF_iddata_', expname, '.mat']), 'GFRF_test', 'realmass_test', 'label_test');
-ROB = load(fullfile(data_dir, 'controller', [file_rob, '.mat']), 'K_final', 'eta');
-PD  = load(fullfile(data_dir, 'controller', [file_pd,  '.mat']), 'K_final', 'eta');
-K   = {ROB.K_final, PD.K_final};
-realmass = E.realmass(:).';   nOP = numel(realmass);
-[ms, is] = sort(realmass);
-dmhat = @(mass) interp1(ms, E.dm_i(is), mass, 'linear');   % linear in mass (as on the board)
+E  = load(fullfile(data_dir, [lfr_theta, '.mat']), 'Gi', 'm_a', 'dtheta_i', 'a');
+LR = load(fullfile(data_dir, [lfr, '.mat']), 'P22', 'Rbar');
+I  = load(fullfile(data_dir, ['FRF_', expname, '.mat']), 'Gi_test', 'm_a_test', 'label_test');
+ROB = load(fullfile(data_dir, 'controller', [file_Krob, '.mat']), 'K', 'eta');
+PDEP  = load(fullfile(data_dir, 'controller', [file_Kpdep,  '.mat']), 'K', 'eta');
+K   = {ROB.K, PDEP.K};
+m_a = E.m_a(:).';   nOP = numel(m_a);
+[ms, is] = sort(m_a);
+dtheta_hat = @(mass) interp1(ms, E.dtheta_i(is), mass, 'linear');   % linear in mass (as on the board)
 
-% S_i = 1/(1 + G_i C_i K) on the measured FRF G_i, C_i = 1 (robust) or 1 + dmhat_i G_nom (param.-dep.)
-Sfun = @(G, Kc, dm, w) 1./(1 + squeeze(interp(G, w).ResponseData).*(1 + dm*squeeze(freqresp(LR.Gdmnom, w))) ...
+% S_i = 1/(1 + G_i C_i K) on the measured FRF G_i, C_i = 1 (robust) or 1 + a P22 dtheta_hat_i (param.-dep.)
+Sfun = @(G, Kc, dth, w) 1./(1 + squeeze(interp(G, w).ResponseData).*(1 + E.a*dth*squeeze(freqresp(LR.P22, w))) ...
                          .*squeeze(freqresp(Kc, w)));
-dmC = {zeros(1, nOP), E.dm_i(:).'};   % compensation per controller and operating point
+dthC = {zeros(1, nOP), E.dtheta_i(:).'};   % compensation per controller and operating point
 
-% Table A: |S_i(40 Hz)| on the 4 identified points; min |1+L| on the dense grid of utils.nyquistcheck
+% Table 1: |S_i(40 Hz)| on the 4 identified points; min |1+L| on the dense grid of utils.nyquistcheck
 % (5000 points over the FRF range + refinement at K's narrow poles, as d_summary); the value on the
-% synthesis grid f_min..f_max (b_lftID w_lft) is printed for reference: it misses dips between its points
-w_syn = LR.GLTImean.Frequency;                       % synthesis grid of b_lftID (w_lft)
+% synthesis grid Omega_s, f_min..f_max (b_lfrID w_s), is printed for reference: it misses dips between its points
+w_syn = LR.Rbar.Frequency;                       % synthesis grid Omega_s of b_lfrID
 w_syn = w_syn(w_syn >= 2*pi*f_min*(1 - 1e-9) & w_syn <= 2*pi*f_max*(1 + 1e-9));
-GA = utils.addfreq(E.GFRF_raw, omega_d);
+GA = utils.addfreq(E.Gi, omega_d);
 S40 = zeros(2, nOP);   min1pL = zeros(2, nOP);   min1pL_dense = zeros(2, nOP);
 for c = 1:2
     for i = 1:nOP
-        S40(c, i)    = mag2db(abs(Sfun(GA(i), K{c}, dmC{c}(i), omega_d)));
-        min1pL(c, i) = min(abs(1./Sfun(E.GFRF_raw(i), K{c}, dmC{c}(i), w_syn)));
+        S40(c, i)    = mag2db(abs(Sfun(GA(i), K{c}, dthC{c}(i), omega_d)));
+        min1pL(c, i) = min(abs(1./Sfun(E.Gi(i), K{c}, dthC{c}(i), w_syn)));
     end
     % reference: dense grid (5000 points + refinement at K's narrow poles), as in d_summary
-    GC = E.GFRF_raw;   Gn = squeeze(freqresp(LR.Gdmnom, GC.Frequency));
+    GC = E.Gi;   P22F = squeeze(freqresp(LR.P22, GC.Frequency));
     for i = 1:nOP
-        GC.ResponseData(1, i, :) = squeeze(E.GFRF_raw.ResponseData(1, i, :)).*(1 + dmC{c}(i)*Gn);
+        GC.ResponseData(1, i, :) = squeeze(E.Gi.ResponseData(1, i, :)).*(1 + E.a*dthC{c}(i)*P22F);
     end
-    T = utils.nyquistcheck(K{c}, GC, 'realmass', realmass, 'verbose', false);   close(gcf)
+    T = utils.nyquistcheck(K{c}, GC, 'm_a', m_a, 'verbose', false);   close(gcf)
     min1pL_dense(c, :) = T.min_1pL(:).';
 end
-TA = struct('eta', [ROB.eta, PD.eta], 'worst', max(S40, [], 2).', 'spread', (max(S40, [], 2) - min(S40, [], 2)).', ...
+TA = struct('eta', [ROB.eta, PDEP.eta], 'worst', max(S40, [], 2).', 'spread', (max(S40, [], 2) - min(S40, [], 2)).', ...
             'min1pL', min(min1pL_dense, [], 2).');
-fprintf('\nTable A (synthesis grid: %d points, %g-%g Hz)\n', numel(w_syn), w_syn(1)/2/pi, w_syn(end)/2/pi);
+fprintf('\nTable 1 (synthesis grid: %d points, %g-%g Hz)\n', numel(w_syn), w_syn(1)/2/pi, w_syn(end)/2/pi);
 fprintf('   %-10s %12s %12s\n', 'mass (kg)', 'Robust', 'Param.-dep.');
 for i = 1:nOP
-    fprintf('   %-10g |S(40)| %6.1f dB %6.1f dB   min|1+L| %.3f %.3f (dense grid %.3f %.3f)\n', realmass(i), ...
+    fprintf('   %-10g |S(40)| %6.1f dB %6.1f dB   min|1+L| %.3f %.3f (dense grid %.3f %.3f)\n', m_a(i), ...
         S40(1, i), S40(2, i), min1pL(1, i), min1pL(2, i), min1pL_dense(1, i), min1pL_dense(2, i));
 end
 fprintf('   min|1+L| (table, dense grid): %.3f / %.3f; on the synthesis grid: %.3f / %.3f\n', ...
     min(min1pL_dense, [], 2), min(min1pL, [], 2));
 
-% Table B: measured (sine tests) and predicted |S(40 Hz)|
+% Table 2: measured (sine tests) and predicted |S(40 Hz)|
 massB  = [0 2.1 3.8 5.9 7.6];
 nameB  = ["0~kg", "2.1~kg", "3.8~kg", "5.9~kg$^\dagger$", "7.6~kg"];
 sfile  = ["_sine_rob.mat", "_sine_paramvar.mat"];
 jT = find(ismember(string(I.label_test), test59));
-if isempty(jT), error('paper_figures: test point %s not in GFRF_iddata_%s', test59, expname); end
-GT = utils.addfreq(I.GFRF_test(1, jT), omega_d);
+if isempty(jT), error('paper_figures: test point %s not in FRF_%s', test59, expname); end
+G59 = utils.addfreq(I.Gi_test(1, jT), omega_d);   % 5.9 kg, mounted as in the test
 meas = nan(numel(massB), 2);   pred = meas;   Aol = meas;   Acl = meas;
 for r = 1:numel(massB)
-    i = find(abs(realmass - massB(r)) < 1e-6, 1);
+    i = find(abs(m_a - massB(r)) < 1e-6, 1);
     for c = 1:2
         [meas(r, c), Aol(r, c), Acl(r, c)] = sineS(fullfile(exp_dir, sprintf('%gkg%s', massB(r), sfile(c))), f_dist);
         if ~isempty(i)                                  % identified point: its identified FRF
-            pred(r, c) = mag2db(abs(Sfun(GA(i), K{c}, dmC{c}(i), omega_d)));
-        else                                            % 5.9 kg: test-mount FRF, dmhat interpolated
-            pred(r, c) = mag2db(abs(Sfun(GT, K{c}, (c == 2)*dmhat(massB(r)), omega_d)));
+            pred(r, c) = mag2db(abs(Sfun(GA(i), K{c}, dthC{c}(i), omega_d)));
+        else                                            % 5.9 kg: test-mount FRF, dtheta_hat interpolated
+            pred(r, c) = mag2db(abs(Sfun(G59, K{c}, (c == 2)*dtheta_hat(massB(r)), omega_d)));
         end
     end
 end
-fprintf('\nTable B: measured 20 log10(A_on/A_off) (sine tests), predicted 20 log10|S_i(40 Hz)|\n');
+fprintf('\nTable 2: measured 20 log10(A_on/A_off) (sine tests), predicted 20 log10|S_i(40 Hz)|\n');
 fprintf('   A = 2|mean(y e^{-j w t})| in 1 s windows (40 periods), median over the controller-off windows\n');
 fprintf('   (disturbance on, std(u) < 1e-4) and the settled controller-on windows (std(u) > 1e-2, first 2 and last dropped)\n');
 for r = 1:numel(massB)
@@ -657,7 +661,7 @@ fprintf('   (7.6 kg, section 6 windows: %.1f / %.1f dB)\n', mag2db(A76(:, 2)./A7
 
 % LaTeX
 fid = fopen(fullfile('results', 'results_tables.tex'), 'w');
-fprintf(fid, '%% Table A (tab:synthesis) and Table B (tab:experiment): paper_figures.m\n');
+fprintf(fid, '%% Table 1 (tab:synthesis) and Table 2 (tab:experiment): paper_figures.m\n');
 fprintf(fid, '\\begin{tabular}{lcc}\n    \\hline\n     & Robust & Param.-dependent \\\\\n    \\hline\n');
 fprintf(fid, '    Certified $\\eta$ & %s & %s \\\\\n', num(TA.eta(1), 2), num(TA.eta(2), 2));
 fprintf(fid, '    Worst $|S(40\\,\\mathrm{Hz})|$ (dB) & %s & %s \\\\\n', num(TA.worst(1), 1), num(TA.worst(2), 1));
@@ -674,17 +678,17 @@ fclose(fid);
 fprintf('\n');   type(fullfile('results', 'results_tables.tex'))
 
 %% Check against the values printed in the paper
-paperA = [1.20 0.41; -29.2 -48.1; 11.6 1.9; 0.42 0.40];
-newA   = [round(TA.eta, 2); round(TA.worst, 1); round(TA.spread, 1); round(TA.min1pL, 2)];
-rowA   = ["eta", "worst |S(40)|", "spread", "min|1+L|"];
-paperB = cat(3, [-32.4 -50.1; -40.6 -49.5; -40.8 -48.5; -31.2 -46.4; -29.2 -48.2], ...   % measured
+paperT1 = [1.20 0.41; -29.2 -48.1; 11.6 1.9; 0.42 0.40];
+newT1   = [round(TA.eta, 2); round(TA.worst, 1); round(TA.spread, 1); round(TA.min1pL, 2)];
+rowT1   = ["eta", "worst |S(40)|", "spread", "min|1+L|"];
+paperT2 = cat(3, [-32.4 -50.1; -40.6 -49.5; -40.8 -48.5; -31.2 -46.4; -29.2 -48.2], ...   % measured
                 [-32.4 -50.0; -40.3 -49.0; -40.8 -48.4; -31.2 -46.4; -29.2 -48.1]);      % predicted
-newB   = cat(3, round(meas, 1), round(pred, 1));
+newT2   = cat(3, round(meas, 1), round(pred, 1));
 fprintf('\nDifferences from the paper:\n');   nd = 0;
-for q = 1:size(paperA, 1)
+for q = 1:size(paperT1, 1)
     for c = 1:2
-        if abs(newA(q, c) - paperA(q, c)) > 1e-9
-            fprintf('   Table A %s, %s: paper %g, now %g\n', rowA(q), lab76(c), paperA(q, c), newA(q, c));   nd = nd + 1;
+        if abs(newT1(q, c) - paperT1(q, c)) > 1e-9
+            fprintf('   Table 1 %s, %s: paper %g, now %g\n', rowT1(q), lab76(c), paperT1(q, c), newT1(q, c));   nd = nd + 1;
         end
     end
 end
@@ -692,8 +696,8 @@ kind = ["measured", "predicted"];
 for r = 1:numel(massB)
     for c = 1:2
         for q = 1:2
-            if abs(newB(r, c, q) - paperB(r, c, q)) > 1e-9
-                fprintf('   Table B %g kg %s %s: paper %.1f, now %.1f\n', massB(r), lab76(c), kind(q), paperB(r, c, q), newB(r, c, q));
+            if abs(newT2(r, c, q) - paperT2(r, c, q)) > 1e-9
+                fprintf('   Table 2 %g kg %s %s: paper %.1f, now %.1f\n', massB(r), lab76(c), kind(q), paperT2(r, c, q), newT2(r, c, q));
                 nd = nd + 1;
             end
         end

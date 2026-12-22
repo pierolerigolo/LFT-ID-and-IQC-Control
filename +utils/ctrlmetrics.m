@@ -1,10 +1,10 @@
-function T = ctrlmetrics(Ks, names, GFRF, W1, omega_d, opts)
+function T = ctrlmetrics(Ks, names, Gi, W1, omega_d, opts)
 %CTRLMETRICS Comparison metrics of controllers on the measured operating points
 %
-%   T = utils.ctrlmetrics(Ks, names, GFRF, W1, omega_d)
+%   T = utils.ctrlmetrics(Ks, names, Gi, W1, omega_d)
 %   T = utils.ctrlmetrics(..., 'file', 'plots/x.csv', 'S_notch_dB', -20)
 %
-%   Ks, names : controllers and their labels;  GFRF: one channel per operating point
+%   Ks, names : controllers and their labels;  Gi: one channel per operating point
 %   W1        : performance weight (frd or lti);  omega_d: disturbance frequency (rad/s)
 %   One row per controller, over the operating points (worst = largest value):
 %     S80_worst_dB / S80_spread_dB : |S(omega_d)| worst and max - min across operating points
@@ -22,22 +22,22 @@ function T = ctrlmetrics(Ks, names, GFRF, W1, omega_d, opts)
 arguments
     Ks cell
     names string
-    GFRF
+    Gi
     W1
     omega_d (1,1) double
     opts.file string = ""
     opts.S_notch_dB (1,1) double = -20
     opts.n_grid (1,1) double = 6000
-    opts.GFRFs cell = {}                % optional: one GFRF per controller (same operating points)
+    opts.Gi_list cell = {}                % optional: one Gi per controller (same operating points)
     opts.verbose (1,1) logical = true   % false: no table in the command window (file still written)
 end
-    nOP = size(GFRF, 2);
-    w0  = min(GFRF.Frequency);   w1 = max(GFRF.Frequency);
+    nOP = size(Gi, 2);
+    w0  = min(Gi.Frequency);   w1 = max(Gi.Frequency);
     w   = unique([linspace(w0, w1, opts.n_grid).'; ...
                   omega_d + 2*pi*(-10:0.005:10).']);              % dense around omega_d
     w   = w(w >= w0 & w <= w1);
     Gw  = zeros(numel(w), nOP);
-    for i = 1:nOP, Gw(:, i) = squeeze(interp(GFRF(i), w).ResponseData); end
+    for i = 1:nOP, Gw(:, i) = squeeze(interp(Gi(i), w).ResponseData); end
     if isa(W1, 'frd'), W1w = squeeze(interp(W1, w).ResponseData); else, W1w = squeeze(freqresp(W1, w)); end
     [~, k80] = min(abs(w - omega_d));
 
@@ -45,9 +45,9 @@ end
     V  = nan(nK, 11);
     for j = 1:nK
         Kw = squeeze(freqresp(Ks{j}, w));
-        Gj = Gw;   Fj = GFRF;
-        if numel(opts.GFRFs) >= j && ~isempty(opts.GFRFs{j})
-            Fj = opts.GFRFs{j};
+        Gj = Gw;   Fj = Gi;
+        if numel(opts.Gi_list) >= j && ~isempty(opts.Gi_list{j})
+            Fj = opts.Gi_list{j};
             for i = 1:nOP, Gj(:, i) = squeeze(interp(Fj(i), w).ResponseData); end
         end
         L  = Kw.*Gj;   S = 1./(1 + L);   KS = Kw.*S;
