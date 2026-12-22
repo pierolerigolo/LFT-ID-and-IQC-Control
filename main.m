@@ -28,8 +28,9 @@ here = fileparts(mfilename('fullpath'));   if ~isempty(here), cd(here); end   % 
 for d = ["plots" "results" "Data/controller" "Data/diaries"], if ~exist(d, 'dir'), mkdir(d); end, end
 
 %% Solver paths (machine specific: YALMIP and MOSEK)
-% addpath(genpath("C:\path\to\tbxmanager"))     % YALMIP
-% addpath(genpath("C:\Program Files\Mosek\11.2"))
+addpath(genpath("C:\Users\admin\mosek"))
+addpath(genpath("C:\Program Files\Mosek\10.1"))
+addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
 
 %% Steps to run
 run_a = true;     % FRFs
