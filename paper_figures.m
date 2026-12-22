@@ -30,7 +30,7 @@ expname = 'newsim38l_etfe_nat';          % identification (main.m)
 f_min   = 18;                            % lower end of the synthesis grid (Hz), main.m
 f_max   = 500;                           % upper end of the synthesis grid (Hz, Nyquist)
 f_dist  = 40;                            % disturbance frequency (Hz), main.m
-% Figure sizes in layout pixels. The figures of the paper were laid out on a Mac, where MATLAB
+% Figure sizes in layout pixels. The figures of the paper were laid out on a Mac (R2024b), where MATLAB
 % counts 72 px per inch: one figure pixel = 1 pt, so a W = 442 px figure is 442 pt wide around
 % fonts of 13-16 pt. Windows counts 96 px per inch (1 px = 0.75 pt): the same pixel sizes give a
 % figure 0.75x as wide around the same fonts, so the text looks larger. The figures are therefore

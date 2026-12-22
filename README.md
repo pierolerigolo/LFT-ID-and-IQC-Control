@@ -35,8 +35,8 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 
   | What | Where it goes | Set in `main.m` (default: the computer of the paper) |
   |---|---|---|
-  | YALMIP | the unzipped `YALMIP-master` folder, anywhere | `yalmip_dir = "C:\Users\admin\Documents\MATLAB\YALMIP-master"` |
-  | MOSEK | its installation folder, anywhere | `mosek_dir = "C:\Program Files\Mosek\10.1"` |
+  | YALMIP | the unzipped `YALMIP-master` folder, anywhere | `yalmip_dir = "C:\Users\admin\Documents\MATLAB\YALMIP-master"` (paper: YALMIP R20230609) |
+  | MOSEK | its installation folder, anywhere | `mosek_dir = "C:\Program Files\Mosek\10.1"` (paper: MOSEK 10.1) |
   | MOSEK licence | fixed place: `<user folder>/mosek/mosek.lic` (Windows `C:\Users\<user>\mosek\mosek.lic`, macOS/Linux `~/mosek/mosek.lic`) | nothing: MOSEK finds it there |
 
   `main.m` adds both folders to the path when `run_c = true`. Steps a, b and d, and `paper_figures.m`, need no solver.
@@ -166,8 +166,8 @@ The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.pdep`
 | Step | Machine | Software |
 |---|---|---|
 | Identification (steps a–b, the LFRs in `Data/paper`) | Windows  | MATLAB R2025b |
-| Syntheses (step c, the controllers in `Data/paper/controller`) and checks (step d) | Windows (lab computer) | MATLAB R2026b, MOSEK 10.1, YALMIP |
-| Figures of the paper (`Data/paper/figures`) | Mac | MATLAB, `pt_per_px = 1` layout |
+| Syntheses (step c, the controllers in `Data/paper/controller`) and checks (step d) | Windows (lab computer) | MATLAB R2026b, MOSEK 10.1, YALMIP R20230609 |
+| Figures of the paper (`Data/paper/figures`) | Mac | MATLAB R2024b, `pt_per_px = 1` layout |
 | Experiments | dSPACE DS1202 | `simulink/` model, ControlDesk |
 
 - The identification depends slightly on the MATLAB version (see "A full rerun does not give the controllers of the paper exactly" above).

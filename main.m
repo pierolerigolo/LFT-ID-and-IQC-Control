@@ -27,7 +27,7 @@
 %   A full run from the raw sweeps does NOT give the controllers of the paper exactly:
 %   - The grey-box fit of step b (greyest) gives slightly different parameters on different
 %     MATLAB versions (relative difference ~1e-8). The LFRs of the paper were identified on
-%     R2025b; the syntheses were run on R2026b (MOSEK 10.1).
+%     R2025b; the syntheses were run on R2026b (MOSEK 10.1, YALMIP R20230609).
 %   - The synthesis of step c is iterative, with yes/no decisions: the stage-2 stopping test
 %     (objective change < 1e-3) and the eta bisections. A difference in the 6th digit flips one
 %     of them, and the run then ends at another controller. Example: identifying on R2026b
@@ -60,7 +60,9 @@ lfr_source = "paper";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
 %% Solver paths (machine specific; defaults: the computer of the syntheses of the paper)
 %   What            Folder to give                                  Default (computer of the paper)
 %   YALMIP          the unzipped YALMIP-master folder (any place)    C:\Users\admin\Documents\MATLAB\YALMIP-master
+%                   (paper: YALMIP R20230609)
 %   MOSEK           the installation folder of MOSEK (any place)     C:\Program Files\Mosek\10.1
+%                   (paper: MOSEK 10.1)
 %   MOSEK licence   nothing to add: MOSEK reads it from the fixed    C:\Users\<user>\mosek\mosek.lic
 %                   place <user folder>/mosek/mosek.lic             (macOS/Linux: ~/mosek/mosek.lic)
 %   Only YALMIP and MOSEK are needed (no tbxmanager). Steps a, b and d and paper_figures.m need neither.
