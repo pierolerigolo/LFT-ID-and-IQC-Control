@@ -66,6 +66,9 @@ lfr_source = "paper";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
 %                   (paper: MOSEK 10.1)
 %   MOSEK licence   nothing to add: MOSEK reads it from the fixed    <user folder>\mosek\mosek.lic
 %                   place <user folder>/mosek/mosek.lic             (macOS/Linux: ~/mosek/mosek.lic)
+%                   (elsewhere: set the environment variable MOSEKLM_LICENSE_FILE to its full path)
+%   Installation and licences (free academic or 30-day trial): README.md, "Requirements".
+%   Checks: yalmiptest, mosekdiag.
 %   Only YALMIP and MOSEK are needed (no tbxmanager). Steps a, b and d and paper_figures.m need neither.
 yalmip_dir = fullfile(userpath, "YALMIP-master");
 mosek_dir  = "C:\Program Files\Mosek\10.1";

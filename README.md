@@ -40,6 +40,16 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
   | MOSEK licence | fixed place: `<user folder>/mosek/mosek.lic` (Windows `%USERPROFILE%\mosek\mosek.lic`, macOS/Linux `~/mosek/mosek.lic`) | nothing: MOSEK finds it there |
 
   `main.m` adds both folders to the path when `run_c = true`. Steps a, b and d, and `paper_figures.m`, need no solver.
+
+  **Installing them**
+
+  1. **YALMIP**: on [github.com/yalmip/YALMIP](https://github.com/yalmip/YALMIP), *Code → Download ZIP*, and unzip it. This gives the `YALMIP-master` folder. Put it in your `Documents/MATLAB` folder (MATLAB's `userpath`), or anywhere and set `yalmip_dir`. YALMIP is installed by adding this folder with its subfolders to the path, `addpath(genpath(yalmip_dir))`, which `main.m` does. To check: `yalmiptest`.
+  2. **MOSEK**: download and install MOSEK from [mosek.com](https://www.mosek.com/downloads/). Set `mosek_dir` to the installation folder if it isn't `C:\Program Files\Mosek\10.1`. To check: `mosekdiag`.
+  3. **MOSEK licence**: MOSEK needs a licence file, `mosek.lic`, sent by email:
+     - **Academic licence** (free): for students and staff of a university, requested with your university email address on [mosek.com/products/academic-licenses](https://www.mosek.com/products/academic-licenses/). Valid one year, renewable.
+     - **Trial licence** (free, 30 days, for anyone): [mosek.com/products/trial](https://www.mosek.com/products/trial/).
+
+     Save the file as `<user folder>/mosek/mosek.lic` (create the `mosek` folder). To keep it elsewhere, set the environment variable `MOSEKLM_LICENSE_FILE` to its full path.
 - The CMU Serif font for the figures (CTAN `cm-unicode`, install the `.otf` files and restart MATLAB). Without it MATLAB uses a sans-serif font, and `paper_figures` warns.
 
 Run both scripts from the repository root; they `cd` there themselves.
