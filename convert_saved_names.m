@@ -21,11 +21,16 @@ function convert_saved_names(folder, keep_old)
 
 if nargin < 1 || isempty(folder), folder = fullfile('Data', 'paper'); end
 if nargin < 2, keep_old = false; end
+need = {'iddata', 'frd', 'ufrd', 'uss', 'tf', 'ss'};   % classes stored in the files
+miss = need(cellfun(@(c) ~exist(c, 'class') && ~exist(c, 'file'), need));
+if ~isempty(miss)
+    error('convert: classes %s not available (System Identification / Control / Robust Control toolboxes): the files would be saved without them', strjoin(miss, ', '));
+end
 lfrmap = containers.Map();   % old LFR name -> new LFR name
 
 %% FRF files
 for f = dirnames(folder, 'GFRF_iddata_*.mat'), f = f{1}; %#ok<FXSET>
-    S = load(fullfile(folder, f));
+    S = loadall(fullfile(folder, f));
     S = ren(S, {'GFRF', 'Gi'; 'GFRF_cell', 'Gi_cell'; 'realmass', 'm_a'; 'GFRF_test', 'Gi_test'; ...
                 'GFRF_test_cell', 'Gi_test_cell'; 'realmass_test', 'm_a_test'});
     put(folder, f, regexprep(f, '^GFRF_iddata_', 'FRF_'), S, keep_old);
@@ -35,7 +40,7 @@ end
 lfr_old = dirnames(folder, 'LFT_GFRF_GdmGLTIW2*.mat');
 is_th   = contains(lfr_old, '_estfix');
 for f = lfr_old(~is_th), f = f{1}; %#ok<FXSET>
-    S = load(fullfile(folder, f));
+    S = loadall(fullfile(folder, f));
     S = ren(S, {'GLFT_delta', 'G_unc'; 'GLFT', 'G'; 'dm_bound', 'theta_r'; 'm0', 'theta_bar'; 'm', 'theta_i'; ...
                 'GFRF', 'Gi'; 'GFRF_cell', 'Gi_cell'; 'realmass', 'm_a'; 'W2frd', 'W2_frd'; 'GLTI', 'Ri'; ...
                 'GLTImean', 'Rbar'; 'relerr', 'Ri_dev'; 'Gdm', 'Pd_i'; 'Gdmnom', 'P22'; 'lft_id', 'lfr_id'});
@@ -46,7 +51,7 @@ end
 %% LFR G^theta (b_lfrTheta)
 for f = lfr_old(is_th), f = f{1}; %#ok<FXSET>
     base = regexprep(erase(f, '.mat'), '_estfix[^_]*$', '');
-    S = load(fullfile(folder, f));
+    S = loadall(fullfile(folder, f));
     S = ren(S, {'GLFT_delta', 'G_unc'; 'GLFT', 'G'; 'dm_bound', 'theta_r'; 'm0', 'theta_bar'; 'm', 'theta_i'; ...
                 'GFRF', 'GiCi'; 'GFRF_raw', 'Gi'; 'realmass', 'm_a'; 'W2frd', 'W2_frd'; 'GLTI', 'Ri'; ...
                 'GLTImean', 'Rbar'; 'Gn', 'P22_frd'; 'lft_id', 'lfr_id'});
@@ -57,7 +62,7 @@ for f = lfr_old(is_th), f = f{1}; %#ok<FXSET>
     newbase = newlfr(base);
     lf = fullfile(folder, [newbase, '.mat']);
     if ~exist(lf, 'file'), lf = fullfile(folder, [base, '.mat']); end
-    L = load(lf);
+    L = loadall(lf);
     if isfield(L, 'P22'), S.P22 = L.P22; else, S.P22 = L.Gdmnom; end
     new = [newbase, '_theta'];   lfrmap(erase(f, '.mat')) = new;
     put(folder, f, [new, '.mat'], S, keep_old);
@@ -73,7 +78,7 @@ for f = dirnames(cdir, '*_controller_*.mat'), f = f{1}; %#ok<FXSET>
     if isKey(lfrmap, t{2}), lfr = lfrmap(t{2}); else, lfr = newlfr(t{2}); end
     prefix = 'Krob_';   if ~isempty(t{1}), prefix = 'Kpdep_'; end
     new = sprintf('%s%s_order%s_%shz_%sdb%s_eta0_%s_eta_%s', prefix, lfr, t{3}, t{4}, t{5}, t{6}, t{7}, t{8});
-    S = load(fullfile(cdir, f));
+    S = loadall(fullfile(cdir, f));
     S = ren(S, {'K_final', 'K'; 'norminf_W1S', 'gamma'; 'dm_bound', 'theta_r'; 'idname', 'lfr_name'; ...
                 'lft_id', 'lfr_id'});
     S.lfr_name = lfr;
@@ -91,6 +96,18 @@ fprintf('convert_saved_names: done (%s)\n', folder);
 end
 
 %% Local functions
+function S = loadall(file)
+% load every variable, and stop if one comes back damaged: a class whose toolbox is missing
+% (e.g. iddata without the System Identification Toolbox) loads as [] and would be saved empty
+    lastwarn('');
+    S = load(file);
+    [msg, id] = lastwarn;
+    if ~isempty(msg)
+        error('convert: loading %s gave the warning "%s" (%s). Nothing was converted for this file: run the converter where the toolbox is installed', ...
+            file, msg, id);
+    end
+end
+
 function names = dirnames(folder, pattern)
 % file names matching pattern, 1 x n cell of char
     d = dir(fullfile(folder, pattern));
