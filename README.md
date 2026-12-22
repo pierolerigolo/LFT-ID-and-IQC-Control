@@ -176,6 +176,7 @@ The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.pdep`
 | Excitation | 50 s linear sine sweep, 1 → 500 Hz | Simulink, `Sweep_amp` 0.5 |
 | FRF | etfe, lag window 1000, 0.25 Hz grid, 40 Hz added | `a_frfID` |
 | Ω_b | 25–75 Hz | `b_lfrID`: `fb_min`, `fb_max` |
+| Sign of the FRFs | `phasesgn = -1`: the fitted model is +P̂. If the grey-box fit fails (fit near 0 %, compare plot 180° off), it is probably a phase issue: flip it | `main.m`: `phasesgn` |
 | θ_i | 2.334, 3.477, 4.299, 5.857 | `Data/paper/LFR_*.mat` |
 | θ̄, θ_r | 4.10, 1.76 (≈ 3.8 kg of added mass) | `Data/paper/LFR_*.mat` |
 | c, k | 97.055, 251122 | `Data/paper/LFR_*.mat` |
