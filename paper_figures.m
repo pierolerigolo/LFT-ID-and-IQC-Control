@@ -30,12 +30,18 @@ expname = 'newsim38l_etfe_nat';          % identification (main.m)
 f_min   = 18;                            % lower end of the synthesis grid (Hz), main.m
 f_max   = 500;                           % upper end of the synthesis grid (Hz, Nyquist)
 f_dist  = 40;                            % disturbance frequency (Hz), main.m
+% Figure sizes in layout pixels. The figures of the paper were laid out on a Mac (Retina), where
+% one such pixel is 0.5 pt; on Windows a figure pixel is 0.75 pt, so the same pixel sizes give a
+% figure 1.5x larger around fonts of the same point size. The figures are therefore created in
+% points (size_px*pt_per_px): same exported size, same font/figure ratio on every screen.
+pt_per_px = 0.5;                         % points per layout pixel (0.5: layout of the paper)
 W       = 442;                           % figure width (px): one column of the article
 H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 H2      = 330;                           % height (px) of a two-panel figure (identification; time figure
                                          % matched to one tile of it)
 H3      = 290;                           % height (px) of the sensitivity figures (sections 3 and 4),
                                          % one y-label shared by the two tiles
+newfig  = @(H) figure('Units', 'points', 'Position', [100, 100, W, H]*pt_per_px);   % W x H layout px
 f_band  = [25 75];                       % Omega_b (Hz): fb_min, fb_max in +pipeline/b_lfrID.m
 lfr       = ['LFR_', expname, '_', num2str(f_dist), 'hz_fmin', num2str(f_min), '_hyb_d', num2str(f_dist)];   % b_lfrID output (G)
 lfr_theta = [lfr, '_theta'];                                       % b_lfrTheta output (G^theta)
@@ -64,7 +70,7 @@ it = find(ismember(F.label_test, show_test));
 missing = setdiff(show_test, F.label_test);
 if ~isempty(missing), warning('paper_figures: test point(s) %s not in the FRF file', strjoin(missing, ', ')); end
 
-figure('position', [969, 593, W, H1]);   % one column of the article (as frf_multimodel)
+newfig(H1);   % one column of the article (as frf_multimodel)
 ax = gca;   hold on;   grid on
 color = orderedcolors("gem");
 tsty  = ["--" ":" "-."];
@@ -116,7 +122,7 @@ f_bot = [10 500];       % x-limits of the bottom tile (Hz)
 L = load(fullfile(data_dir, [lfr, '.mat']), 'Gi_cell', 'Pd_i', 'Ri', 'Rbar', 'W2_frd', 'm_a');
 [~, ops] = sort(L.m_a);   % by increasing mass (colours as in section 1)
 
-figure('position', [969, 593, W, H2]);
+newfig(H2);
 color = orderedcolors("gem");
 tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 
@@ -240,7 +246,7 @@ if ~isempty(show_test3)
     panT = {GiT; GiCiT};
 end
 
-figure('position', [969, 593, W, H3]);
+newfig(H3);
 color = orderedcolors("gem");
 tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 wplot = unique([GiCi.Frequency(:); omega_d + 2*pi*(-3:0.01:3).']);   % finer around f_dist
@@ -360,7 +366,7 @@ for k = 1:nM
     end
 end
 
-figure('position', [969, 593, W, H3]);
+newfig(H3);
 tl = tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = gobjects(2, 1);
 mS = fS >= 10 & fS <= 500;
@@ -448,7 +454,7 @@ Gs  = {E.Gi, E.GiCi};   GTs = {GiT, GiCiT};   Ks = {ROB.K, PDEP.K};
 ttl = ["Robust", "Param.-dependent"];
 [~, ops] = sort(E.m_a);
 color = orderedcolors("gem");
-figure('position', [969, 593, W, 240]);
+newfig(240);
 tl = tiledlayout(1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = gobjects(1, 2);   hL = gobjects(2, numel(ops) + 1);   % line handles (legends split over the panels)
 for t = 1:2
@@ -515,7 +521,7 @@ sine76  = ["7.6kg_sine_rob.mat", "7.6kg_sine_paramvar.mat"];   % robust, param.-
 lab76   = ["Robust", "Param.-dependent"];
 
 % Height of one tile of the sensitivity figure (section 3 layout and style)
-fr = figure('position', [969, 593, W, H2]);
+fr = newfig(H2);
 tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 axr = gobjects(2, 1);
 for t = 1:2
@@ -531,7 +537,7 @@ drawnow
 p1 = getpixelposition(axr(1));   p2 = getpixelposition(axr(2));   % inner (plot box) position, px
 h_tile = mean([p1(4), p2(4)]);
 close(fr)
-fprintf('Sensitivity figure [969 593 %d %d]: tile axes height %.1f px (top %.1f, bottom %.1f)\n', ...
+fprintf('Sensitivity figure %d x %d layout px: tile axes height %.1f screen px (top %.1f, bottom %.1f)\n', ...
     W, H2, h_tile, p1(4), p2(4));
 
 % Recordings, switch-on, shift
@@ -556,7 +562,7 @@ for c = 1:2
     ts{c} = t(m);   ys{c} = y(m);
 end
 
-fig = figure('position', [969, 593, W, 200]);
+fig = newfig(200);
 tiledlayout(1, 1, 'Padding', 'compact');
 ax = nexttile;   hold on;   grid on
 xline(ax, t_on, '--', 'Color', [0.5 0.5 0.5], 'LineWidth', 1, 'HandleVisibility', 'off');   % switch-on
@@ -575,12 +581,13 @@ lg.FontSize = 13;   % after the axes font size
 for it = 1:6
     drawnow
     pa = getpixelposition(ax);
-    dh = h_tile - pa(4);
+    dh = h_tile - pa(4);                                   % screen px
     if abs(dh) < 0.5, break, end
-    fig.Position(4) = fig.Position(4) + round(dh);
+    fp = getpixelposition(fig);
+    fig.Position(4) = fig.Position(4) + dh*fig.Position(3)/fp(3);   % fig.Position is in points
 end
 pa = getpixelposition(ax);
-fprintf('time_on_off: figure position [%s], plot box height %.1f px (target %.1f), x-window %g..%g s\n', ...
+fprintf('time_on_off: figure position [%s] pt, plot box height %.1f screen px (target %.1f), x-window %g..%g s\n', ...
     num2str(fig.Position), pa(4), h_tile, t_win);
 exportgraphics(fig, fullfile('plots', 'time_on_off.pdf'), 'ContentType', 'vector')
 
