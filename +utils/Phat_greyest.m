@@ -1,7 +1,7 @@
-function [Pd_i, P22, sys_est, theta_r, theta_bar, theta_i, phasesgn] = Phat_greyest(Gi, freqmin, freqmax, options)
+function [Pd_i, P22, sys_est, theta_r, theta_bar, theta_i] = Phat_greyest(Gi, freqmin, freqmax, phasesgn)
 %PHAT_GREYEST  Grey-box fit of the second-order LFR P^(s, rho, theta) (paper eq. (7), (19))
 %
-%   [Pd_i, P22, sys_est, theta_r, theta_bar, theta_i] = utils.Phat_greyest(Gi, fmin, fmax)
+%   [Pd_i, P22, sys_est, theta_r, theta_bar, theta_i] = utils.Phat_greyest(Gi, fmin, fmax, phasesgn)
 %
 %   Fits, over Omega_b = [fmin, fmax] Hz of the measured FRFs Gi (1 x M frd, one channel per
 %   operating point), the models
@@ -9,8 +9,9 @@ function [Pd_i, P22, sys_est, theta_r, theta_bar, theta_i, phasesgn] = Phat_grey
 %   with one theta_i per operating point and common rho (grey-box model Phat.m), times the
 %   sign -phasesgn (Gauss-Newton, greyest).
 %
-%   Option 'phasesgn': 1 (default), -1 (sensor of the other sign),
-%   0 = automatic: both signs are fitted and the better fit (mean FitPercent) is kept.
+%   phasesgn  +1 or -1, sign of the measured FRFs (set in main.m; -1 for the data of the paper).
+%             The fit does not change the sign: with the wrong one it fails (fit percent near 0
+%             or negative, compare plot 180 deg off).
 %
 %   Outputs
 %     Pd_i      1 x M discrete tf: P^d(jw, rho, theta_i), one per operating point
@@ -24,7 +25,7 @@ arguments
     Gi
     freqmin
     freqmax
-    options.phasesgn = 1
+    phasesgn (1, 1) double {mustBeMember(phasesgn, [-1 1])} = -1
 end
     Ts   = Gi.Ts;
     freq = Gi.Frequency;
@@ -42,24 +43,13 @@ end
     Parameters = {'masses', ones(1, n)*m; 'damping', c; 'rigidity', k};
     opt  = greyestOptions('Display', 'on');
     opt.EnforceStability = true;
-    if options.phasesgn == 0
-        sgn_try = [1 -1];
-    else
-        sgn_try = options.phasesgn;
-    end
-    fit = -Inf(size(sgn_try));   sys_try = cell(size(sgn_try));
-    for j = 1:numel(sgn_try)
-        sys0 = idgrey(@Phat, Parameters, 'd', {sgn_try(j)}, Ts);
-        sys_try{j} = greyest(Gi_crop, sys0, opt);
-        fit(j) = mean(sys_try{j}.Report.Fit.FitPercent);
-    end
-    [~, jbest] = max(fit);
-    sys_est  = sys_try{jbest};
-    phasesgn = sgn_try(jbest);
-    options.phasesgn = phasesgn;
-    if numel(sgn_try) > 1
-        fprintf('Phat_greyest: phasesgn %+d (mean fit %.1f %%; %+d: %.1f %%)\n', ...
-            phasesgn, fit(jbest), sgn_try(3 - jbest), fit(3 - jbest));
+    sys0    = idgrey(@Phat, Parameters, 'd', {phasesgn}, Ts);
+    sys_est = greyest(Gi_crop, sys0, opt);
+    fit     = sys_est.Report.Fit.FitPercent;
+    fprintf('Phat_greyest: phasesgn %+d, fit %s %%\n', phasesgn, mat2str(round(fit(:).', 1)));
+    if mean(fit) < 50
+        warning(['Phat_greyest: poor fit (mean %.1f %%). Possibly a phase (sign) issue: ' ...
+            'try phasesgn = %+d in main.m'], mean(fit), -phasesgn);
     end
 
     estim_param = sys_est.Report.Parameters.ParVector;
@@ -79,8 +69,8 @@ end
     for i = 1:n
         Pd_i(i) = s^2/(theta_i(i)*s^2 + c_est*s + k_est);
     end
-    Pd_i = -options.phasesgn*c2d(Pd_i, Ts, 'tustin');
-    P22  = -options.phasesgn*c2d(s^2/(theta_bar*s^2 + c_est*s + k_est), Ts, 'tustin');
+    Pd_i = -phasesgn*c2d(Pd_i, Ts, 'tustin');
+    P22  = -phasesgn*c2d(s^2/(theta_bar*s^2 + c_est*s + k_est), Ts, 'tustin');
 
     figure; compare(Pd_i, Gi_crop)
 end

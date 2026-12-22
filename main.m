@@ -47,6 +47,10 @@ test_labels = "5.9kg_left_test2";                  % kept out of the identificat
                                                    % 5.9 kg mounted as in the closed-loop tests)
 f_dist      = 40;   % attenuation frequency (Hz): peak of W1, point of the synthesis grid Omega_s
 f_min       = 18;   % lower end of Omega_s and of W2 (Hz): low coherence below
+phasesgn    = -1;   % sign of the measured FRFs: the model fitted in step b is -phasesgn*P^,
+                    % P^ = s^2/(theta s^2 + c s + k); -1 for the data of the paper. If the grey-box
+                    % fit fails (fit percent near 0 or negative, Phat_compare.jpg 180 deg off),
+                    % it is probably a phase issue: flip the sign
 
 %% Syntheses (every combination of the lists is synthesised)
 %   orderK      controller order
@@ -80,7 +84,8 @@ if run_a
 end
 
 %% b: LFRs (a missing file is always computed: c and d need it)
-B  = pipeline.b_lfrID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'redo', redo && run_b));
+B  = pipeline.b_lfrID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'phasesgn', phasesgn, ...
+    'redo', redo && run_b));
 BT = pipeline.b_lfrTheta(struct('lfr', B.file, 'redo', redo && run_b));
 
 %% c: syntheses

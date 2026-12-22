@@ -16,6 +16,7 @@ function out = b_lfrID(P)
 %   P.expname  Data/FRF_<expname>.mat (a_frfID output)
 %   P.f_dist   attenuation frequency (Hz): put on the grid, dense band around it
 %   P.f_min    lower end of the synthesis grid (Hz)
+%   P.phasesgn sign of the measured FRFs: the fitted model is -phasesgn*P^ (default -1: +P^)
 %   P.redo     false: nothing is done when the output file exists
 %
 %   out.file   LFR<W2tag>_<expname>_<f_dist>hz_fmin<f_min><gridtag>  (Data/, no .mat)
@@ -23,6 +24,7 @@ function out = b_lfrID(P)
 %          m_a, W2, W2_frd, Hpf, Ri, Rbar, Ri_dev, Pd_i, P22, phasesgn, lfr_id
 
 expname = P.expname;   f_dist = P.f_dist;   f_min = P.f_min;
+phasesgn = -1;   if isfield(P, 'phasesgn'), phasesgn = P.phasesgn; end
 
 %% Design parameters
 fb_min = 25;            % Omega_b (Hz): band of the grey-box fit of P^
@@ -92,8 +94,7 @@ figure; bode(Gi_cell{:})
 exportgraphics(gcf, fullfile('plots', 'FRF_bode.jpg'), 'Resolution', 300)
 
 %% 1. Second-order LFR P^(s, rho, theta): grey-box fit over Omega_b (eq. (7))
-[Pd_i, P22, sys_est, theta_r, theta_bar, theta_i, phasesgn] = utils.Phat_greyest(Gi, fb_min, fb_max, ...
-    'phasesgn', 0);   % 0: sign chosen by the fit (the new-Simulink sweeps have the opposite sign)
+[Pd_i, P22, sys_est, theta_r, theta_bar, theta_i] = utils.Phat_greyest(Gi, fb_min, fb_max, phasesgn);
 exportgraphics(gcf, fullfile('plots', 'Phat_compare.jpg'), 'Resolution', 300)
 
 T_P = param_table(sys_est, [compose("theta_%d", 1:nOP), "c", "k"]);
