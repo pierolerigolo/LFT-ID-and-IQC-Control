@@ -34,7 +34,7 @@ f_dist  = 40;                            % disturbance frequency (Hz), main.m
 % one such pixel is 0.5 pt; on Windows a figure pixel is 0.75 pt, so the same pixel sizes give a
 % figure 1.5x larger around fonts of the same point size. The figures are therefore created in
 % points (size_px*pt_per_px): same exported size, same font/figure ratio on every screen.
-pt_per_px = 0.5;                         % points per layout pixel (0.5: layout of the paper)
+pt_per_px = 0.75;                         % points per layout pixel (0.5: layout of the paper)
 W       = 442;                           % figure width (px): one column of the article
 H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 H2      = 330;                           % height (px) of a two-panel figure (identification; time figure
