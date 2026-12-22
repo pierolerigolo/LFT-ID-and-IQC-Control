@@ -165,7 +165,7 @@ The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.pdep`
 
 | Step | Machine | Software |
 |---|---|---|
-| Identification (steps a–b, the LFRs in `Data/paper`) | Windows (user `pgr`; also saved the `.slx`) | MATLAB R2025b |
+| Identification (steps a–b, the LFRs in `Data/paper`) | Windows  | MATLAB R2025b |
 | Syntheses (step c, the controllers in `Data/paper/controller`) and checks (step d) | Windows (lab computer) | MATLAB R2026b, MOSEK 10.1, YALMIP |
 | Figures of the paper (`Data/paper/figures`) | Mac | MATLAB, `pt_per_px = 1` layout |
 | Experiments | dSPACE DS1202 | `simulink/` model, ControlDesk |
