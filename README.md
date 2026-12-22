@@ -83,7 +83,7 @@ paper_figures      % after setting data_dir = 'Data' in its Config section
 
 - Outputs that already exist are reused (`redo = false`), so an interrupted run can be restarted.
 - Each synthesis is saved as soon as it ends: `Data/controller/<name>.mat` plus `Data/diaries/<name>.txt`.
-- Rerun numbers can differ slightly from the backup (solver version, platform).
+- A rerun reproduces the identification (FRFs, LFRs, δθ_i) to about 1e-8, but not the controllers exactly. The synthesis is iterative, and its stopping tests (stage 2: objective change < 1e-3) and η bisections act on values that differ in the 6th digit between machines. A run can therefore stop at a different iterate and certify a different η. Example rerun: robust η 1.37 instead of 1.20; param.-dependent η 0.33 instead of 0.41, with min|1+L| 0.27 instead of 0.40. The controllers of the paper are in `Data/paper/controller`.
 
 ## Notation: paper ↔ code
 
