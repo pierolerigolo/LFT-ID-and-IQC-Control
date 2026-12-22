@@ -45,11 +45,6 @@ clear; close all; clc; clear("yalmip");
 here = fileparts(mfilename('fullpath'));   if ~isempty(here), cd(here); end   % paths are relative
 for d = ["plots" "results" "Data/controller" "Data/diaries"], if ~exist(d, 'dir'), mkdir(d); end, end
 
-%% Solver paths (machine specific: YALMIP and MOSEK)
-addpath(genpath("C:\Users\admin\mosek"))
-addpath(genpath("C:\Program Files\Mosek\10.1"))
-addpath(genpath("C:\Users\admin\Documents\MATLAB\tbxmanager"))
-
 %% Steps to run
 run_a = true;     % FRFs
 run_b = true;     % LFRs
@@ -61,6 +56,22 @@ lfr_source = "paper";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
                           %  "identify": computed by step b from the FRFs (this MATLAB version)
                           %  "paper"   : the LFRs of the paper (Data/paper), copied to Data/ and
                           %              used as they are; step b computes nothing
+
+%% Solver paths (machine specific; defaults: the computer of the syntheses of the paper)
+%   What            Folder to give                                  Default (computer of the paper)
+%   YALMIP          the unzipped YALMIP-master folder (any place)    C:\Users\admin\Documents\MATLAB\YALMIP-master
+%   MOSEK           the installation folder of MOSEK (any place)     C:\Program Files\Mosek\10.1
+%   MOSEK licence   nothing to add: MOSEK reads it from the fixed    C:\Users\<user>\mosek\mosek.lic
+%                   place <user folder>/mosek/mosek.lic             (macOS/Linux: ~/mosek/mosek.lic)
+%   Only YALMIP and MOSEK are needed (no tbxmanager). Steps a, b and d and paper_figures.m need neither.
+yalmip_dir = "C:\Users\admin\Documents\MATLAB\YALMIP-master";
+mosek_dir  = "C:\Program Files\Mosek\10.1";
+if run_c
+    for d = [yalmip_dir, mosek_dir]
+        if ~isfolder(d), error('main: solver folder %s not found: set yalmip_dir / mosek_dir', d); end
+        addpath(genpath(d))
+    end
+end
 
 %% Data
 expname     = 'newsim38l_etfe_nat';                % name of the identification (in every output file name)
