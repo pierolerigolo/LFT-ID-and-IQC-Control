@@ -35,9 +35,9 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 
   | What | Where it goes | Set in `main.m` (default: the computer of the paper) |
   |---|---|---|
-  | YALMIP | the unzipped `YALMIP-master` folder, anywhere | `yalmip_dir = "C:\Users\admin\Documents\MATLAB\YALMIP-master"` (paper: YALMIP R20230609) |
+  | YALMIP | the unzipped `YALMIP-master` folder, anywhere | `yalmip_dir = fullfile(userpath, "YALMIP-master")`, i.e. in your `Documents/MATLAB` folder (paper: YALMIP R20230609) |
   | MOSEK | its installation folder, anywhere | `mosek_dir = "C:\Program Files\Mosek\10.1"` (paper: MOSEK 10.1) |
-  | MOSEK licence | fixed place: `<user folder>/mosek/mosek.lic` (Windows `C:\Users\<user>\mosek\mosek.lic`, macOS/Linux `~/mosek/mosek.lic`) | nothing: MOSEK finds it there |
+  | MOSEK licence | fixed place: `<user folder>/mosek/mosek.lic` (Windows `%USERPROFILE%\mosek\mosek.lic`, macOS/Linux `~/mosek/mosek.lic`) | nothing: MOSEK finds it there |
 
   `main.m` adds both folders to the path when `run_c = true`. Steps a, b and d, and `paper_figures.m`, need no solver.
 - The CMU Serif font for the figures (CTAN `cm-unicode`, install the `.otf` files and restart MATLAB). Without it MATLAB uses a sans-serif font, and `paper_figures` warns.

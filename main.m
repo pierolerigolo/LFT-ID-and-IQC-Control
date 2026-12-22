@@ -57,16 +57,17 @@ lfr_source = "paper";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
                           %  "paper"   : the LFRs of the paper (Data/paper), copied to Data/ and
                           %              used as they are; step b computes nothing
 
-%% Solver paths (machine specific; defaults: the computer of the syntheses of the paper)
+%% Solver paths (machine specific; defaults as on the computer of the syntheses of the paper)
 %   What            Folder to give                                  Default (computer of the paper)
-%   YALMIP          the unzipped YALMIP-master folder (any place)    C:\Users\admin\Documents\MATLAB\YALMIP-master
+%   YALMIP          the unzipped YALMIP-master folder (any place)    <userpath>/YALMIP-master (userpath:
+%                                                                    your Documents/MATLAB folder)
 %                   (paper: YALMIP R20230609)
 %   MOSEK           the installation folder of MOSEK (any place)     C:\Program Files\Mosek\10.1
 %                   (paper: MOSEK 10.1)
-%   MOSEK licence   nothing to add: MOSEK reads it from the fixed    C:\Users\<user>\mosek\mosek.lic
+%   MOSEK licence   nothing to add: MOSEK reads it from the fixed    <user folder>\mosek\mosek.lic
 %                   place <user folder>/mosek/mosek.lic             (macOS/Linux: ~/mosek/mosek.lic)
 %   Only YALMIP and MOSEK are needed (no tbxmanager). Steps a, b and d and paper_figures.m need neither.
-yalmip_dir = "C:\Users\admin\Documents\MATLAB\YALMIP-master";
+yalmip_dir = fullfile(userpath, "YALMIP-master");
 mosek_dir  = "C:\Program Files\Mosek\10.1";
 if run_c
     for d = [yalmip_dir, mosek_dir]
