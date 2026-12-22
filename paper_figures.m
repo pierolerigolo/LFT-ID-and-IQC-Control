@@ -30,11 +30,14 @@ expname = 'newsim38l_etfe_nat';          % identification (main.m)
 f_min   = 18;                            % lower end of the synthesis grid (Hz), main.m
 f_max   = 500;                           % upper end of the synthesis grid (Hz, Nyquist)
 f_dist  = 40;                            % disturbance frequency (Hz), main.m
-% Figure sizes in layout pixels. The figures of the paper were laid out on a Mac (Retina), where
-% one such pixel is 0.5 pt; on Windows a figure pixel is 0.75 pt, so the same pixel sizes give a
-% figure 1.5x larger around fonts of the same point size. The figures are therefore created in
-% points (size_px*pt_per_px): same exported size, same font/figure ratio on every screen.
-pt_per_px = 0.75;                         % points per layout pixel (0.5: layout of the paper)
+% Figure sizes in layout pixels. The figures of the paper were laid out on a Mac, where MATLAB
+% counts 72 px per inch: one figure pixel = 1 pt, so a W = 442 px figure is 442 pt wide around
+% fonts of 13-16 pt. Windows counts 96 px per inch (1 px = 0.75 pt): the same pixel sizes give a
+% figure 0.75x as wide around the same fonts, so the text looks larger. The figures are therefore
+% created in points (size_px*pt_per_px): same layout on every screen. (The Mac's Retina export also
+% halved the whole PDF, fonts included: the files of the paper are about half this size, with the
+% same look; LaTeX scales them to the column width anyway.)
+pt_per_px = 1;                           % points per layout pixel (1: layout of the paper)
 W       = 442;                           % figure width (px): one column of the article
 H1      = 211;                           % height (px) of a one-panel figure (frf_multimodel)
 H2      = 330;                           % height (px) of a two-panel figure (identification; time figure
