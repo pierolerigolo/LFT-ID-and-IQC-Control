@@ -135,9 +135,6 @@ options.PhaseMatchingFreq = 1;
 repo    = fullfile(fileparts(mfilename('fullpath')), '..');
 datadir = fullfile(repo, 'Data', 'paper');
 fprintf('Data folder: %s\n', datadir);
-if ~isempty(dir(fullfile(datadir, 'GFRF_iddata_*.mat')))   % saved with the names of the earlier code
-    error('build_model: %s holds old-format files: run convert_saved_names once first (repository root)', datadir);
-end
 expname    = 'newsim38l_etfe_nat';
 lfr        = ['LFR_', expname, '_40hz_fmin18_hyb_d40'];        % b_lfrID output (G)
 lfr_theta  = [lfr, '_theta'];                                    % b_lfrTheta output (G^theta)

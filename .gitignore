@@ -126,3 +126,10 @@ tmbootpicker.efi
 
 # Temporary synthesis diary (renamed after each run)
 Data/diaries/diary_temp.txt
+
+# Outputs of main.m and paper_figures.m (the files of the paper are in Data/paper)
+/Data/*.mat
+/Data/controller/
+/Data/diaries/
+/plots/
+/results/

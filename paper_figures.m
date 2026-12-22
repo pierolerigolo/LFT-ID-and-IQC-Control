@@ -58,9 +58,6 @@ lfr_theta = [lfr, '_theta'];                                       % b_lfrTheta 
 file_Krob  = ['Krob_',  lfr,       '_order16_40hz_-44db_eta0_1.00_eta_1.20'];   % robust K
 file_Kpdep = ['Kpdep_', lfr_theta, '_order16_40hz_-50db_eta0_0.05_eta_0.41'];   % parameter-dependent K
 test59   = "5.9kg_left_test2";           % a_frfID test point: 5.9 kg mounted as in the sine tests
-if ~isempty(dir(fullfile(data_dir, 'GFRF_iddata_*.mat')))   % saved with the names of the earlier code
-    error('paper_figures: %s holds old-format files: run convert_saved_names(''%s'') once first', data_dir, data_dir);
-end
 
 %% 1. Measured FRF of each operating point (a_frfID output)
 %   Magnitude of the measured FRFs. Shaded: Omega_b, band of the grey-box fit of P^ (fb_min..fb_max

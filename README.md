@@ -17,7 +17,6 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 |---|---|
 | `main.m` | **Whole pipeline** (steps a–d): raw sweeps → FRFs → LFRs → IQC syntheses → sensitivity and Nyquist plots of both controllers. Holds every setting of the paper and the parameter sweep. |
 | `paper_figures.m` | **Every figure and table of the paper**, from saved results only. Default: the backup in `Data/paper`. |
-| `convert_saved_names.m` | One-off conversion of results saved with the names of the earlier code. **Run it once on `Data/paper`** (see Quick start). |
 | `+pipeline/` | One function per step (`a_frfID`, `b_lfrID`, `b_lfrTheta`, `c_synthesis`, `d_sweep`, `d_summary`, `d_thetahat`). Each has a help header with its options and the equations it implements. |
 | `+datadriven/` | Frequency-domain controller synthesis (Schuchert et al., 2024; Gupta et al., 2026): controller parametrisation K = XY⁻¹, H∞ and IQC constraints (YALMIP/MOSEK). |
 | `+utils/` | Helpers: grey-box fit of P̂ (`Phat_greyest`), Nyquist and encirclement checks, metrics, plotting. |
@@ -27,7 +26,7 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 | `Data/paper/` | **Backup of the results of the paper**: FRFs, both LFRs, both controllers, their synthesis diaries, and the figures and tables as in the paper. |
 | `simulink/` | dSPACE model of the experiments (identification sweeps and both controllers) and `build_model.m`. |
 
-`plots/` and `results/` are created by the scripts.
+`plots/` and `results/` are created by the scripts. Like the outputs in `Data/` (`Data/*.mat`, `Data/controller/`, `Data/diaries/`), they are not tracked: the repository holds only the raw data and the backup of the paper in `Data/paper`.
 
 ## Requirements
 
@@ -41,16 +40,7 @@ Run both scripts from the repository root; they `cd` there themselves.
 
 ## Quick start
 
-**1. Convert the backup once.** The files in `Data/paper` were saved with the variable and file names of the earlier code. This converts them to the names used here:
-
-```matlab
-convert_saved_names            % Data/paper: renames the files and the variables in them
-```
-
-- It is safe to run again: files already in the new format are left alone.
-- `paper_figures` and `simulink/build_model.m` stop with a message until the backup is converted.
-
-**2. Reproduce the figures and tables of the paper** (seconds, no solver needed):
+**1. Reproduce the figures and tables of the paper** (seconds, no solver needed):
 
 ```matlab
 paper_figures      % data_dir = 'Data/paper' (backup)
@@ -74,7 +64,7 @@ The versions in the paper are in `Data/paper/figures/`.
 | `plots/time_on_off.pdf` | Fig. 10: payload acceleration at 7.6 kg, controller switched on | 6 |
 | `results/results_tables.tex` | Table 1 (synthesis) and Table 2 (measured attenuation) | 7 |
 
-**3. Rerun the whole pipeline from the raw sweeps:**
+**2. Rerun the whole pipeline from the raw sweeps:**
 
 ```matlab
 main               % steps a-d, configuration of the paper
@@ -164,6 +154,18 @@ Every combination of the lists is synthesised; change them to sweep other values
 The controllers that `d_summary` plots are chosen in `pick.robust` / `pick.pdep`, either by their settings (order, peak in dB, η0) or with `[]` to take the best of the sweep table.
 
 ## Configuration of the paper
+
+### Software and machines
+
+| Step | Machine | Software |
+|---|---|---|
+| Identification (steps a–b, the LFRs in `Data/paper`) | Windows | MATLAB R2025b |
+| Syntheses (step c, the controllers in `Data/paper/controller`) and checks (step d) | Windows (lab computer) | MATLAB R2026b, MOSEK 10.1, YALMIP |
+| Figures of the paper (`Data/paper/figures`) | Mac | MATLAB, `pt_per_px = 1` layout |
+| Experiments | dSPACE DS1202 | `simulink/` model, ControlDesk |
+
+- The identification depends slightly on the MATLAB version (see "A full rerun does not give the controllers of the paper exactly" above).
+- With `lfr_source = "paper"` (the default in `main.m`), R2026b and MOSEK 10.1 reproduce the controllers of the paper bit for bit.
 
 ### Data and identification (Sec. 4.1–4.2)
 
@@ -278,8 +280,6 @@ No controller on/off signal is logged. `paper_figures` (section 6) detects the s
 - `diaries/`: the synthesis log of each controller.
 - `figures/`: the figures and `results_tables.tex` as in the paper.
 
-Until `convert_saved_names` is run, these files carry the names of the earlier code (`GFRF_iddata_*`, `LFT_GFRF_GdmGLTIW2opt_*`, `*_controller_*`).
-
 ## Simulink model
 
 `simulink/Pierre_Controller_robustlti_paramvar.slx` is the dSPACE (DS1202) model. It runs the identification sweeps and both controllers; the active controller is selected in ControlDesk.
@@ -293,3 +293,7 @@ Until `convert_saved_names` is run, these files carry the names of the earlier c
 - builds the model with `rti_build2`.
 
 The model's own workspace names (`Krob`, `Kparvar`, `Gnomnum`/`Gnomden`, `dmhat`) are kept so the `.slx` does not change. The script needs dSPACE RTI and the lab's PRBS toolbox (`genPRBS_freqDiv`, not part of this repository; the PRBS is not used in the paper).
+
+## License
+
+MIT License, see [LICENSE](LICENSE). The synthesis package `+datadriven/` is by Vaibhav Gupta (DDMAC, EPFL), also MIT.
