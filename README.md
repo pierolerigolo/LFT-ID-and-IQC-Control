@@ -35,7 +35,7 @@ On MIVIDA, a 40 Hz disturbance is attenuated by 46–50 dB with the parameter-de
 - [YALMIP](https://yalmip.github.io) and [MOSEK](https://www.mosek.com) for step c.
   - Set their paths at the top of `main.m`.
   - `paper_figures.m` needs no solver.
-- The CMU Serif font for the figures, if it is installed.
+- The CMU Serif font for the figures (CTAN `cm-unicode`, install the `.otf` files and restart MATLAB). Without it MATLAB uses a sans-serif font, and `paper_figures` warns.
 
 Run both scripts from the repository root; they `cd` there themselves.
 
