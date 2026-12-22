@@ -39,6 +39,9 @@ run_c = true;     % syntheses (robust and parameter-dependent)
 run_d = true;     % tables, summary figures
 redo  = false;    % true: recompute outputs that already exist (needed after changing a DESIGN
                   % parameter inside a pipeline function: the file names only contain the settings below)
+use_saved_lfr = false;   % true: step b uses the LFR files in Data/ as they are, whatever their file
+                         % dates (e.g. the LFRs of the paper copied from Data/paper, to redo only
+                         % the syntheses on them). false: recomputed when older than the FRF file
 
 %% Data
 expname     = 'newsim38l_etfe_nat';                % name of the identification (in every output file name)
@@ -85,8 +88,8 @@ end
 
 %% b: LFRs (a missing file is always computed: c and d need it)
 B  = pipeline.b_lfrID(struct('expname', expname, 'f_dist', f_dist, 'f_min', f_min, 'phasesgn', phasesgn, ...
-    'redo', redo && run_b));
-BT = pipeline.b_lfrTheta(struct('lfr', B.file, 'redo', redo && run_b));
+    'redo', redo && run_b, 'use_existing', use_saved_lfr));
+BT = pipeline.b_lfrTheta(struct('lfr', B.file, 'redo', redo && run_b, 'use_existing', use_saved_lfr));
 
 %% c: syntheses
 if run_c
