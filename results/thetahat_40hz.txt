@@ -1,12 +1,12 @@
-dtheta_hat check (pipeline.d_thetahat), parameter-dependent controller certified eta = 0.328
+dtheta_hat check (pipeline.d_thetahat), parameter-dependent controller certified eta = 0.406
 fitted dtheta_hat: G C closest to G0 = P22 Rbar over 25-75 Hz; dtheta in units of theta_r
 
 point                        kg dtheta_i      fit   interp      err   err kg |S| interp    |S| fit  m interp     m fit
-0 kg                        0.0   -1.000   -1.047   -1.000    0.047     0.15      -49.3      -49.7      0.27      0.30
-2.1 kg                      2.1   -0.351   -0.364   -0.351    0.013     0.04      -48.3      -48.5      0.42      0.42
-3.8 kg                      3.8    0.116    0.147    0.116   -0.031    -0.13      -47.7      -48.3      0.38      0.37
-7.6 kg                      7.6    1.000    1.102    1.000   -0.102    -0.44      -47.4      -48.1      0.48      0.47
-5.9kg_left_test2            5.9      NaN    0.818    0.604   -0.214    -0.90      -45.7      -47.8      0.29      0.24
+0 kg                        0.0   -1.000   -1.047   -1.000    0.047     0.15      -50.0      -50.4      0.40      0.40
+2.1 kg                      2.1   -0.351   -0.364   -0.351    0.013     0.04      -49.0      -49.3      0.53      0.53
+3.8 kg                      3.8    0.116    0.147    0.116   -0.031    -0.13      -48.4      -49.1      0.45      0.45
+7.6 kg                      7.6    1.000    1.102    1.000   -0.102    -0.44      -48.1      -48.8      0.53      0.52
+5.9kg_left_test2            5.9      NaN    0.818    0.604   -0.214    -0.90      -46.4      -48.6      0.18      0.14
 
 (identified points: fit vs dtheta_i checks the method; |S| in dB at 40 Hz, m = min |1+L|)
-5.9kg_left_test2: interpolated dtheta_hat 0.604, fitted 0.818 -> error -0.21 theta_r (certified eta 0.33), -0.90 kg; |S(40 Hz)| -45.7 dB (fitted dtheta_hat: -47.8 dB, loss 2.2 dB; nearest identified dtheta_i: -49.4 dB)
+5.9kg_left_test2: interpolated dtheta_hat 0.604, fitted 0.818 -> error -0.21 theta_r (certified eta 0.41), -0.90 kg; |S(40 Hz)| -46.4 dB (fitted dtheta_hat: -48.6 dB, loss 2.2 dB; nearest identified dtheta_i: -50.1 dB)

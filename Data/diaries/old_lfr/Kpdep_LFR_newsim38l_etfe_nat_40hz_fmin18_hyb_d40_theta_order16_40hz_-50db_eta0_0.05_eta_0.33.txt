@@ -1,6 +1,6 @@
 
 ===== Controller order 16, peak_extra 3000, zeta_d 0.001, eta0 0.05 =====
-lfr_id = 20261222T135651.555
+lfr_id = 20261222T142904.565
 Initial controller: ||K0||_inf = 0, max |pole| = 0.978
 Iter   1 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -14,7 +14,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.18 s
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.96 s
 
 Iter   2 | Stage 1
 Pi scaler: 1.000e+00 used
@@ -28,7 +28,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 2.15 s
+  obj = 0.000000 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> stage 1 FEASIBLE | time = 1.99 s
 
   --> Saved K_stage{1}
   --> Advancing to Stage 2
@@ -44,7 +44,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 2.172619 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.78 s
+  obj = 2.172619 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.57 s
 
 Iter   4 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -58,7 +58,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.512815 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.67 s
+  obj = 1.512815 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.55 s
 
 Iter   5 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -72,7 +72,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.465412 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.63 s
+  obj = 1.465412 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.54 s
 
 Iter   6 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -86,7 +86,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.458896 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.90 s
+  obj = 1.458896 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.83 s
 
 Iter   7 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -100,7 +100,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.414727 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 5.10 s
+  obj = 1.414727 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.99 s
 
 Iter   8 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -114,7 +114,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.425637 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.69 s
+  obj = 1.425637 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.64 s
 
 Iter   9 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -128,7 +128,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.402006 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.86 s
+  obj = 1.402006 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.80 s
 
 Iter  10 | Stage 2
 Pi scaler: 1.000e+00 used
@@ -142,7 +142,7 @@ min:   -1.5000
 
 max:     0
 
-  obj = 1.402622 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.86 s
+  obj = 1.402622 | eta = 0.05 | K OL stable | N_enc [0  0  0  0] -> accepted | time = 4.80 s
 
   --> Stage 2: best accepted controller (OL stable, no encirclement) (iter 9, obj = 1.402006; last iter 10, obj = 1.402622)
   --> Saved K_stage{2}

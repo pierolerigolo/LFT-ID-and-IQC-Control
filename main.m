@@ -56,7 +56,7 @@ run_c = true;     % syntheses (robust and parameter-dependent)
 run_d = true;     % tables, summary figures
 redo  = false;    % true: recompute outputs that already exist (needed after changing a DESIGN
                   % parameter inside a pipeline function: the file names only contain the settings below)
-lfr_source = "identify";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
+lfr_source = "paper";  % LFRs used by steps c-d (see REPRODUCIBILITY above):
                           %  "identify": computed by step b from the FRFs (this MATLAB version)
                           %  "paper"   : the LFRs of the paper (Data/paper), copied to Data/ and
                           %              used as they are; step b computes nothing
